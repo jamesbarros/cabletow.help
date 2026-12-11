@@ -27,6 +27,7 @@ directly, nevertheless endeavor to be of service.
 - Glendale, Burbank, and Pasadena, California
 - Lancaster, Palmdale, and the Antelope Valley, California
 - Phoenix and surrounding Maricopa County, Arizona
+- Boise and surrounding Ada County, Idaho
 
 ## Build and preview
 
@@ -68,6 +69,7 @@ Edit referrals in the corresponding file under `regions/`.
 | Glendale, Burbank, and Pasadena              | [`regions/glendale.json`](regions/glendale.json)               |
 | Lancaster, Palmdale, and the Antelope Valley | [`regions/antelope-valley.json`](regions/antelope-valley.json) |
 | Phoenix and surrounding Maricopa County      | [`regions/phoenix.json`](regions/phoenix.json)                 |
+| Boise and surrounding Ada County             | [`regions/boise.json`](regions/boise.json)                     |
 | Referrals shown in every region              | [`regions/shared.json`](regions/shared.json)                   |
 
 Each referral is a JSON object with named fields. For example, an entry in
