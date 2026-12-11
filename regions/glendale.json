@@ -1,0 +1,79 @@
+{
+  "name": "Glendale · Burbank · Pasadena",
+  "state": "CA",
+  "referral": "https://211la.org/",
+  "items": [
+    [
+      "Ascencia",
+      "Shelter|Housing|Outreach",
+      "818-246-7900",
+      "1851 Tyburn Street, Glendale, CA 91204",
+      "Call the access center for assessment and shelter options. Beds are not guaranteed.",
+      "https://www.ascenciaca.org/"
+    ],
+    [
+      "Home Again LA / BTAC",
+      "Food|Families|Housing",
+      "818-848-2822",
+      "1304 W Burbank Boulevard, Burbank, CA 91506",
+      "Call for food pantry, family shelter or housing assistance; ask about intake and eligibility.",
+      "https://www.burbankca.gov/resources"
+    ],
+    [
+      "Union Station Adult Center",
+      "Shelter|Housing",
+      "626-791-6610",
+      "412 S Raymond Avenue, Pasadena, CA 91105",
+      "Call for an assessment and shelter referral. This is not a walk-in overnight shelter.",
+      "https://pasadenapartnership.org/homeless-individuals/"
+    ],
+    [
+      "Friends In Deed — Women's Room",
+      "Food|Hygiene|Women",
+      "626-797-2402",
+      "444 E Washington Boulevard, Pasadena, CA 91104",
+      "Daytime support for women, with food, showers and laundry. Not overnight accommodation.",
+      "https://friendsindeedpas.org/programs/the-womens-room/"
+    ],
+    [
+      "Friends In Deed — Food Pantry",
+      "Food",
+      "626-797-2402",
+      "444 E Washington Boulevard, Pasadena, CA 91104",
+      "Check the pantry page or call for distribution and enrollment requirements.",
+      "https://friendsindeedpas.org/programs/the-food-pantry/"
+    ],
+    [
+      "Friends In Deed — Bad Weather Shelter",
+      "Shelter|Weather",
+      "211",
+      "",
+      "Seasonal and weather-activated, not a guaranteed nightly shelter. Check the city page and call 211 before traveling.",
+      "https://www.cityofpasadena.net/housing/homelessness/"
+    ],
+    [
+      "YWCA Glendale & Pasadena",
+      "Abuse|Shelter",
+      "888-999-7511",
+      "",
+      "24-hour domestic violence hotline. Call for confidential safety planning and shelter screening.",
+      "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies"
+    ],
+    [
+      "LA Family Housing",
+      "Families|Housing|Shelter",
+      "818-255-2766",
+      "",
+      "Families with children can call for housing assessment and referral.",
+      "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies"
+    ],
+    [
+      "Foothill Unity Center",
+      "Food|Housing",
+      "626-584-7420",
+      "",
+      "Call the Pasadena office for food assistance and housing support.",
+      "https://www.pasadenaseniorcenter.org/resources/resource-directory"
+    ]
+  ]
+}

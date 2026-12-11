@@ -1,0 +1,79 @@
+{
+  "name": "Phoenix · Maricopa County",
+  "state": "AZ",
+  "referral": "https://211arizona.org/",
+  "items": [
+    [
+      "Brian Garcia Welcome Center / CASS",
+      "Shelter|Housing|Outreach",
+      "602-229-5155",
+      "",
+      "Single adults: start with the welcome center for shelter assessment and referrals. Call to confirm the correct entrance on S 12th Avenue before traveling.",
+      "https://www.maricopa.gov/5917/Help-with-Homelessness"
+    ],
+    [
+      "Family Housing Hub / UMOM",
+      "Families|Shelter|Housing",
+      "211",
+      "",
+      "Families with children under 18: request Family Housing Hub assessment. Shelter is subject to capacity.",
+      "https://www.fhhub.org/home"
+    ],
+    [
+      "UMOM Halle Women's Center",
+      "Women|Shelter",
+      "211",
+      "",
+      "Emergency shelter program for single women without children. Ask 211 about current intake or consult UMOM's help page.",
+      "https://www.umom.org/find-help/"
+    ],
+    [
+      "Sojourner Center",
+      "Abuse|Shelter",
+      "602-244-0089",
+      "",
+      "24-hour confidential support for domestic violence, sexual assault and trafficking. Call for shelter screening.",
+      "https://www.sojournercenter.org/contact-us/"
+    ],
+    [
+      "André House",
+      "Food|Hygiene",
+      "",
+      "",
+      "Dinner and basic-needs services. Consult the official service schedule before visiting.",
+      "https://andrehouse.org/what-we-do/"
+    ],
+    [
+      "Justa Center",
+      "Seniors|Hygiene|Housing",
+      "",
+      "1001 W Jefferson Street, Phoenix, AZ 85007",
+      "Day center for unhoused adults 55 and older. Intake in person; check the current schedule. Not an overnight shelter.",
+      "https://www.justacenter.org/daycenter"
+    ],
+    [
+      "Circle the City",
+      "Medical",
+      "",
+      "",
+      "Health care for people experiencing homelessness. Check the contact page for clinic access.",
+      "https://circlethecity.org/contact-us/"
+    ],
+    [
+      "Youth crisis and shelter hotline",
+      "Youth|Shelter",
+      "602-841-5799",
+      "",
+      "24-hour hotline for youth ages 12–17 seeking shelter or support.",
+      "https://www.phoenix.gov/administration/departments/housing/resident-programs/community-resources.html"
+    ],
+    [
+      "Phoenix cooling centers",
+      "Weather|Food",
+      "211",
+      "",
+      "Check current cooling and hydration locations; seasonal hours vary. Call 911 for a heat-related medical emergency.",
+      "https://www.phoenix.gov/administration/departments/emergency/be-informed/cooling-centers.html"
+    ]
+  ]
+}

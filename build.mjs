@@ -1,7 +1,14 @@
 // Dependency-free static generator (Node.js 20+).
 import fs from 'node:fs';
 import path from 'node:path';
-const data=JSON.parse(fs.readFileSync(new URL('./resources.json',import.meta.url),'utf8'));
+const regionsDirectory = new URL('./regions/', import.meta.url);
+const readRegionFile = filename => JSON.parse(fs.readFileSync(new URL(filename, regionsDirectory), 'utf8'));
+const index = readRegionFile('index.json');
+const data = {
+ reviewed: index.reviewed,
+ regions: index.regions.map(slug => ({ ...readRegionFile(`${slug}.json`), slug })),
+ common: readRegionFile('shared.json'),
+};
 function render(data){
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const e=esc, files={};
