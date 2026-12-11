@@ -1,4 +1,16 @@
 {
   "reviewed": "2026-12-10",
-  "regions": ["glendale", "antelope-valley", "phoenix", "boise", "humboldt"]
+  "regions": [
+    "glendale",
+    "antelope-valley",
+    "phoenix",
+    "boise",
+    "humboldt",
+    "folsom",
+    "san-francisco",
+    "sacramento",
+    "east-ventura",
+    "kingman",
+    "yavapai"
+  ]
 }

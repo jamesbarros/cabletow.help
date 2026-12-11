@@ -1,0 +1,87 @@
+{
+  "name": "Simi Valley · Moorpark · Thousand Oaks",
+  "state": "CA",
+  "referral": "https://211ventura.org/contact-us/",
+  "items": [
+    {
+      "name": "211 Ventura County — Shelter and Basic Needs",
+      "categories": ["Shelter", "Housing", "Food"],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Call 24/7 or text your ZIP code to 898211. Ask about shelter intake, current options and transportation from your city.",
+      "sourceUrl": "https://211ventura.org/contact-us/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Samaritan Center — Simi Valley",
+      "categories": ["Food", "Hygiene", "Housing"],
+      "phone": "805-579-9166",
+      "publicAddress": "280 Royal Avenue, Simi Valley, CA",
+      "intakeInstructions": "Meals, showers and housing referrals. Proof of Simi Valley residency is required for client services. Call for intake.",
+      "sourceUrl": "https://www.samaritancentersimivalley.org/clientservices",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Moorpark Pantry Plus",
+      "categories": ["Food"],
+      "phone": "805-529-0720",
+      "publicAddress": "612 Spring Road, Unit 101, Moorpark, CA 93021",
+      "intakeInstructions": "Food pantry and sack lunches. Call to confirm hours and what to bring.",
+      "sourceUrl": "https://catholiccharitiesca.org/location/moorpark-community-services-center-moorpark-pantry-plus/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Manna Conejo Valley Food Bank",
+      "categories": ["Food"],
+      "phone": "805-497-4959",
+      "publicAddress": "95 N Oakview Drive, Thousand Oaks, CA 91362",
+      "intakeInstructions": "Free groceries in Thousand Oaks. Check food pickup hours and call for current intake instructions.",
+      "sourceUrl": "https://www.mannaconejo.org/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Harbor House — Thousand Oaks Utility Assistance",
+      "categories": ["Housing", "Utilities"],
+      "phone": "805-464-3533",
+      "publicAddress": "",
+      "intakeInstructions": "Call to ask whether utility-bill assistance is accepting applications. Check eligibility and required documents before applying.",
+      "sourceUrl": "https://www.harborhouseto.org/uploads/b/c8a5e820-e6e7-11ee-bace-394004ed2961/157e9bc0-31fa-11f1-99f8-53a226503d6f.pdf",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Interface — Family Violence Response",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "800-636-6738",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour hotline for an advocate and to ask about confidential shelter. Use a safe phone if possible.",
+      "sourceUrl": "https://www.icfs.org/services/survivor-services-dv/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Interface — Youth Crisis and Homeless Services",
+      "categories": ["Youth", "Shelter", "Outreach"],
+      "phone": "805-469-5882",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour outreach line for an assessment. Emergency youth shelter serves ages 12–17. Ask about outreach for ages 12–24.",
+      "sourceUrl": "https://www.icfs.org/services/youth-crisis-homeless-services/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Free Clinic of Simi Valley",
+      "categories": ["Medical"],
+      "phone": "805-522-3733",
+      "publicAddress": "2003 Royal Avenue, Simi Valley, CA 93065",
+      "intakeInstructions": "Call to make an appointment and ask about eligibility, available services and any costs.",
+      "sourceUrl": "https://www.freeclinicsv.com/clinic-hours-faqs.html",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}

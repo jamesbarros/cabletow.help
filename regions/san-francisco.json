@@ -1,0 +1,87 @@
+{
+  "name": "San Francisco",
+  "state": "CA",
+  "referral": "https://211bayarea.org/about-211-bay-area/",
+  "items": [
+    {
+      "name": "San Francisco Adult Shelter Access Line",
+      "categories": ["Shelter", "Outreach"],
+      "phone": "628-652-8000",
+      "publicAddress": "",
+      "intakeInstructions": "Adults can call to join the shelter waitlist or request outreach. Ask about walk-up options if you need a place tonight.",
+      "sourceUrl": "https://media.api.sf.gov/documents/HRC_Community_Guidance_2026.pdf#page=11",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Dolores Shelter Program — Mission Action",
+      "categories": ["Shelter"],
+      "phone": "",
+      "publicAddress": "1050 South Van Ness Avenue, San Francisco, CA",
+      "intakeInstructions": "Overnight walk-up shelter. Check the provider page for current hours. Places are assigned in arrival order and depend on availability.",
+      "sourceUrl": "https://www.missionaction.org/find-services/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Compass Family Services — Central City Access Point",
+      "categories": ["Families", "Housing", "Shelter"],
+      "phone": "415-644-0504",
+      "publicAddress": "37 Grove Street, San Francisco, CA",
+      "intakeInstructions": "Families needing a place to stay can visit during drop-in hours for an assessment. Call for current hours and next steps.",
+      "sourceUrl": "https://www.compass-sf.org/get-help/get-help",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "GLIDE — Daily Free Meals",
+      "categories": ["Food"],
+      "phone": "415-674-6000",
+      "publicAddress": "330 Ellis Street, San Francisco, CA 94102",
+      "intakeInstructions": "Free prepared meals. Call or check the meal schedule before visiting.",
+      "sourceUrl": "https://www.glide.org/programs/daily-free-meals/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "San Francisco–Marin Food Bank — Find Food",
+      "categories": ["Food"],
+      "phone": "",
+      "publicAddress": "",
+      "intakeInstructions": "Use the food locator to find a pantry near your address or ZIP code. Confirm hours and any enrollment steps with the site.",
+      "sourceUrl": "https://www.sfmfoodbank.org/find-food/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "La Casa de las Madres — Adult Crisis Line",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "877-503-1850",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour confidential domestic violence line to discuss safety and shelter options. Use a safe phone if possible.",
+      "sourceUrl": "https://www.lacasa.org/crisis",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Larkin Street Youth Services",
+      "categories": ["Youth", "Housing", "Shelter"],
+      "phone": "800-669-6196",
+      "publicAddress": "",
+      "intakeInstructions": "Young people experiencing homelessness or at risk can call 24/7. Ask for drop-in services, housing help or shelter intake.",
+      "sourceUrl": "https://larkinstreetyouth.org/get-help/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "San Francisco Community Health Center",
+      "categories": ["Medical"],
+      "phone": "415-292-3400",
+      "publicAddress": "",
+      "intakeInstructions": "Call for a primary care appointment. Confirm the location for your service before traveling.",
+      "sourceUrl": "https://www.sfcommunityhealth.org/appointments",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}

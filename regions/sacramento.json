@@ -1,0 +1,87 @@
+{
+  "name": "Sacramento",
+  "state": "CA",
+  "referral": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
+  "items": [
+    {
+      "name": "211 Sacramento — Shelter and Housing Access",
+      "categories": ["Housing", "Shelter", "Families"],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Call for a shelter assessment and housing referrals, including family shelter. If 211 does not connect, call 916-498-1000.",
+      "sourceUrl": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Salvation Army — Center of Hope",
+      "categories": ["Shelter"],
+      "phone": "916-442-0331",
+      "publicAddress": "1200 North B Street, Sacramento, CA 95811",
+      "intakeInstructions": "Emergency shelter for men and women. Call to confirm how to get referred or check in and whether space is available.",
+      "sourceUrl": "https://www.salvationarmyusa.org/ca/sacramento/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Sacramento Loaves & Fishes",
+      "categories": ["Food", "Hygiene"],
+      "phone": "916-446-0874",
+      "publicAddress": "",
+      "intakeInstructions": "Midday meals and daytime services. Check the program page or call to ask where and when to arrive.",
+      "sourceUrl": "https://www.sacloaves.org/programs-services",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Sacramento Food Bank & Family Services — Find Food",
+      "categories": ["Food"],
+      "phone": "",
+      "publicAddress": "",
+      "intakeInstructions": "Use the food finder to locate a pantry. Check distribution hours and what to bring before traveling.",
+      "sourceUrl": "https://www.sacramentofoodbank.org/find-food",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "WEAVE — Safe Shelter and Support",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "916-920-2952",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour support line for confidential help and to ask about safe shelter. Use a safe phone if possible.",
+      "sourceUrl": "https://www.weaveinc.org/safe-shelter",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Wind Youth Drop-In Center",
+      "categories": ["Youth", "Outreach"],
+      "phone": "916-561-4900",
+      "publicAddress": "815 S Street, Sacramento, CA",
+      "intakeInstructions": "Youth and young adults in crisis can contact the drop-in center. Call to confirm hours and ask about shelter referrals.",
+      "sourceUrl": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "WellSpace Health — Primary Care",
+      "categories": ["Medical"],
+      "phone": "916-737-5555",
+      "publicAddress": "",
+      "intakeInstructions": "Call to schedule primary care or pediatric care. Ask which clinic is closest and what to bring to your appointment.",
+      "sourceUrl": "https://www.wellspacehealth.org/get-care/schedule-an-appointment/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Legal Services of Northern California — Sacramento",
+      "categories": ["Legal", "Housing"],
+      "phone": "916-551-2150",
+      "publicAddress": "",
+      "intakeInstructions": "Call to ask about legal aid for eviction or other housing issues. Check the office page for intake hours and eligibility.",
+      "sourceUrl": "https://lsnc.net/office/sacramento",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}
