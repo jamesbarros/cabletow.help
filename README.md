@@ -11,7 +11,7 @@ node build.mjs
 python3 -m http.server 8000 --directory dist
 ````
 
-Open http://localhost:8000. Upload only dist/ to a private S3 bucket served through CloudFront with origin access control, HTTPS/ACM and DNS. No AWS resources are provisioned here. Explicit index.html paths work without URL rewrites.
+Open http://localhost:8000. See the [AWS infrastructure instructions](infra/README.md) for the Terraform stack that serves `dist/` through S3 and CloudFront. Explicit `index.html` paths work without URL rewrites.
 
 ## Maintain resources
 
