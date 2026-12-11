@@ -29,6 +29,10 @@ directly, nevertheless endeavor to be of service.
 - Phoenix and surrounding Maricopa County, Arizona
 - Boise and surrounding Ada County, Idaho
 - Humboldt County, California
+- Folsom, California
+- San Francisco, California
+- Sacramento, California
+- Simi Valley, Moorpark, and Thousand Oaks, California
 
 ## Build and preview
 
@@ -77,6 +81,10 @@ Edit referrals in the corresponding file under `regions/`.
 | Phoenix and surrounding Maricopa County      | [`regions/phoenix.json`](regions/phoenix.json)                 |
 | Boise and surrounding Ada County             | [`regions/boise.json`](regions/boise.json)                     |
 | Humboldt County                             | [`regions/humboldt.json`](regions/humboldt.json)               |
+| Folsom                                      | [`regions/folsom.json`](regions/folsom.json)                   |
+| San Francisco                               | [`regions/san-francisco.json`](regions/san-francisco.json)     |
+| Sacramento                                  | [`regions/sacramento.json`](regions/sacramento.json)           |
+| Simi Valley, Moorpark, and Thousand Oaks      | [`regions/east-ventura.json`](regions/east-ventura.json)       |
 | Referrals shown in every region              | [`regions/shared.json`](regions/shared.json)                   |
 
 Each referral is a JSON object with named fields. For example, an entry in

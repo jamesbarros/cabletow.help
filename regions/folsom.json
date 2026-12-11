@@ -1,0 +1,67 @@
+{
+  "name": "Folsom",
+  "state": "CA",
+  "referral": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
+  "items": [
+    {
+      "name": "211 Sacramento — Shelter and Housing Access",
+      "categories": ["Housing", "Shelter", "Families"],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Call for a shelter assessment and housing referrals, including family shelter. If 211 does not connect, call 916-498-1000.",
+      "sourceUrl": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Powerhouse Ministries — The Help Center",
+      "categories": ["Housing", "Medical", "Outreach"],
+      "phone": "916-983-0658",
+      "publicAddress": "11 Natoma Street, Folsom, CA 95630",
+      "intakeInstructions": "Call or visit during published hours for help with housing referrals, homelessness prevention or access to a medical clinic.",
+      "sourceUrl": "https://www.phmfolsom.org/helpcenter",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Twin Lakes Food Bank",
+      "categories": ["Food"],
+      "phone": "916-985-6232",
+      "publicAddress": "327 Montrose Drive, Folsom, CA 95630",
+      "intakeInstructions": "Groceries for residents of Folsom, El Dorado Hills and Granite Bay. Check distribution hours and what to bring.",
+      "sourceUrl": "https://twinlakesfoodbank.org/get-food/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "HART of Folsom — Winter Shelter",
+      "categories": ["Shelter", "Weather"],
+      "phone": "916-805-9746",
+      "publicAddress": "",
+      "intakeInstructions": "For unhoused adults living in Folsom. Published season: Jan 3–Feb 28, 2027. Call to confirm check-in at Upper Rodeo Park and availability.",
+      "sourceUrl": "https://www.hartoffolsom.org/winter-shelter",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Jake’s Journey Home",
+      "categories": ["Outreach", "Housing"],
+      "phone": "279-321-3199",
+      "publicAddress": "",
+      "intakeInstructions": "Call for help finding local outreach, housing and other support while experiencing homelessness.",
+      "sourceUrl": "https://www.folsom.ca.us/government/community-development/housing-services/housing-resources/homeless-information-and-referral",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "WEAVE — Safe Shelter and Support",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "916-920-2952",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour support line for confidential help and to ask about safe shelter. Use a safe phone if possible.",
+      "sourceUrl": "https://www.weaveinc.org/safe-shelter",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}
