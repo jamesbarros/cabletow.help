@@ -44,6 +44,7 @@ directly, nevertheless endeavor to be of service.
 | Simi Valley, Moorpark, and Thousand Oaks, California     | [`regions/east-ventura.json`](regions/east-ventura.json) |
 | Kingman, Arizona                                         | [`regions/kingman.json`](regions/kingman.json) |
 | Yavapai County, Arizona                                  | [`regions/yavapai.json`](regions/yavapai.json) |
+| Santa Barbara, California                                | [`regions/santa-barbara.json`](regions/santa-barbara.json) |
 
 ## Build and preview
 
