@@ -24,17 +24,19 @@ directly, nevertheless endeavor to be of service.
 
 ## Communities served
 
-- Glendale, Burbank, and Pasadena, California
-- Lancaster, Palmdale, and the Antelope Valley, California
-- Phoenix and surrounding Maricopa County, Arizona
-- Boise and surrounding Ada County, Idaho
-- Humboldt County, California
-- Folsom, California
-- San Francisco, California
-- Sacramento, California
-- Simi Valley, Moorpark, and Thousand Oaks, California
-- Kingman, Arizona
-- Yavapai County, Arizona
+| Area                                                     | Referral file |
+| -------------------------------------------------------- | --- |
+| Glendale, Burbank, and Pasadena, California              | [`regions/glendale.json`](regions/glendale.json) |
+| Lancaster, Palmdale, and the Antelope Valley, California | [`regions/antelope-valley.json`](regions/antelope-valley.json) |
+| Phoenix and surrounding Maricopa County, Arizona         | [`regions/phoenix.json`](regions/phoenix.json) |
+| Boise and surrounding Ada County, Idaho                  | [`regions/boise.json`](regions/boise.json) |
+| Humboldt County, California                              | [`regions/humboldt.json`](regions/humboldt.json) |
+| Folsom, California                                       | [`regions/folsom.json`](regions/folsom.json) |
+| San Francisco, California                                | [`regions/san-francisco.json`](regions/san-francisco.json) |
+| Sacramento, California                                   | [`regions/sacramento.json`](regions/sacramento.json) |
+| Simi Valley, Moorpark, and Thousand Oaks, California     | [`regions/east-ventura.json`](regions/east-ventura.json) |
+| Kingman, Arizona                                         | [`regions/kingman.json`](regions/kingman.json) |
+| Yavapai County, Arizona                                  | [`regions/yavapai.json`](regions/yavapai.json) |
 
 ## Build and preview
 
@@ -45,6 +47,7 @@ in a virtual environment once per checkout.
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
+node validate-resources.mjs
 node build.mjs
 python3 -m http.server 8000 --directory dist
 ```
@@ -57,10 +60,29 @@ instructions](infra/README.md). Explicit `index.html` paths work without URL rew
 
 Each region's page has one link per PDF. Open the guide, then print or save it
 from your PDF viewer. The build creates both guides in `dist/<region>/` from the
-same referrals as the website. Print
-the full-size guide on US Letter paper. For the pocket booklet, print at actual
-size on US Letter, double-sided, flipping on the long edge. Cut each sheet across
-its horizontal center, fold each strip in half, and nest the strips in page order.
+same referrals as the website. Print the full-size guide on US Letter paper.
+For the pocket booklet, print at actual size on US Letter, double-sided,
+flipping on the long edge. Cut each sheet across its horizontal center, fold
+each strip in half, and nest the strips in page order.
+
+### Where to make changes
+
+| To change | Edit |
+| --- | --- |
+| Referrals or the order of regions on the homepage | [`regions/`](regions/) |
+| About page wording | [`site/about.html`](site/about.html) |
+| Shared page layout, homepage, or regional pages | [`build.mjs`](build.mjs) |
+| Website styling | [`style.css`](style.css) |
+| Printable guide layout | [`build-guides.py`](build-guides.py) |
+| Referral data rules and error messages | [`validate-resources.mjs`](validate-resources.mjs) |
+| PR checks or deployment | [`.github/workflows/`](.github/workflows/) |
+| AWS infrastructure | [`infra/`](infra/) |
+
+The site generator passes the same referral data to the PDF script. Run
+`node build.mjs` to regenerate the site and both guides for every region. Make
+changes in the source files and keep the generated `dist/` files out of commits.
+The About page's `{{…}}` placeholders use the project's wording in `build.mjs`,
+including the motto and dedication printed in the guides.
 
 ## Maintain resources
 
@@ -74,22 +96,8 @@ source. If you are comfortable editing the data, open a pull request against
 `main`. The [regional stewardship model](docs/regional-stewardship.md) describes
 how community groups and individuals can take part.
 
-Edit referrals in the corresponding file under `regions/`.
-
-| Area                                         | File                                                           |
-| -------------------------------------------- | -------------------------------------------------------------- |
-| Glendale, Burbank, and Pasadena              | [`regions/glendale.json`](regions/glendale.json)               |
-| Lancaster, Palmdale, and the Antelope Valley | [`regions/antelope-valley.json`](regions/antelope-valley.json) |
-| Phoenix and surrounding Maricopa County      | [`regions/phoenix.json`](regions/phoenix.json)                 |
-| Boise and surrounding Ada County             | [`regions/boise.json`](regions/boise.json)                     |
-| Humboldt County                             | [`regions/humboldt.json`](regions/humboldt.json)               |
-| Folsom                                      | [`regions/folsom.json`](regions/folsom.json)                   |
-| San Francisco                               | [`regions/san-francisco.json`](regions/san-francisco.json)     |
-| Sacramento                                  | [`regions/sacramento.json`](regions/sacramento.json)           |
-| Simi Valley, Moorpark, and Thousand Oaks      | [`regions/east-ventura.json`](regions/east-ventura.json)       |
-| Kingman                                      | [`regions/kingman.json`](regions/kingman.json)                 |
-| Yavapai County                               | [`regions/yavapai.json`](regions/yavapai.json)                 |
-| Referrals shown in every region              | [`regions/shared.json`](regions/shared.json)                   |
+Find your [region's file](#communities-served) to edit local referrals. Edit
+[`regions/shared.json`](regions/shared.json) for referrals shown in every region.
 
 Each referral is a JSON object with named fields. For example, an entry in
 `regions/shared.json` looks like this.

@@ -17,8 +17,20 @@ from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemp
 
 PAPER_WIDTH, PAPER_HEIGHT = letter
 PANEL_WIDTH, PANEL_HEIGHT = PAPER_WIDTH / 2, PAPER_HEIGHT / 2
+PANELS_PER_SIDE = 4
+PANELS_PER_SHEET = 2 * PANELS_PER_SIDE
+LOCAL_PANELS_PER_BOOKLET = 5
+PANEL_POSITIONS = (
+    (0, PANEL_HEIGHT),
+    (PANEL_WIDTH, PANEL_HEIGHT),
+    (0, 0),
+    (PANEL_WIDTH, 0),
+)
 
-CALL_FIRST = "Call before traveling. Confirm eligibility, opening hours and availability. No listing guarantees a bed."
+CALL_FIRST = (
+    "Call before traveling. Confirm eligibility, opening hours and availability. "
+    "No listing guarantees a bed."
+)
 REVIEW_NOTE = "Confirm details and availability directly with the provider."
 HELPING = (
     "Ask what the person needs today. With their permission, call the provider together. "
@@ -36,28 +48,49 @@ REFERRAL_CHECKLIST = (
 def guide_styles(pocket):
     body_size = 11.5 if pocket else 12
     body = ParagraphStyle(
-        "Body", fontSize=body_size, leading=body_size * 1.23, spaceAfter=4 if pocket else 3,
+        "Body",
+        fontSize=body_size,
+        leading=body_size * 1.23,
+        spaceAfter=4 if pocket else 3,
     )
     return {
         "body": body,
         "title": ParagraphStyle(
-            "Title", parent=body, fontName="Helvetica-Bold",
-            fontSize=25 if pocket else 32, leading=28 if pocket else 36,
-            spaceBefore=6, spaceAfter=12, keepWithNext=True,
+            "Title",
+            parent=body,
+            fontName="Helvetica-Bold",
+            fontSize=25 if pocket else 32,
+            leading=28 if pocket else 36,
+            spaceBefore=6,
+            spaceAfter=12,
+            keepWithNext=True,
         ),
         "section": ParagraphStyle(
-            "Section", parent=body, fontName="Helvetica-Bold",
-            fontSize=15 if pocket else 18, leading=18 if pocket else 22,
-            spaceBefore=10, spaceAfter=8, keepWithNext=True,
+            "Section",
+            parent=body,
+            fontName="Helvetica-Bold",
+            fontSize=15 if pocket else 18,
+            leading=18 if pocket else 22,
+            spaceBefore=10,
+            spaceAfter=8,
+            keepWithNext=True,
         ),
         "name": ParagraphStyle(
-            "Referral name", parent=body, fontName="Helvetica-Bold",
-            fontSize=body_size + 1, leading=body_size * 1.36,
-            spaceBefore=7, spaceAfter=3, keepWithNext=True,
+            "Referral name",
+            parent=body,
+            fontName="Helvetica-Bold",
+            fontSize=body_size + 1,
+            leading=body_size * 1.36,
+            spaceBefore=7,
+            spaceAfter=3,
+            keepWithNext=True,
         ),
         "details": ParagraphStyle(
-            "Referral details", parent=body, fontSize=body_size - 1,
-            leading=body_size * 1.15, textColor=colors.HexColor("#353535"),
+            "Referral details",
+            parent=body,
+            fontSize=body_size - 1,
+            leading=body_size * 1.15,
+            textColor=colors.HexColor("#353535"),
         ),
     }
 
@@ -69,9 +102,12 @@ def referral_card(item, region, styles, pocket):
         details.append(f'<b>{escape(item["phone"])}</b>')
 
     source = item["sourceUrl"] or region["referral"]
-    # Give people with only a printed copy a website they can type.
+    # On pocket panels, use the space for the phone number when one is available.
     if not pocket or not item["phone"]:
-        source_label = urlsplit(source).netloc if pocket else source.removeprefix("https://").removeprefix("http://")
+        if pocket:
+            source_label = urlsplit(source).netloc
+        else:
+            source_label = source.removeprefix("https://").removeprefix("http://")
         details.append(f'<link href={quoteattr(source)}>{escape(source_label)}</link>')
 
     body = [Paragraph(" · ".join(details), styles["details"])]
@@ -87,6 +123,7 @@ def referral_card(item, region, styles, pocket):
 def guide_story(region, shared_referrals, reviewed, identity, pocket):
     styles = guide_styles(pocket)
     region_url = f'cabletow.help/{region["slug"]}/index.html'
+    region_link = f'<link href="https://{escape(region_url)}">{escape(region_url)}</link>'
     story = [
         Paragraph("CABLE TOW", styles["details"]),
         Paragraph("Community assistance &amp; emergency referrals", styles["title"]),
@@ -95,17 +132,18 @@ def guide_story(region, shared_referrals, reviewed, identity, pocket):
         Paragraph("<b>211</b> Shelter, food and community referrals", styles["body"]),
         Paragraph("<b>988</b> Suicide and emotional crisis support", styles["body"]),
         Paragraph(CALL_FIRST, styles["body"]),
-        Paragraph(f'<link href="https://{escape(region_url)}">{escape(region_url)}</link>', styles["body"]),
+        Paragraph(region_link, styles["body"]),
         Paragraph(f"Source review {escape(reviewed)}. {REVIEW_NOTE}", styles["details"]),
     ]
     local = region["items"]
     sections = [("Local referrals", local), ("Help in every region", shared_referrals)]
     if pocket:
-        # Leave the cover, shared contacts, and final panel for instructions and hotlines.
-        # Spread the local listings across the other five panels at a comfortable type size.
+        # Reserve the cover, shared contacts panel, and back cover.
+        # Divide local listings evenly across the remaining panels, rounding up.
         sections = [("Help in every region", shared_referrals)]
         next_item = 0
-        for panels_left in range(min(len(local), 5), 0, -1):
+        local_panels = min(len(local), LOCAL_PANELS_PER_BOOKLET)
+        for panels_left in range(local_panels, 0, -1):
             count = (len(local) - next_item + panels_left - 1) // panels_left
             sections.append(("Local referrals", local[next_item : next_item + count]))
             next_item += count
@@ -124,7 +162,7 @@ def guide_story(region, shared_referrals, reviewed, identity, pocket):
         for number, instruction in enumerate(REFERRAL_CHECKLIST, start=1):
             story.append(Paragraph(f"<b>{number}.</b> {instruction}", styles["body"]))
         story.append(Paragraph(CALL_FIRST, styles["body"]))
-        story.append(Paragraph(f'<link href="https://{escape(region_url)}">{escape(region_url)}</link>', styles["body"]))
+        story.append(Paragraph(region_link, styles["body"]))
     else:
         story.append(Paragraph(HELPING, styles["body"]))
     story.extend([
@@ -139,8 +177,14 @@ def render_guide(target, region, shared_referrals, reviewed, identity, pocket=Fa
     margin = 20 if pocket else 36
     title = f'{region["name"]} | Cable Tow {"pocket" if pocket else "full-size"} guide'
     document = SimpleDocTemplate(
-        target, pagesize=paper, title=title, author="Cable Tow",
-        leftMargin=margin, rightMargin=margin, topMargin=margin, bottomMargin=margin + 8,
+        target,
+        pagesize=paper,
+        title=title,
+        author="Cable Tow",
+        leftMargin=margin,
+        rightMargin=margin,
+        topMargin=margin,
+        bottomMargin=margin + 8,
     )
 
     def page_footer(canvas, page):
@@ -170,19 +214,25 @@ def add_cut_and_fold_marks(page):
 def impose_booklet(logical_pdf, target, region):
     """Put two folded strips on each sheet, with duplex long-edge page order."""
     pages = PdfReader(logical_pdf).pages
-    panel_count = ((len(pages) + 7) // 8) * 8
-    positions = ((0, PANEL_HEIGHT), (PANEL_WIDTH, PANEL_HEIGHT), (0, 0), (PANEL_WIDTH, 0))
+    # Round up to whole sheets so unused panels can be left blank.
+    sheet_count = (len(pages) + PANELS_PER_SHEET - 1) // PANELS_PER_SHEET
+    panel_count = sheet_count * PANELS_PER_SHEET
     writer = PdfWriter()
-    writer.add_metadata({"/Title": f'{region["name"]} | Cable Tow pocket guide', "/Author": "Cable Tow"})
+    writer.add_metadata({
+        "/Title": f'{region["name"]} | Cable Tow pocket guide',
+        "/Author": "Cable Tow",
+    })
 
-    for offset in range(0, panel_count // 2, 4):
+    for offset in range(0, panel_count // 2, PANELS_PER_SIDE):
         first = 1 + offset
         last = panel_count - offset
+        # A single sheet's front reads 8, 1 / 6, 3 and its back reads 2, 7 / 4, 5.
+        # Each pair is one strip, read from left to right before folding.
         front = (last, first, last - 2, first + 2)
         back = (first + 1, last - 1, first + 3, last - 3)
         for side in (front, back):
             sheet = writer.add_blank_page(PAPER_WIDTH, PAPER_HEIGHT)
-            for number, (x, y) in zip(side, positions):
+            for number, (x, y) in zip(side, PANEL_POSITIONS):
                 if number <= len(pages):
                     sheet.merge_translated_page(pages[number - 1], x, y)
             add_cut_and_fold_marks(sheet)
@@ -195,10 +245,10 @@ def main():
     output = Path(sys.argv[1])
     data = json.load(sys.stdin.buffer)
     identity = data["identity"]
+    shared = data["sharedReferrals"]
+    reviewed = data["reviewed"]
     for region in data["regions"]:
         folder = output / region["slug"]
-        shared = data["sharedReferrals"]
-        reviewed = data["reviewed"]
         render_guide(str(folder / "guide.pdf"), region, shared, reviewed, identity)
 
         logical_pdf = BytesIO()
