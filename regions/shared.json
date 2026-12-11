@@ -13,7 +13,9 @@
     "phone": "211",
     "publicAddress": "",
     "intakeInstructions": "Ask for local services, eligibility, and a confirmed intake destination.",
-    "sourceUrl": ""
+    "sourceUrl": "",
+    "lastHumanReviewDate": "",
+    "reviewedBy": ""
   },
   {
     "name": "Suicide & Crisis Lifeline",
@@ -21,7 +23,9 @@
     "phone": "988",
     "publicAddress": "",
     "intakeInstructions": "Call or text for immediate emotional crisis support.",
-    "sourceUrl": "https://988lifeline.org/"
+    "sourceUrl": "https://988lifeline.org/",
+    "lastHumanReviewDate": "",
+    "reviewedBy": ""
   },
   {
     "name": "National Domestic Violence Hotline",
@@ -29,7 +33,9 @@
     "phone": "800-799-7233",
     "publicAddress": "",
     "intakeInstructions": "Use a safe device if possible. Call for confidential support and safety planning.",
-    "sourceUrl": "https://www.thehotline.org/"
+    "sourceUrl": "https://www.thehotline.org/",
+    "lastHumanReviewDate": "",
+    "reviewedBy": ""
   },
   {
     "name": "VA homeless veterans hotline",
@@ -37,6 +43,8 @@
     "phone": "877-424-3838",
     "publicAddress": "",
     "intakeInstructions": "24-hour assistance for veterans experiencing or at risk of homelessness.",
-    "sourceUrl": "https://www.va.gov/homeless/"
+    "sourceUrl": "https://www.va.gov/homeless/",
+    "lastHumanReviewDate": "",
+    "reviewedBy": ""
   }
 ]

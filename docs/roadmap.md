@@ -2,12 +2,13 @@
 
 ## Implemented
 
-- A mobile-friendly English referral directory serving three regions, with no
+- A mobile-friendly English referral directory serving five regions, with no
   JavaScript required for the directory or downloads.
 - Downloadable full-size US Letter guides and quarter-letter pocket booklets laid
   out for double-sided US Letter printing.
 - Editorial and regional stewardship documentation. The process is documented and
   ready for volunteers to try as regions find stewards.
+- Per-entry human review dates and reviewer names on the site and in the guides.
 
 ## Planned
 
@@ -25,4 +26,4 @@
   process as they use it.
 - Spanish-language pages and printable guides, with plain-language and accessibility
   review in both English and Spanish.
-- Per-entry verification dates and methods, and offline access to the website.
+- Per-entry verification methods and offline access to the website.

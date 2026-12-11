@@ -27,6 +27,8 @@ directly, nevertheless endeavor to be of service.
 - Glendale, Burbank, and Pasadena, California
 - Lancaster, Palmdale, and the Antelope Valley, California
 - Phoenix and surrounding Maricopa County, Arizona
+- Boise and surrounding Ada County, Idaho
+- Humboldt County, California
 
 ## Build and preview
 
@@ -47,13 +49,18 @@ static files built from `main`. Terraform manages the private S3 origin,
 CloudFront distribution, and related AWS resources. See the [AWS infrastructure
 instructions](infra/README.md). Explicit `index.html` paths work without URL rewrites.
 
-Each region's page has links to open, print, or download both PDFs. The build
-creates them in `dist/<region>/` from the same referrals as the website. Print
+Each region's page has one link per PDF. Open the guide, then print or save it
+from your PDF viewer. The build creates both guides in `dist/<region>/` from the
+same referrals as the website. Print
 the full-size guide on US Letter paper. For the pocket booklet, print at actual
 size on US Letter, double-sided, flipping on the long edge. Cut each sheet across
 its horizontal center, fold each strip in half, and nest the strips in page order.
 
 ## Maintain resources
+
+We’re looking for human contributors to review local referrals and keep them
+current. Checking a public source, calling a provider, or reporting a single
+outdated listing all help.
 
 You can suggest a correction through a regional steward where one is available,
 or open a GitHub issue with the region, provider, proposed correction, and public
@@ -68,6 +75,8 @@ Edit referrals in the corresponding file under `regions/`.
 | Glendale, Burbank, and Pasadena              | [`regions/glendale.json`](regions/glendale.json)               |
 | Lancaster, Palmdale, and the Antelope Valley | [`regions/antelope-valley.json`](regions/antelope-valley.json) |
 | Phoenix and surrounding Maricopa County      | [`regions/phoenix.json`](regions/phoenix.json)                 |
+| Boise and surrounding Ada County             | [`regions/boise.json`](regions/boise.json)                     |
+| Humboldt County                             | [`regions/humboldt.json`](regions/humboldt.json)               |
 | Referrals shown in every region              | [`regions/shared.json`](regions/shared.json)                   |
 
 Each referral is a JSON object with named fields. For example, an entry in
@@ -80,7 +89,9 @@ Each referral is a JSON object with named fields. For example, an entry in
   "phone": "988",
   "publicAddress": "",
   "intakeInstructions": "Call or text for immediate emotional crisis support.",
-  "sourceUrl": "https://988lifeline.org/"
+  "sourceUrl": "https://988lifeline.org/",
+  "lastHumanReviewDate": "",
+  "reviewedBy": ""
 }
 ```
 
@@ -92,6 +103,12 @@ Use one word or a hyphenated label per category, and match the capitalization of
 existing categories. Use a full `https://` or `http://` address for links. Phone numbers
 can be three-digit service numbers or ten-digit US numbers with an optional `+1`. Put
 any extension in `intakeInstructions`.
+
+Leave `lastHumanReviewDate` and `reviewedBy` as `""` until a person checks the
+listing. After a review, enter the date in `YYYY-MM-DD` format and the reviewer's
+chosen public name or handle. Both appear on the site and in the PDFs. Keep
+personal contact information out of the reviewer field. See the [editorial
+standards](docs/editorial-standards.md#how-to-verify-a-change) for what to check.
 
 To add a region, copy an existing region file to `regions/<slug>.json`, fill in its
 name, state, referral URL, and listings, and add the slug to

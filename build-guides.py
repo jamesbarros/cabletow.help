@@ -19,7 +19,7 @@ PAPER_WIDTH, PAPER_HEIGHT = letter
 PANEL_WIDTH, PANEL_HEIGHT = PAPER_WIDTH / 2, PAPER_HEIGHT / 2
 
 CALL_FIRST = "Call before traveling. Confirm eligibility, opening hours and availability. No listing guarantees a bed."
-REVIEW_NOTE = "Information reviewed from published sources. Details and availability were not confirmed by phone."
+REVIEW_NOTE = "Confirm details and availability directly with the provider."
 HELPING = (
     "Ask what the person needs today. With their permission, call the provider together. "
     "Confirm how to get there and what to bring. If someone is fleeing abuse, use a safe phone "
@@ -78,6 +78,9 @@ def referral_card(item, region, styles, pocket):
     if item["publicAddress"]:
         body.append(Paragraph(escape(item["publicAddress"]), styles["body"]))
     body.append(Paragraph(escape(item["intakeInstructions"]), styles["body"]))
+    if item.get("lastHumanReviewDate") and item.get("reviewedBy"):
+        review = f'Human reviewed {item["lastHumanReviewDate"]} by {item["reviewedBy"]}'
+        body.append(Paragraph(escape(review), styles["details"]))
     return KeepTogether([name, *body])
 
 

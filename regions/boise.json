@@ -1,0 +1,107 @@
+{
+  "name": "Boise · Ada County",
+  "state": "ID",
+  "referral": "https://healthandwelfare.idaho.gov/services-programs/211",
+  "items": [
+    {
+      "name": "CATCH — Ada County Housing Help",
+      "categories": ["Housing", "Shelter", "Families"],
+      "phone": "208-336-4663",
+      "publicAddress": "",
+      "intakeInstructions": "Call the Ada County housing line for an assessment and referrals. Ask about immediate options if you need somewhere to sleep tonight.",
+      "sourceUrl": "https://www.catchidaho.org/get-help",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "River of Life Men's Shelter",
+      "categories": ["Shelter", "Food"],
+      "phone": "208-389-9840",
+      "publicAddress": "575 S 13th Street, Boise, ID 83702",
+      "intakeInstructions": "Overnight shelter for men. Call to confirm check-in time and availability before traveling.",
+      "sourceUrl": "https://boiserm.org/wp-content/uploads/2024/03/RealChangeCertificate.pdf",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "City Light Home for Women & Children",
+      "categories": ["Shelter", "Women", "Families"],
+      "phone": "208-368-9901",
+      "publicAddress": "1404 W Jefferson Street, Boise, ID 83702",
+      "intakeInstructions": "Emergency shelter for women and children. Call for check-in instructions and confirm availability before traveling.",
+      "sourceUrl": "https://boiserm.org/wp-content/uploads/2024/03/RealChangeCertificate.pdf",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Interfaith Sanctuary Shelter Home",
+      "categories": ["Shelter", "Families"],
+      "phone": "208-343-2630",
+      "publicAddress": "",
+      "intakeInstructions": "Adults and families can join the waitlist using the form on the Get Help page. Intake is by appointment. Call if you need help applying.",
+      "sourceUrl": "https://ifshelterhome.org/get-help/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Women's and Children's Alliance",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "208-343-7025",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour confidential domestic violence hotline for safety planning or to ask about safe shelter. Use a safe phone if possible.",
+      "sourceUrl": "https://wcaboise.org/get-help/shelter/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Hays House — Idaho Youth Ranch",
+      "categories": ["Youth", "Shelter"],
+      "phone": "208-322-2308",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour help line for emergency shelter and support for youth ages 9–17.",
+      "sourceUrl": "https://www.youthranch.org/hays-house",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Corpus Commons",
+      "categories": ["Food", "Hygiene"],
+      "phone": "208-426-0039",
+      "publicAddress": "525 S Americana Boulevard, Boise, ID 83702",
+      "intakeInstructions": "Day center with breakfast, lunch, showers and laundry. Check current hours and laundry sign-up before visiting.",
+      "sourceUrl": "https://corpuscommons.org/services/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "The Idaho Foodbank — Food Assistance Locator",
+      "categories": ["Food"],
+      "phone": "",
+      "publicAddress": "",
+      "intakeInstructions": "Enter your ZIP code to find a nearby pantry. Contact the pantry to check hours and what to bring.",
+      "sourceUrl": "https://idahofoodbank.org/get-help/getfood/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Terry Reilly Health Services — Boise 23rd Street",
+      "categories": ["Medical"],
+      "phone": "208-344-3512",
+      "publicAddress": "300 S 23rd Street, Boise, ID 83702",
+      "intakeInstructions": "Medical and behavioral health care. Call the clinic to ask about appointments and payment options.",
+      "sourceUrl": "https://www.trhs.org/locations",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Idaho Legal Aid Services — Housing Advice",
+      "categories": ["Housing", "Legal"],
+      "phone": "208-746-7541",
+      "publicAddress": "",
+      "intakeInstructions": "Call the legal advice line to ask about eviction or another housing legal issue. Check intake hours and eligibility.",
+      "sourceUrl": "https://idaholegalaid.org/legal-advice-line",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}

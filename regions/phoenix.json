@@ -9,7 +9,9 @@
       "phone": "602-229-5155",
       "publicAddress": "",
       "intakeInstructions": "Single adults: start with the welcome center for shelter assessment and referrals. Call to confirm the correct entrance on S 12th Avenue before traveling.",
-      "sourceUrl": "https://www.maricopa.gov/5917/Help-with-Homelessness"
+      "sourceUrl": "https://www.maricopa.gov/5917/Help-with-Homelessness",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Family Housing Hub / UMOM",
@@ -17,7 +19,9 @@
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Families with children under 18: request Family Housing Hub assessment. Shelter is subject to capacity.",
-      "sourceUrl": "https://www.fhhub.org/home"
+      "sourceUrl": "https://www.fhhub.org/home",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "UMOM Halle Women's Center",
@@ -25,7 +29,9 @@
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Emergency shelter program for single women without children. Ask 211 about current intake or consult UMOM's help page.",
-      "sourceUrl": "https://www.umom.org/find-help/"
+      "sourceUrl": "https://www.umom.org/find-help/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Sojourner Center",
@@ -33,7 +39,9 @@
       "phone": "602-244-0089",
       "publicAddress": "",
       "intakeInstructions": "24-hour confidential support for domestic violence, sexual assault and trafficking. Call for shelter screening.",
-      "sourceUrl": "https://www.sojournercenter.org/contact-us/"
+      "sourceUrl": "https://www.sojournercenter.org/contact-us/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "André House",
@@ -41,7 +49,9 @@
       "phone": "",
       "publicAddress": "",
       "intakeInstructions": "Dinner and basic-needs services. Consult the official service schedule before visiting.",
-      "sourceUrl": "https://andrehouse.org/what-we-do/"
+      "sourceUrl": "https://andrehouse.org/what-we-do/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Justa Center",
@@ -49,7 +59,9 @@
       "phone": "",
       "publicAddress": "1001 W Jefferson Street, Phoenix, AZ 85007",
       "intakeInstructions": "Day center for unhoused adults 55 and older. Intake in person; check the current schedule. Not an overnight shelter.",
-      "sourceUrl": "https://www.justacenter.org/daycenter"
+      "sourceUrl": "https://www.justacenter.org/daycenter",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Circle the City",
@@ -57,7 +69,9 @@
       "phone": "",
       "publicAddress": "",
       "intakeInstructions": "Health care for people experiencing homelessness. Check the contact page for clinic access.",
-      "sourceUrl": "https://circlethecity.org/contact-us/"
+      "sourceUrl": "https://circlethecity.org/contact-us/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Youth crisis and shelter hotline",
@@ -65,7 +79,9 @@
       "phone": "602-841-5799",
       "publicAddress": "",
       "intakeInstructions": "24-hour hotline for youth ages 12–17 seeking shelter or support.",
-      "sourceUrl": "https://www.phoenix.gov/administration/departments/housing/resident-programs/community-resources.html"
+      "sourceUrl": "https://www.phoenix.gov/administration/departments/housing/resident-programs/community-resources.html",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Phoenix cooling centers",
@@ -73,7 +89,9 @@
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Check current cooling and hydration locations; seasonal hours vary. Call 911 for a heat-related medical emergency.",
-      "sourceUrl": "https://www.phoenix.gov/administration/departments/emergency/be-informed/cooling-centers.html"
+      "sourceUrl": "https://www.phoenix.gov/administration/departments/emergency/be-informed/cooling-centers.html",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     }
   ]
 }
