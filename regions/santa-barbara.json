@@ -1,0 +1,117 @@
+{
+  "name": "Santa Barbara",
+  "state": "CA",
+  "referral": "https://211santabarbaracounty.org/",
+  "items": [
+    {
+      "name": "Santa Barbara Rescue Mission — Emergency Shelter",
+      "categories": ["Shelter", "Food", "Hygiene"],
+      "phone": "805-966-1316",
+      "publicAddress": "535 E Yanonali Street, Santa Barbara, CA 93103",
+      "intakeInstructions": "Walk-in overnight shelter for adults 18 and older. Call to confirm check-in time and availability. Ask about meals and showers.",
+      "sourceUrl": "https://sbrm.org/programs/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Santa Barbara County — Coordinated Entry",
+      "categories": ["Housing", "Shelter"],
+      "phone": "805-621-6882",
+      "publicAddress": "",
+      "intakeInstructions": "Call for a housing assessment and referrals if you or your family are experiencing homelessness. For general resources, call 211.",
+      "sourceUrl": "https://211santabarbaracounty.org/211-service/211santaba-94937193/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Casa Cacique — Referral-Based Shelter",
+      "categories": ["Shelter", "Housing"],
+      "phone": "805-745-6576",
+      "publicAddress": "",
+      "intakeInstructions": "Call the front desk to ask how to get a referral. The regular shelter requires a referral, so confirm next steps before traveling.",
+      "sourceUrl": "https://santabarbaraca.gov/CasaCacique",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Transition House — Family Shelter",
+      "categories": ["Families", "Shelter", "Housing"],
+      "phone": "805-966-9668",
+      "publicAddress": "",
+      "intakeInstructions": "For families with children under 18 who have lived in Santa Barbara County for at least six months. Call for eligibility and the waitlist.",
+      "sourceUrl": "https://www.transitionhouse.com/get-help/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Freedom Warming Centers",
+      "categories": ["Shelter", "Weather"],
+      "phone": "805-203-3666",
+      "publicAddress": "",
+      "intakeInstructions": "Seasonal overnight shelter on qualifying cold or rainy nights. Call for tonight’s opening, location and check-in time before traveling.",
+      "sourceUrl": "https://santabarbaraca.gov/government/priorities-policies/homelessness-initiatives",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Foodbank of Santa Barbara County — Find Food",
+      "categories": ["Food"],
+      "phone": "805-357-5761",
+      "publicAddress": "",
+      "intakeInstructions": "Use the online schedule to find a nearby free grocery distribution. Call for immediate information or to ask about senior home delivery.",
+      "sourceUrl": "https://foodbanksbc.org/get-help/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Domestic Violence Solutions — Crisis Line",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "805-964-5245",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour crisis line for confidential support, safety planning and shelter screening. Use a safe phone if possible.",
+      "sourceUrl": "https://dvsolutions.org/get-help/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Noah’s Anchorage — Youth Shelter",
+      "categories": ["Youth", "Shelter", "Outreach"],
+      "phone": "805-963-8775",
+      "publicAddress": "",
+      "intakeInstructions": "Free temporary shelter and drop-in support for youth ages 12–17. Call any time to ask about intake, availability and next steps.",
+      "sourceUrl": "https://www.ciymca.org/locations/youth-family-services-ymca/noahs-anchorage-ymca/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "New Beginnings — Safe Parking",
+      "categories": ["Shelter", "Housing"],
+      "phone": "805-845-8492",
+      "publicAddress": "",
+      "intakeInstructions": "Overnight parking for eligible people living in vehicles. Call for an intake appointment. Current vehicle registration and insurance are required.",
+      "sourceUrl": "https://santabarbaraca.gov/government/priorities-policies/homelessness-initiatives/new-beginnings-safe-parking-program",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Santa Barbara Neighborhood Clinics",
+      "categories": ["Medical"],
+      "phone": "805-617-7889",
+      "publicAddress": "",
+      "intakeInstructions": "Call for a primary care appointment and ask which clinic is closest. Ask about sliding fees if you are uninsured.",
+      "sourceUrl": "https://www.sbclinics.org/about/contact-us",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Legal Aid Foundation — Santa Barbara",
+      "categories": ["Legal", "Housing"],
+      "phone": "805-963-6754",
+      "publicAddress": "",
+      "intakeInstructions": "Call the Santa Barbara office for civil legal intake, including help with eviction or loss of a housing subsidy. Income limits apply.",
+      "sourceUrl": "https://lafsbc.org/services/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}
