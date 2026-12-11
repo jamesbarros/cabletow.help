@@ -1,0 +1,25 @@
+<div>
+  <template id="helping">
+    <h2>Helping someone?</h2>
+    <p data-unless="pocket">
+      Ask what the person needs today. With their permission, call the provider together.
+      Confirm how to get there and what to bring. If someone is fleeing abuse, use a safe phone
+      and keep their location private.
+    </p>
+    <p data-if="pocket">
+      <b>1.</b> Ask what the person needs today, including food, a safe place to sleep, or medical help.
+    </p>
+    <p data-if="pocket">
+      <b>2.</b> With permission, call together. Ask about eligibility, hours, availability and what to bring.
+    </p>
+    <p data-if="pocket">
+      <b>3.</b> Confirm the address and transportation before leaving. Ask about children, pets or
+      accessibility when relevant.
+    </p>
+    <p data-if="pocket"><b>4.</b> If someone is fleeing abuse, use a safe phone and keep their location private.</p>
+    <p data-if="pocket" data-include="call-first" />
+    <p data-if="pocket" data-include="region-link" />
+    <p><b>{{motto}}</b></p>
+    <p class="details">{{dedication}}</p>
+  </template>
+</div>

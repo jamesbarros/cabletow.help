@@ -12,13 +12,9 @@ const regions = regionSlugs.map((slug) => ({
 }));
 const sharedReferrals = readRegionFile("shared.json");
 
-const identity = {
-  tagline: "Extending the reach of our charity.",
-  motto: "Charity within our means. Compassion without measure.",
-  promise: "We cannot always provide the help someone needs, but we can help them find it.",
-  dedication:
-    "Dedicated to those who find themselves in need, to those who labor to relieve their suffering, and to those who, finding themselves unable to offer relief directly, nevertheless endeavor to be of service.",
-};
+const siteDirectory = new URL("./site/", import.meta.url);
+const identity = JSON.parse(fs.readFileSync(new URL("identity.json", siteDirectory), "utf8"));
+const templates = new Map();
 
 const htmlEntities = {
   "&": "&amp;",
@@ -42,52 +38,43 @@ function indentHtml(html, spaces) {
   return html.replace(/^.+/gm, (line) => indent + line);
 }
 
-function renderPage(title, content, rootPath = "") {
-  const pageTitle = escapeHtml(title);
+function renderTemplate(filename, values = {}, block) {
+  if (!templates.has(filename)) {
+    const html = fs.readFileSync(new URL(filename, siteDirectory), "utf8");
+    const blocks = new Map(
+      [...html.matchAll(/<template\s+id="([\w-]+)"\s*>([\s\S]*?)<\/template>/g)]
+        .map(([, name, content]) => [name, content.trim()]),
+    );
+    templates.set(filename, { html: html.trimEnd(), blocks });
+  }
 
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="referrer" content="no-referrer">
-    <title>${pageTitle} | Cable Tow</title>
-    <link rel="stylesheet" href="${rootPath}style.css">
-  </head>
-  <body>
-    <header>
-      <nav class="site-nav" aria-label="Site">
-        <a href="${rootPath}index.html">Cable Tow · Home</a>
-        <a href="${rootPath}about.html">About</a>
-      </nav>
-      <h1>${pageTitle}</h1>
-    </header>
-    <main>
-      <aside class="emergency">
-        <strong>Immediate danger or medical emergency? <a href="tel:911">Call 911</a>.</strong>
-        <div class="actions">
-          <a href="tel:211">Community help: 211</a>
-          <a href="tel:988">Crisis: 988</a>
-        </div>
-      </aside>
-${indentHtml(content, 6)}
-    </main>
-    <footer>
-      <p>
-        Free community referral directory. No religious affiliation or membership required to use it.
-        Cable Tow does not provide shelter or emergency response. Availability is not live.
-        Call before traveling.
-      </p>
-      <small>
-        Directory source review: ${escapeHtml(reviewed)}. Confirm details with the provider.
-        <a href="${rootPath}about.html#contribute">Help review listings</a>.
-        <a href="https://github.com/jamesbarros/cabletow.help">Source and corrections</a>.
-        Do not submit personal or identifying information.
-      </small>
-    </footer>
-  </body>
-</html>
-`;
+  const template = templates.get(filename);
+  const html = block ? template.blocks.get(block) : template.html;
+  if (html === undefined) {
+    throw new Error(`Missing template block "${block}" in site/${filename}.`);
+  }
+
+  // Triple braces insert already-rendered blocks. Escape plain data by default.
+  return html.replace(/{{{\s*(\w+)\s*}}}|{{\s*(\w+)\s*}}/g, (_, blockKey, textKey) => {
+    const key = blockKey ?? textKey;
+    if (!Object.hasOwn(values, key)) {
+      throw new Error(`Unknown template field "${key}" in site/${filename}.`);
+    }
+    return blockKey ? values[key] : escapeHtml(values[key]);
+  });
+}
+
+function renderPage(title, content, rootPath = "") {
+  const header = renderTemplate("header.html", { pageTitle: title, rootPath });
+  const footer = renderTemplate("footer.html", { rootPath, reviewed });
+
+  return renderTemplate("page.html", {
+    pageTitle: title,
+    rootPath,
+    header: indentHtml(header, 4),
+    content: indentHtml(content, 6),
+    footer: indentHtml(footer, 4),
+  }) + "\n";
 }
 
 function renderReferral(referral, fallbackUrl) {
@@ -101,122 +88,85 @@ function renderReferral(referral, fallbackUrl) {
     lastHumanReviewDate,
     reviewedBy,
   } = referral;
-  const source = escapeHtml(sourceUrl || fallbackUrl);
+  const template = "referral.html";
 
-  const addressLine = publicAddress ? `\n  <p>${escapeHtml(publicAddress)}</p>` : "";
-  const reviewLine = lastHumanReviewDate && reviewedBy
-    ? `\n  <p class="human-review">
-    <span aria-hidden="true">✓</span> Human reviewed
-    <time datetime="${escapeHtml(lastHumanReviewDate)}">${escapeHtml(lastHumanReviewDate)}</time>
-    by ${escapeHtml(reviewedBy)}
-  </p>`
+  const address = publicAddress
+    ? renderTemplate(template, { publicAddress }, "address")
+    : "";
+  const review = lastHumanReviewDate && reviewedBy
+    ? renderTemplate(template, { lastHumanReviewDate, reviewedBy }, "review")
     : "";
 
   const links = [];
   if (phone) {
     const phoneUrl = `tel:${phone.replace(/[^0-9+]/g, "")}`;
-    links.push(`<a class="call" href="${phoneUrl}">Call ${escapeHtml(phone)}</a>`);
+    links.push(renderTemplate(template, { phoneUrl, phone }, "call"));
   }
-  links.push(`<a href="${source}">Official information / source</a>`);
+  const source = sourceUrl || fallbackUrl;
+  links.push(renderTemplate(template, { source }, "source"));
   if (publicAddress) {
     const query = encodeURIComponent(publicAddress);
-    const directionsUrl = `https://www.google.com/maps/search/?api=1&amp;query=${query}`;
-    links.push(`<a href="${directionsUrl}">Directions</a>`);
+    links.push(renderTemplate(template, { query }, "directions"));
   }
 
-  return `<article>
-  <h3>${escapeHtml(name)}</h3>
-  <div class="tag">${escapeHtml(categories.join(" · "))}</div>
-  <p>${escapeHtml(intakeInstructions)}</p>${addressLine}${reviewLine}
-  <div class="actions">
-${indentHtml(links.join("\n"), 4)}
-  </div>
-</article>`;
+  return renderTemplate(template, {
+    name,
+    categories: categories.join(" · "),
+    intakeInstructions,
+    addressLine: address ? "\n" + indentHtml(address, 2) : "",
+    reviewLine: review ? "\n" + indentHtml(review, 2) : "",
+    links: indentHtml(links.join("\n"), 4),
+  }, "card");
 }
 
 function renderHome() {
+  const template = "home.html";
   const regionLinks = regions
-    .map((region) => {
-      const href = `${escapeHtml(region.slug)}/index.html`;
-      const label = `${escapeHtml(region.name)}, ${escapeHtml(region.state)}`;
-      return `<a class="region" href="${href}">${label}</a>`;
-    })
+    .map((region) => renderTemplate(template, {
+      slug: region.slug,
+      name: region.name,
+      state: region.state,
+    }, "region-link"))
     .join("\n");
 
   return renderPage(
-    "Find practical help",
-    `<p>
-  Find food, a safe place to sleep, help escaping abuse, and other community services
-  for yourself or someone else.
-</p>
-<h2>Choose your area</h2>
-${regionLinks}
-<h2>Helping someone?</h2>
-<p>
-  Ask what they need today. With permission, call the provider together.
-  Confirm eligibility, opening hours and availability before arranging travel.
-  Respect privacy and never promise a bed. If someone is fleeing abuse, use a safe
-  device and do not contact the person they fear.
-</p>
-<p>Outside these regions? <a href="tel:211">Call 211</a> or visit <a href="https://www.211.org/">211.org</a>.</p>`,
+    renderTemplate(template, {}, "title"),
+    renderTemplate(template, { regionLinks }, "body"),
   );
 }
 
 function renderAbout() {
-  const template = fs.readFileSync(new URL("./site/about.html", import.meta.url), "utf8");
-  // Share the motto and dedication with the printable guides.
-  const content = template.trimEnd().replace(
-    /{{(tagline|promise|motto|dedication)}}/g,
-    (_, key) => escapeHtml(identity[key]),
+  const template = "about.html";
+  return renderPage(
+    renderTemplate(template, {}, "title"),
+    renderTemplate(template, identity, "body"),
   );
-  return renderPage("About Cable Tow", content);
 }
 
 function renderRegion(region) {
+  const template = "region.html";
   const referrals = [...region.items, ...sharedReferrals];
   const categories = [...new Set(referrals.flatMap((item) => item.categories))];
 
-  const categoryLinks = categories
-    .map(
-      (category) => `<a href="#${category.toLowerCase()}">${escapeHtml(category)}</a>`,
-    )
-    .join("\n");
+  const categoryLinks = [];
+  const sections = [];
+  for (const category of categories) {
+    const id = category.toLowerCase();
+    const label = category;
+    const cards = referrals
+      .filter((item) => item.categories.includes(category))
+      .map((item) => renderReferral(item, region.referral))
+      .join("\n");
 
-  const sections = categories
-    .map((category) => {
-      const cards = referrals
-        .filter((item) => item.categories.includes(category))
-        .map((item) => renderReferral(item, region.referral))
-        .join("\n");
+    categoryLinks.push(renderTemplate(template, { id, label }, "category-link"));
+    sections.push(renderTemplate(template, { id, label, cards: indentHtml(cards, 2) }, "category"));
+  }
 
-      return `<section id="${category.toLowerCase()}">
-  <h2>${escapeHtml(category)}</h2>
-${indentHtml(cards, 2)}
-</section>`;
-    })
-    .join("\n");
-
-  return renderPage(
-    region.name,
-    `<p>Choose a need. For tonight's shelter, call first: no listing guarantees a bed.</p>
-<nav class="nav" aria-label="Needs">
-${indentHtml(categoryLinks, 2)}
-</nav>
-<section class="print-guides" aria-labelledby="print-guides-title">
-  <h2 id="print-guides-title">Printable guides</h2>
-  <p>Open either PDF to print or save it. Both use US Letter paper (8½ × 11 inches).</p>
-  <div class="actions">
-    <a href="guide.pdf">Full-size guide (PDF)</a>
-    <a href="pocket-guide.pdf">Pocket booklet (PDF)</a>
-  </div>
-  <p>
-    For the pocket booklet, print at actual size, double-sided, flipping on the long edge.
-    Cut across the middle, fold each strip in half, then nest the strips in page order.
-  </p>
-</section>
-${sections}`,
-    "../",
-  );
+  const content = renderTemplate(template, {
+    categoryLinks: indentHtml(categoryLinks.join("\n"), 2),
+    sections: sections.join("\n"),
+  }, "body");
+  return renderPage(region.name, content, "../");
 }
 
 const output = path.resolve("dist");

@@ -1,0 +1,24 @@
+<div>
+  <template id="header">
+    <p class="details">CABLE TOW</p>
+    <h1>Community assistance &amp; emergency referrals</h1>
+    <p><b>{{region_name}}, {{state}}</b></p>
+    <p><b>911</b> Immediate danger or medical emergency</p>
+    <p><b>211</b> Shelter, food and community referrals</p>
+    <p><b>988</b> Suicide and emotional crisis support</p>
+    <p data-include="call-first" />
+    <p data-include="region-link" />
+    <p class="details">
+      Source review {{reviewed}}. Confirm details and availability directly with the provider.
+    </p>
+  </template>
+  <template id="call-first">
+    <p>
+      Call before traveling. Confirm eligibility, opening hours and availability.
+      No listing guarantees a bed.
+    </p>
+  </template>
+  <template id="region-link">
+    <p><a href="{{region_url}}">{{region_url_label}}</a></p>
+  </template>
+</div>

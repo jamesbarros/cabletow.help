@@ -1,0 +1,13 @@
+<div>
+  <template id="referral">
+    <h3>{{name}}</h3>
+    <p class="details">
+      {{categories}}
+      <span data-if="phone"> · <b>{{phone}}</b></span>
+      <span data-if="show_source"> · <a href="{{source_url}}">{{source_label}}</a></span>
+    </p>
+    <p data-if="publicAddress">{{publicAddress}}</p>
+    <p>{{intakeInstructions}}</p>
+    <p class="details" data-if="human_review">Human reviewed {{lastHumanReviewDate}} by {{reviewedBy}}</p>
+  </template>
+</div>
