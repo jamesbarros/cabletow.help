@@ -39,7 +39,15 @@ jobs:
           node-version: "24"
           package-manager-cache: false
 
-      - name: Validate and build the site
+      - name: Set up Python for printable guides
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF build dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Validate and build the site and PDFs
         run: |
           node validate-resources.mjs
           node build.mjs

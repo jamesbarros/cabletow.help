@@ -5,9 +5,13 @@ coverage: Glendale/Burbank/Pasadena, Antelope Valley, and Phoenix/Maricopa Count
 
 ## Build and preview
 
-Requires Node.js 20+; no dependencies.
+Requires Node.js 20+ and Python 3.12 or later. Install the PDF build dependencies
+in a virtual environment once per checkout.
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 node build.mjs
 python3 -m http.server 8000 --directory dist
 ```
@@ -15,6 +19,12 @@ python3 -m http.server 8000 --directory dist
 Open http://localhost:8000. See the [AWS infrastructure instructions](infra/README.md)
 for the Terraform stack that serves `dist/` through S3 and CloudFront. Explicit
 `index.html` paths work without URL rewrites.
+
+Each region's page has links to open, print, or download both PDFs. The build
+creates them in `dist/<region>/` from the same referrals as the website. Print
+the full-size guide on US Letter paper. For the pocket booklet, print at actual
+size on US Letter, double-sided, flipping on the long edge. Cut each sheet across
+its horizontal center, fold each strip in half, and nest the strips in page order.
 
 ## Maintain resources
 
@@ -77,5 +87,4 @@ addresses can be published before approving a change.
 
 Initial source review: 2026-12-10; phone verification pending. This is a starter
 directory, not exhaustive. Future work: per-entry verification dates, Spanish
-translation, offline access, printable pocket guides, and Terraform deployment. No
-analytics or JavaScript required on the public site.
+translation and offline access. No analytics or JavaScript required on the public site.

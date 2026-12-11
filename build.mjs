@@ -1,6 +1,8 @@
-// Dependency-free static generator (Node.js 20+).
+// Static site generator (Node.js 20+).
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const regionsDirectory = new URL("./regions/", import.meta.url);
 const { reviewed, regions: regionSlugs } = readRegionFile("index.json");
@@ -162,6 +164,24 @@ ${indentHtml(cards, 2)}
 <nav class="nav" aria-label="Needs">
 ${indentHtml(categoryLinks, 2)}
 </nav>
+<section class="print-guides" aria-labelledby="print-guides-title">
+  <h2 id="print-guides-title">Printable guides</h2>
+  <p>
+    Full-size guide · US Letter (8½ × 11 inches)
+  </p>
+  <div class="actions">
+    <a href="guide.pdf">Open or print full-size PDF</a>
+    <a href="guide.pdf" download>Download full-size PDF</a>
+  </div>
+  <p>
+    Pocket guide · Print on US Letter at actual size, double-sided, flipping on the long edge.
+    Cut across the middle, fold each strip in half, then nest the strips in page order.
+  </p>
+  <div class="actions">
+    <a href="pocket-guide.pdf">Open or print pocket PDF</a>
+    <a href="pocket-guide.pdf" download>Download pocket PDF</a>
+  </div>
+</section>
 ${sections}`,
     "../",
   );
@@ -183,4 +203,16 @@ fs.copyFileSync(
   new URL("./style.css", import.meta.url),
   path.join(output, "style.css"),
 );
-console.log("Built static site in dist/");
+
+const guidesScript = fileURLToPath(new URL("./build-guides.py", import.meta.url));
+const guides = spawnSync("python3", [guidesScript, output], {
+  input: JSON.stringify({ reviewed, regions, sharedReferrals }),
+  stdio: ["pipe", "inherit", "inherit"],
+});
+if (guides.error || guides.status !== 0) {
+  console.error(guides.error?.message ?? "Printable guide generation failed.");
+  console.error("Install Python 3 and run python3 -m pip install -r requirements.txt.");
+  process.exit(1);
+}
+
+console.log("Built static site and printable guides in dist/");

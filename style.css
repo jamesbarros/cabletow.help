@@ -51,6 +51,7 @@ a:focus-visible {
 
 .emergency,
 article,
+.print-guides,
 .region {
   background: white;
   border: 1px solid #c4d4d0;
@@ -61,6 +62,10 @@ article,
 
 .emergency {
   border-left: 5px solid #a23232;
+}
+
+.print-guides h2 {
+  margin-top: 0;
 }
 
 .actions,
@@ -119,6 +124,7 @@ footer {
   }
 
   .nav,
+  .print-guides,
   .actions a:not(.call),
   footer a {
     display: none;
