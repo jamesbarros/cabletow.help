@@ -1,0 +1,34 @@
+<template id="card">
+<article>
+  <h3>{{name}}</h3>
+  <div class="tag">{{categories}}</div>
+  <p>{{intakeInstructions}}</p>{{{addressLine}}}{{{reviewLine}}}
+  <div class="actions">
+{{{links}}}
+  </div>
+</article>
+</template>
+
+<template id="review">
+<p class="human-review">
+  <span aria-hidden="true">✓</span> Human reviewed
+  <time datetime="{{lastHumanReviewDate}}">{{lastHumanReviewDate}}</time>
+  by {{reviewedBy}}
+</p>
+</template>
+
+<template id="address">
+<p>{{publicAddress}}</p>
+</template>
+
+<template id="call">
+<a class="call" href="{{phoneUrl}}">Call {{phone}}</a>
+</template>
+
+<template id="source">
+<a href="{{source}}">Official information / source</a>
+</template>
+
+<template id="directions">
+<a href="https://www.google.com/maps/search/?api=1&amp;query={{query}}">Directions</a>
+</template>

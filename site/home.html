@@ -1,0 +1,24 @@
+<template id="title">
+Find practical help
+</template>
+
+<template id="body">
+<p>
+  Find food, a safe place to sleep, help escaping abuse, and other community services
+  for yourself or someone else.
+</p>
+<h2>Choose your area</h2>
+{{{regionLinks}}}
+<h2>Helping someone?</h2>
+<p>
+  Ask what they need today. With permission, call the provider together.
+  Confirm eligibility, opening hours and availability before arranging travel.
+  Respect privacy and never promise a bed. If someone is fleeing abuse, use a safe
+  device and do not contact the person they fear.
+</p>
+<p>Outside these regions? <a href="tel:211">Call 211</a> or visit <a href="https://www.211.org/">211.org</a>.</p>
+</template>
+
+<template id="region-link">
+<a class="region" href="{{slug}}/index.html">{{name}}, {{state}}</a>
+</template>

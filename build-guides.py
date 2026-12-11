@@ -1,10 +1,12 @@
 """Generate full-size and imposed pocket PDFs from the website's referral data."""
 
 import json
+import re
 import sys
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 from xml.sax.saxutils import escape, quoteattr
 
 from pypdf import PdfReader, PdfWriter
@@ -27,22 +29,80 @@ PANEL_POSITIONS = (
     (PANEL_WIDTH, 0),
 )
 
-CALL_FIRST = (
-    "Call before traveling. Confirm eligibility, opening hours and availability. "
-    "No listing guarantees a bed."
-)
-REVIEW_NOTE = "Confirm details and availability directly with the provider."
-HELPING = (
-    "Ask what the person needs today. With their permission, call the provider together. "
-    "Confirm how to get there and what to bring. If someone is fleeing abuse, use a safe phone "
-    "and keep their location private."
-)
-REFERRAL_CHECKLIST = (
-    "Ask what the person needs today, including food, a safe place to sleep, or medical help.",
-    "With permission, call together. Ask about eligibility, hours, availability and what to bring.",
-    "Confirm the address and transportation before leaving. Ask about children, pets or accessibility when relevant.",
-    "If someone is fleeing abuse, use a safe phone and keep their location private.",
-)
+TEMPLATE_DIRECTORY = Path(__file__).with_name("print-templates")
+PLACEHOLDER = re.compile(r"{{\s*(\w+)\s*}}")
+PARAGRAPH_STYLES = {"p": "body", "h1": "title", "h2": "section", "h3": "name"}
+
+
+def load_templates():
+    templates = {}
+    for path in sorted(TEMPLATE_DIRECTORY.glob("*.html")):
+        try:
+            for block in ElementTree.parse(path).getroot():
+                name = block.attrib["id"]
+                if block.tag != "template" or name in templates:
+                    raise ValueError(f"Expected a unique template block, got {name!r}")
+                templates[name] = block
+        except (ElementTree.ParseError, KeyError, ValueError) as error:
+            raise ValueError(f"{path.name}: {error}") from error
+    return templates
+
+
+def fill_placeholders(text, values, transform=str):
+    def replace(match):
+        name = match[1]
+        if name not in values:
+            raise ValueError(f'Unknown print template field "{name}"')
+        return transform(str(values[name]))
+
+    return PLACEHOLDER.sub(replace, text or "")
+
+
+def is_visible(element, values):
+    required = element.get("data-if")
+    excluded = element.get("data-unless")
+    return (required is None or values[required]) and (
+        excluded is None or not values[excluded]
+    )
+
+
+def paragraph_markup(element, values):
+    """Translate the small set of inline HTML tags used by ReportLab."""
+    parts = [fill_placeholders(element.text, values, escape)]
+    for child in element:
+        if is_visible(child, values):
+            text = paragraph_markup(child, values)
+            if child.tag == "a":
+                href = fill_placeholders(child.attrib["href"], values)
+                parts.append(f"<link href={quoteattr(href)}>{text}</link>")
+            elif child.tag in ("b", "i"):
+                parts.append(f"<{child.tag}>{text}</{child.tag}>")
+            elif child.tag == "br":
+                parts.append("<br />")
+            elif child.tag == "span":
+                parts.append(text)
+            else:
+                raise ValueError(f"Unsupported print template tag <{child.tag}>")
+        parts.append(fill_placeholders(child.tail, values, escape))
+    return "".join(parts)
+
+
+def render_block(templates, name, values, styles):
+    for element in templates[name]:
+        if not is_visible(element, values):
+            continue
+        if include := element.get("data-include"):
+            yield from render_block(templates, include, values, styles)
+        else:
+            style = element.get("class") or PARAGRAPH_STYLES[element.tag]
+            yield Paragraph(paragraph_markup(element, values).strip(), styles[style])
+
+
+def plain_block(templates, name, values):
+    return [
+        fill_placeholders("".join(element.itertext()).strip(), values)
+        for element in templates[name]
+    ]
 
 
 def guide_styles(pocket):
@@ -95,92 +155,79 @@ def guide_styles(pocket):
     }
 
 
-def referral_card(item, region, styles, pocket):
-    name = Paragraph(escape(item["name"]), styles["name"])
-    details = [escape(" · ".join(item["categories"]))]
-    if item["phone"]:
-        details.append(f'<b>{escape(item["phone"])}</b>')
-
-    source = item["sourceUrl"] or region["referral"]
-    # On pocket panels, use the space for the phone number when one is available.
-    if not pocket or not item["phone"]:
-        if pocket:
-            source_label = urlsplit(source).netloc
-        else:
-            source_label = source.removeprefix("https://").removeprefix("http://")
-        details.append(f'<link href={quoteattr(source)}>{escape(source_label)}</link>')
-
-    body = [Paragraph(" · ".join(details), styles["details"])]
-    if item["publicAddress"]:
-        body.append(Paragraph(escape(item["publicAddress"]), styles["body"]))
-    body.append(Paragraph(escape(item["intakeInstructions"]), styles["body"]))
-    if item.get("lastHumanReviewDate") and item.get("reviewedBy"):
-        review = f'Human reviewed {item["lastHumanReviewDate"]} by {item["reviewedBy"]}'
-        body.append(Paragraph(escape(review), styles["details"]))
-    return KeepTogether([name, *body])
+def referral_card(templates, item, fallback_url, styles, pocket):
+    source = item["sourceUrl"] or fallback_url
+    values = {
+        **item,
+        "categories": " · ".join(item["categories"]),
+        "source_url": source,
+        "source_label": (
+            urlsplit(source).netloc
+            if pocket
+            else source.removeprefix("https://").removeprefix("http://")
+        ),
+        # On pocket panels, use the space for the phone number when one is available.
+        "show_source": not pocket or not item["phone"],
+        "human_review": bool(item.get("lastHumanReviewDate") and item.get("reviewedBy")),
+    }
+    return KeepTogether(list(render_block(templates, "referral", values, styles)))
 
 
-def guide_story(region, shared_referrals, reviewed, identity, pocket):
+def guide_story(templates, region, shared_referrals, values):
+    pocket = values["pocket"]
     styles = guide_styles(pocket)
-    region_url = f'cabletow.help/{region["slug"]}/index.html'
-    region_link = f'<link href="https://{escape(region_url)}">{escape(region_url)}</link>'
-    story = [
-        Paragraph("CABLE TOW", styles["details"]),
-        Paragraph("Community assistance &amp; emergency referrals", styles["title"]),
-        Paragraph(f'<b>{escape(region["name"])}, {escape(region["state"])}</b>', styles["body"]),
-        Paragraph("<b>911</b> Immediate danger or medical emergency", styles["body"]),
-        Paragraph("<b>211</b> Shelter, food and community referrals", styles["body"]),
-        Paragraph("<b>988</b> Suicide and emotional crisis support", styles["body"]),
-        Paragraph(CALL_FIRST, styles["body"]),
-        Paragraph(region_link, styles["body"]),
-        Paragraph(f"Source review {escape(reviewed)}. {REVIEW_NOTE}", styles["details"]),
-    ]
+    story = list(render_block(templates, "header", values, styles))
+
     local = region["items"]
-    sections = [("Local referrals", local), ("Help in every region", shared_referrals)]
+    sections = [("local-referrals", local), ("shared-referrals", shared_referrals)]
     if pocket:
         # Reserve the cover, shared contacts panel, and back cover.
         # Divide local listings evenly across the remaining panels, rounding up.
-        sections = [("Help in every region", shared_referrals)]
+        sections = [("shared-referrals", shared_referrals)]
         next_item = 0
         local_panels = min(len(local), LOCAL_PANELS_PER_BOOKLET)
         for panels_left in range(local_panels, 0, -1):
             count = (len(local) - next_item + panels_left - 1) // panels_left
-            sections.append(("Local referrals", local[next_item : next_item + count]))
+            sections.append(("local-referrals", local[next_item : next_item + count]))
             next_item += count
 
-    for heading, items in sections:
-        if items:
-            if pocket:
-                story.append(PageBreak())
-            story.append(Paragraph(heading, styles["section"]))
-            story.extend(referral_card(item, region, styles, pocket) for item in items)
+    for block, items in sections:
+        if not items:
+            continue
+        if pocket:
+            story.append(PageBreak())
+        story.extend(render_block(templates, block, values, styles))
+        story.extend(
+            referral_card(templates, item, region["referral"], styles, pocket)
+            for item in items
+        )
 
     if pocket:
         story.append(PageBreak())
-    story.append(Paragraph("Helping someone?", styles["section"]))
-    if pocket:
-        for number, instruction in enumerate(REFERRAL_CHECKLIST, start=1):
-            story.append(Paragraph(f"<b>{number}.</b> {instruction}", styles["body"]))
-        story.append(Paragraph(CALL_FIRST, styles["body"]))
-        story.append(Paragraph(region_link, styles["body"]))
-    else:
-        story.append(Paragraph(HELPING, styles["body"]))
-    story.extend([
-        Paragraph(f'<b>{escape(identity["motto"])}</b>', styles["body"]),
-        Paragraph(escape(identity["dedication"]), styles["details"]),
-    ])
+    story.extend(render_block(templates, "helping", values, styles))
     return story
 
 
-def render_guide(target, region, shared_referrals, reviewed, identity, pocket=False):
+def render_guide(target, templates, region, shared_referrals, reviewed, identity, pocket=False):
     paper = (PANEL_WIDTH, PANEL_HEIGHT) if pocket else letter
     margin = 20 if pocket else 36
-    title = f'{region["name"]} | Cable Tow {"pocket" if pocket else "full-size"} guide'
+    region_url = f'cabletow.help/{region["slug"]}/index.html'
+    values = {
+        **identity,
+        "region_name": region["name"],
+        "state": region["state"],
+        "region_url": f"https://{region_url}",
+        "region_url_label": region_url,
+        "reviewed": reviewed,
+        "pocket": pocket,
+        "format_name": "pocket" if pocket else "full-size",
+    }
+    title, author = plain_block(templates, "pdf-metadata", values)
     document = SimpleDocTemplate(
         target,
         pagesize=paper,
         title=title,
-        author="Cable Tow",
+        author=author,
         leftMargin=margin,
         rightMargin=margin,
         topMargin=margin,
@@ -188,12 +235,13 @@ def render_guide(target, region, shared_referrals, reviewed, identity, pocket=Fa
     )
 
     def page_footer(canvas, page):
+        left, right = plain_block(templates, "page-footer", {**values, "page_number": page.page})
         canvas.setFont("Helvetica", 8 if pocket else 9)
         canvas.setFillColor(colors.HexColor("#353535"))
-        canvas.drawString(margin + 6, margin - 5, f"Cable Tow  /  Source review {reviewed}")
-        canvas.drawRightString(paper[0] - margin - 6, margin - 5, str(page.page))
+        canvas.drawString(margin + 6, margin - 5, left)
+        canvas.drawRightString(paper[0] - margin - 6, margin - 5, right)
 
-    story = guide_story(region, shared_referrals, reviewed, identity, pocket)
+    story = guide_story(templates, region, shared_referrals, values)
     document.build(story, page_footer, page_footer)
 
 
@@ -211,16 +259,17 @@ def add_cut_and_fold_marks(page):
     page.merge_page(PdfReader(marks).pages[0])
 
 
-def impose_booklet(logical_pdf, target, region):
+def impose_booklet(logical_pdf, target):
     """Put two folded strips on each sheet, with duplex long-edge page order."""
-    pages = PdfReader(logical_pdf).pages
+    reader = PdfReader(logical_pdf)
+    pages = reader.pages
     # Round up to whole sheets so unused panels can be left blank.
     sheet_count = (len(pages) + PANELS_PER_SHEET - 1) // PANELS_PER_SHEET
     panel_count = sheet_count * PANELS_PER_SHEET
     writer = PdfWriter()
     writer.add_metadata({
-        "/Title": f'{region["name"]} | Cable Tow pocket guide',
-        "/Author": "Cable Tow",
+        "/Title": reader.metadata.title,
+        "/Author": reader.metadata.author,
     })
 
     for offset in range(0, panel_count // 2, PANELS_PER_SIDE):
@@ -244,16 +293,17 @@ def impose_booklet(logical_pdf, target, region):
 def main():
     output = Path(sys.argv[1])
     data = json.load(sys.stdin.buffer)
+    templates = load_templates()
     identity = data["identity"]
     shared = data["sharedReferrals"]
     reviewed = data["reviewed"]
     for region in data["regions"]:
         folder = output / region["slug"]
-        render_guide(str(folder / "guide.pdf"), region, shared, reviewed, identity)
+        render_guide(str(folder / "guide.pdf"), templates, region, shared, reviewed, identity)
 
         logical_pdf = BytesIO()
-        render_guide(logical_pdf, region, shared, reviewed, identity, pocket=True)
-        impose_booklet(logical_pdf, folder / "pocket-guide.pdf", region)
+        render_guide(logical_pdf, templates, region, shared, reviewed, identity, pocket=True)
+        impose_booklet(logical_pdf, folder / "pocket-guide.pdf")
 
 
 if __name__ == "__main__":

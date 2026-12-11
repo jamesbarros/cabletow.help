@@ -70,19 +70,45 @@ each strip in half, and nest the strips in page order.
 | To change | Edit |
 | --- | --- |
 | Referrals or the order of regions on the homepage | [`regions/`](regions/) |
-| About page wording | [`site/about.html`](site/about.html) |
-| Shared page layout, homepage, or regional pages | [`build.mjs`](build.mjs) |
+| Website layout, wording, header, footer, and referral cards | [`site/`](site/) |
+| Wording shared by the website and printed guides | [`site/identity.json`](site/identity.json) |
 | Website styling | [`style.css`](style.css) |
-| Printable guide layout | [`build-guides.py`](build-guides.py) |
+| Printed guide wording, header, footer, and referral blocks | [`print-templates/`](print-templates/) |
+| PDF page sizes, fonts, and booklet page order | [`build-guides.py`](build-guides.py) |
 | Referral data rules and error messages | [`validate-resources.mjs`](validate-resources.mjs) |
 | PR checks or deployment | [`.github/workflows/`](.github/workflows/) |
 | AWS infrastructure | [`infra/`](infra/) |
 
-The site generator passes the same referral data to the PDF script. Run
-`node build.mjs` to regenerate the site and both guides for every region. Make
-changes in the source files and keep the generated `dist/` files out of commits.
-The About page's `{{…}}` placeholders use the project's wording in `build.mjs`,
-including the motto and dedication printed in the guides.
+### Edit templates
+
+Website templates are plain HTML. [`site/page.html`](site/page.html) combines
+the header, page content, and footer. The home, About, regional, and referral
+files use named `<template id="…">` blocks for repeatable content. A
+`{{field}}` inserts text and `{{{block}}}` inserts already-rendered HTML.
+Keep the block IDs and placeholder names when editing the surrounding text.
+
+The print templates use a small subset of HTML for the PDF builder.
+
+| Print block | File |
+| --- | --- |
+| Guide header, emergency numbers, call-first note, and region link | [`header.html`](print-templates/header.html) |
+| Referral name, categories, phone, source, address, intake, and review | [`referral.html`](print-templates/referral.html) |
+| Local and shared referral headings | [`sections.html`](print-templates/sections.html) |
+| Helping instructions, pocket checklist, motto, and dedication | [`helping.html`](print-templates/helping.html) |
+| Page footer, page number, and PDF title and author | [`footer.html`](print-templates/footer.html) |
+
+Use `<p>`, `<h1>`, `<h2>`, or `<h3>` for print blocks and `<b>`, `<i>`,
+`<a>`, `<span>`, or `<br />` within a paragraph. Close each tag and write
+literal ampersands as `&amp;`. `data-if="field"` shows a block when the field
+has a value, and `data-unless="field"` does the reverse. For example,
+`data-if="pocket"` shows a paragraph only in the pocket booklet.
+`data-include` reuses a named block, such as the call-first note. In the footer,
+the first paragraph goes on the left and the second goes on the right.
+
+Run `node build.mjs` after an edit, then preview the changed pages or PDFs in
+`dist/`. Check both PDF formats when changing printed text. Longer copy can
+affect pagination, especially in the pocket booklet. Commit the templates and
+data so the build can regenerate the output.
 
 ## Maintain resources
 
