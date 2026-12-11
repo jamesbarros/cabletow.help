@@ -28,6 +28,7 @@ directly, nevertheless endeavor to be of service.
 - Lancaster, Palmdale, and the Antelope Valley, California
 - Phoenix and surrounding Maricopa County, Arizona
 - Boise and surrounding Ada County, Idaho
+- Humboldt County, California
 
 ## Build and preview
 
@@ -71,6 +72,7 @@ Edit referrals in the corresponding file under `regions/`.
 | Lancaster, Palmdale, and the Antelope Valley | [`regions/antelope-valley.json`](regions/antelope-valley.json) |
 | Phoenix and surrounding Maricopa County      | [`regions/phoenix.json`](regions/phoenix.json)                 |
 | Boise and surrounding Ada County             | [`regions/boise.json`](regions/boise.json)                     |
+| Humboldt County                             | [`regions/humboldt.json`](regions/humboldt.json)               |
 | Referrals shown in every region              | [`regions/shared.json`](regions/shared.json)                   |
 
 Each referral is a JSON object with named fields. For example, an entry in
