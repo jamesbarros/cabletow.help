@@ -1,0 +1,263 @@
+// Validate referral files without network requests or external dependencies.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const regionsDirectory = fileURLToPath(new URL("./regions/", import.meta.url));
+const regionFile = (filename) => `regions/${filename}`;
+const errors = [];
+const reservedSlugs = new Set(["index", "shared"]);
+const categorySpellings = new Map();
+
+function report(location, message) {
+  errors.push({ ...location, message });
+}
+
+function readJson(filename) {
+  const location = { file: regionFile(filename) };
+  try {
+    const contents = fs.readFileSync(path.join(regionsDirectory, filename), "utf8");
+    return { value: JSON.parse(contents) };
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      report(location, `Invalid JSON. ${error.message}`);
+    } else if (error.code === "ENOENT") {
+      report(location, "File is missing. Check the filename and regions/index.json.");
+    } else {
+      report(location, `Could not read the file (${error.code || "unknown error"}).`);
+    }
+    return null;
+  }
+}
+
+function checkFields(value, schema, location) {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    report(location, "Expected a JSON object with named fields.");
+    return false;
+  }
+
+  for (const key of Object.keys(value)) {
+    if (!Object.hasOwn(schema, key)) {
+      report(
+        location,
+        `Unknown field "${key}". Valid fields are ${Object.keys(schema).join(", ")}.`,
+      );
+    }
+  }
+
+  for (const [key, type] of Object.entries(schema)) {
+    const field = { ...location, field: key };
+    if (!Object.hasOwn(value, key)) {
+      report(field, "Required field is missing.");
+      continue;
+    }
+    if (
+      type === "array" ? !Array.isArray(value[key]) : typeof value[key] !== "string"
+    ) {
+      const message =
+        type === "array"
+          ? "Use a JSON array."
+          : key === "phone"
+            ? 'Put the phone number in quotes, for example "211".'
+            : "Use a quoted string.";
+      report(field, message);
+    } else if (type === "text" && !value[key].trim()) {
+      report(field, "Enter a nonempty value.");
+    }
+  }
+  return true;
+}
+
+function validDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function validateUrl(value, location, allowEmpty = false) {
+  if (typeof value !== "string" || (allowEmpty && value === "")) return;
+  if (/^https?:\/\/[^\s]+$/i.test(value) && URL.canParse(value)) {
+    const url = new URL(value);
+    if (!url.username && !url.password) return;
+  }
+  report(
+    location,
+    "Enter a full http:// or https:// URL without credentials or spaces.",
+  );
+}
+
+function validateIndex(index, location) {
+  const slugs = new Set();
+  if (!checkFields(index, { reviewed: "text", regions: "array" }, location))
+    return slugs;
+
+  if (typeof index.reviewed === "string" && !validDate(index.reviewed)) {
+    report({ ...location, field: "reviewed" }, "Use a real date in YYYY-MM-DD format.");
+  }
+
+  if (Array.isArray(index.regions)) {
+    if (index.regions.length === 0) {
+      report({ ...location, field: "regions" }, "List at least one region.");
+    }
+    for (const [position, slug] of index.regions.entries()) {
+      const field = { ...location, field: `regions[${position + 1}]` };
+      if (
+        typeof slug !== "string" ||
+        !/^[a-z]+(?:-[a-z]+)*$/.test(slug) ||
+        reservedSlugs.has(slug)
+      ) {
+        report(
+          field,
+          'Use a region slug like "antelope-valley". "index" and "shared" are reserved.',
+        );
+      } else if (slugs.has(slug)) {
+        report(field, `The slug "${slug}" is already listed.`);
+      } else {
+        slugs.add(slug);
+      }
+    }
+  }
+  return slugs;
+}
+
+function validateCategories(categories, location) {
+  if (!Array.isArray(categories)) return;
+  if (categories.length === 0) {
+    report(location, 'Add at least one category, such as "Food".');
+    return;
+  }
+
+  const seen = new Set();
+  for (const [index, category] of categories.entries()) {
+    const field = { ...location, field: `categories[${index + 1}]` };
+    if (typeof category !== "string" || !/^[a-z]+(?:-[a-z]+)*$/i.test(category)) {
+      report(
+        field,
+        'Use one word or a hyphenated label, such as "Food" or "Legal-Aid".',
+      );
+      continue;
+    }
+
+    const key = category.toLowerCase();
+    if (seen.has(key)) {
+      report(field, `Remove the repeated category "${category}".`);
+    } else if (categorySpellings.has(key) && categorySpellings.get(key) !== category) {
+      report(field, `Use the existing spelling "${categorySpellings.get(key)}".`);
+    } else {
+      categorySpellings.set(key, category);
+    }
+    seen.add(key);
+  }
+}
+
+function validateReferrals(items, file) {
+  if (!Array.isArray(items)) return;
+
+  const schema = {
+    name: "text",
+    categories: "array",
+    phone: "string",
+    publicAddress: "string",
+    intakeInstructions: "text",
+    sourceUrl: "string",
+  };
+
+  for (const [index, item] of items.entries()) {
+    const name =
+      typeof item?.name === "string" && item.name.trim() ? ` ("${item.name}")` : "";
+    const location = { file, entry: `Referral ${index + 1}${name}` };
+    if (!checkFields(item, schema, location)) continue;
+
+    validateCategories(item.categories, { ...location, field: "categories" });
+    validateUrl(item.sourceUrl, { ...location, field: "sourceUrl" }, true);
+
+    if (typeof item.phone === "string" && item.phone !== "") {
+      const dialable = item.phone.replace(/[(). -]/g, "");
+      if (!/^\d{3}$|^(?:\+?1)?\d{10}$/.test(dialable)) {
+        report(
+          { ...location, field: "phone" },
+          'Use a three-digit service number, a ten-digit US number (optionally with +1), or "" if unconfirmed. Put extensions in intakeInstructions.',
+        );
+      }
+    }
+  }
+}
+
+const indexFile = readJson("index.json");
+const slugs = indexFile
+  ? validateIndex(indexFile.value, { file: regionFile("index.json") })
+  : new Set();
+const shared = readJson("shared.json");
+if (shared) {
+  if (Array.isArray(shared.value)) {
+    validateReferrals(shared.value, regionFile("shared.json"));
+  } else {
+    report(
+      { file: regionFile("shared.json") },
+      "Expected an array of shared referrals.",
+    );
+  }
+}
+
+const indexedRegions = indexFile?.value?.regions;
+if (slugs.size > 0 && slugs.size === indexedRegions?.length) {
+  for (const filename of fs.readdirSync(regionsDirectory)) {
+    if (!filename.endsWith(".json")) continue;
+    const slug = path.basename(filename, ".json");
+    if (!slugs.has(slug) && !reservedSlugs.has(slug)) {
+      report(
+        { file: regionFile(filename) },
+        `List "${slug}" in regions/index.json so the site includes it.`,
+      );
+    }
+  }
+}
+
+for (const slug of slugs) {
+  const filename = `${slug}.json`;
+  const location = { file: regionFile(filename) };
+  const region = readJson(filename);
+  if (
+    !region ||
+    !checkFields(
+      region.value,
+      { name: "text", state: "text", referral: "text", items: "array" },
+      location,
+    )
+  ) {
+    continue;
+  }
+  const { state, referral, items } = region.value;
+  if (typeof state === "string" && !/^[A-Z]{2}$/.test(state)) {
+    report(
+      { ...location, field: "state" },
+      'Use a two-letter uppercase state code, such as "CA".',
+    );
+  }
+  validateUrl(referral, { ...location, field: "referral" });
+  validateReferrals(items, location.file);
+}
+
+function escapeAnnotation(value) {
+  return value.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+}
+
+if (errors.length > 0) {
+  for (const { file, entry, field, message } of errors) {
+    const detail = [entry, field, message].filter(Boolean).join(" · ");
+    if (process.env.GITHUB_ACTIONS === "true") {
+      const escapedFile = escapeAnnotation(file)
+        .replaceAll(":", "%3A")
+        .replaceAll(",", "%2C");
+      console.error(`::error file=${escapedFile}::${escapeAnnotation(detail)}`);
+    } else {
+      console.error(`${file}: ${detail}`);
+    }
+  }
+  console.error(`Referral validation found ${errors.length} issue(s).`);
+  process.exitCode = 1;
+} else {
+  console.log(
+    `Referral data is valid for ${slugs.size} region(s) and the shared list.`,
+  );
+}
