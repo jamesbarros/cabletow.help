@@ -1,0 +1,77 @@
+{
+  "name": "Kingman",
+  "state": "AZ",
+  "referral": "https://211arizona.org/",
+  "items": [
+    {
+      "name": "Cornerstone Mission — Shelter and Day Services",
+      "categories": ["Shelter", "Housing", "Food", "Hygiene"],
+      "phone": "928-757-1535",
+      "publicAddress": "3049 Sycamore Avenue, Kingman, AZ 86409",
+      "intakeInstructions": "Call to check shelter intake. Men can request screening at the mission when beds are open. Women and children should call or text for intake. Ask about meals and showers.",
+      "sourceUrl": "https://cornerstonemissionaz.com/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "211 Arizona — Kingman Referrals",
+      "categories": ["Housing", "Shelter", "Food", "Weather"],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Give your ZIP code and ask about nearby shelter, meals or weather relief. If 211 does not connect, call 877-211-8661.",
+      "sourceUrl": "https://211arizona.org/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Kingman Area Food Bank",
+      "categories": ["Food"],
+      "phone": "928-757-4165",
+      "publicAddress": "2930 E Butler Avenue, Kingman, AZ 86409",
+      "intakeInstructions": "Call for the current public grocery pickup hours and what to bring. Wednesday mornings are for veterans and Thursday mornings are for seniors.",
+      "sourceUrl": "https://kingmanareafoodbank.org/contact-us",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Kingman Aid to Abused People",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "928-753-4242",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour crisis line for confidential domestic violence support and to ask about safe shelter. Use a safe phone if possible.",
+      "sourceUrl": "https://www.mykaapaz.org/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "WACOG — Utility Assistance",
+      "categories": ["Utilities", "Housing"],
+      "phone": "928-753-6247",
+      "publicAddress": "208 N 4th Street, Kingman, AZ 86401",
+      "intakeInstructions": "Call the Kingman office for help applying for utility assistance. Ask what documents you need and which programs are accepting applications.",
+      "sourceUrl": "https://wacog.com/family-community-services/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Community Legal Services — Kingman",
+      "categories": ["Legal", "Housing"],
+      "phone": "928-681-1177",
+      "publicAddress": "",
+      "intakeInstructions": "Call the Kingman office for civil legal aid intake, including eviction or other housing issues. Ask about eligibility and how to apply.",
+      "sourceUrl": "https://clsaz.org/office-locations/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Kingman Regional Medical Center — Financial Assistance",
+      "categories": ["Medical"],
+      "phone": "928-263-3534",
+      "publicAddress": "",
+      "intakeInstructions": "If you are uninsured or underinsured, call Patient Financial Services to ask about help with eligible hospital bills and how to apply.",
+      "sourceUrl": "https://www.azkrmc.com/patients-visitors/krmc-pricing-financial-services/financial-assistance-program",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}

@@ -33,6 +33,8 @@ directly, nevertheless endeavor to be of service.
 - San Francisco, California
 - Sacramento, California
 - Simi Valley, Moorpark, and Thousand Oaks, California
+- Kingman, Arizona
+- Yavapai County, Arizona
 
 ## Build and preview
 
@@ -85,6 +87,8 @@ Edit referrals in the corresponding file under `regions/`.
 | San Francisco                               | [`regions/san-francisco.json`](regions/san-francisco.json)     |
 | Sacramento                                  | [`regions/sacramento.json`](regions/sacramento.json)           |
 | Simi Valley, Moorpark, and Thousand Oaks      | [`regions/east-ventura.json`](regions/east-ventura.json)       |
+| Kingman                                      | [`regions/kingman.json`](regions/kingman.json)                 |
+| Yavapai County                               | [`regions/yavapai.json`](regions/yavapai.json)                 |
 | Referrals shown in every region              | [`regions/shared.json`](regions/shared.json)                   |
 
 Each referral is a JSON object with named fields. For example, an entry in
