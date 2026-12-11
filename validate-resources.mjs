@@ -8,6 +8,7 @@ const regionFile = (filename) => `regions/${filename}`;
 const errors = [];
 const reservedSlugs = new Set(["index", "shared"]);
 const categorySpellings = new Map();
+const today = new Date().toISOString().slice(0, 10);
 
 function report(location, message) {
   errors.push({ ...location, message });
@@ -72,6 +73,27 @@ function validDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function validateHumanReview(item, location) {
+  const { lastHumanReviewDate, reviewedBy } = item;
+  if (typeof lastHumanReviewDate !== "string" || typeof reviewedBy !== "string") return;
+
+  const dateField = { ...location, field: "lastHumanReviewDate" };
+  const reviewerField = { ...location, field: "reviewedBy" };
+  if (lastHumanReviewDate && !validDate(lastHumanReviewDate)) {
+    report(dateField, 'Use a real date in YYYY-MM-DD format, or "" for an unreviewed entry.');
+  } else if (lastHumanReviewDate > today) {
+    report(dateField, "The review date cannot be in the future.");
+  } else if (!lastHumanReviewDate && reviewedBy.trim()) {
+    report(dateField, "Enter the date this reviewer checked the listing.");
+  }
+
+  if (reviewedBy !== reviewedBy.trim() || /[\r\n\t]/.test(reviewedBy)) {
+    report(reviewerField, "Use a public display name on one line without leading or trailing whitespace.");
+  } else if (lastHumanReviewDate && !reviewedBy) {
+    report(reviewerField, "Enter the reviewer's public display name or handle.");
+  }
 }
 
 function validateUrl(value, location, allowEmpty = false) {
@@ -160,6 +182,8 @@ function validateReferrals(items, file) {
     publicAddress: "string",
     intakeInstructions: "text",
     sourceUrl: "string",
+    lastHumanReviewDate: "string",
+    reviewedBy: "string",
   };
 
   for (const [index, item] of items.entries()) {
@@ -170,6 +194,7 @@ function validateReferrals(items, file) {
 
     validateCategories(item.categories, { ...location, field: "categories" });
     validateUrl(item.sourceUrl, { ...location, field: "sourceUrl" }, true);
+    validateHumanReview(item, location);
 
     if (typeof item.phone === "string" && item.phone !== "") {
       const dialable = item.phone.replace(/[(). -]/g, "");

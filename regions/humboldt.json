@@ -9,7 +9,9 @@
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "If you are experiencing homelessness, call and ask for a Coordinated Entry intake. If you need a bed tonight, also ask about immediate shelter options.",
-      "sourceUrl": "https://humboldtgov.org/2512/Humboldt-Housing-Homelessness-Coalition"
+      "sourceUrl": "https://humboldtgov.org/2512/Humboldt-Housing-Homelessness-Coalition",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Eureka Rescue Mission — Men's Shelter",
@@ -17,7 +19,9 @@
       "phone": "707-443-4551",
       "publicAddress": "110 2nd Street, Eureka, CA 95501",
       "intakeInstructions": "Overnight shelter for men 18 and older. Photo ID and sobriety are required. Call to confirm check-in and availability.",
-      "sourceUrl": "https://eurekarescuemission.org/mens-shelter/"
+      "sourceUrl": "https://eurekarescuemission.org/mens-shelter/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Eureka Rescue Mission — Women & Children",
@@ -25,7 +29,9 @@
       "phone": "707-443-5016",
       "publicAddress": "",
       "intakeInstructions": "Shelter for women with or without children age 12 and under. Photo ID and sobriety are required. Call for an intake interview before traveling.",
-      "sourceUrl": "https://eurekarescuemission.org/womens-shelter/"
+      "sourceUrl": "https://eurekarescuemission.org/womens-shelter/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Arcata House Partnership — The Annex",
@@ -33,7 +39,9 @@
       "phone": "707-633-6236",
       "publicAddress": "501 9th Street, Arcata, CA 95521",
       "intakeInstructions": "Press 1 for Client Services. Ask about shelter referrals, hygiene supplies or help applying for housing. The Annex is a public intake site.",
-      "sourceUrl": "https://www.arcatahouse.org/support-and-referral"
+      "sourceUrl": "https://www.arcatahouse.org/support-and-referral",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Humboldt Domestic Violence Services",
@@ -41,7 +49,9 @@
       "phone": "707-443-6042",
       "publicAddress": "",
       "intakeInstructions": "Call the 24-hour support line to talk to an advocate or ask about safe shelter. Use a safe phone if possible.",
-      "sourceUrl": "https://www.hdvs.org/contact/"
+      "sourceUrl": "https://www.hdvs.org/contact/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Youth Services Bureau — Emergency Shelter",
@@ -49,7 +59,9 @@
       "phone": "707-444-2273",
       "publicAddress": "",
       "intakeInstructions": "Call the 24-hour line and press 0 for short-term shelter and referrals for youth ages 12–17.",
-      "sourceUrl": "https://www.rcaa.org/youth-services-bureau"
+      "sourceUrl": "https://www.rcaa.org/youth-services-bureau",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Food for People — Countywide Pantry Network",
@@ -57,7 +69,9 @@
       "phone": "707-445-3166",
       "publicAddress": "",
       "intakeInstructions": "Check the schedule for local pantries and mobile food distributions, including Garberville, Hoopa and Willow Creek. Confirm hours before traveling.",
-      "sourceUrl": "https://www.foodforpeople.org/distribution"
+      "sourceUrl": "https://www.foodforpeople.org/distribution",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Humboldt Extreme Weather Shelters",
@@ -65,7 +79,9 @@
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Call 211 to ask which warming sites or severe-weather shelters are open today. Confirm the location and hours before traveling.",
-      "sourceUrl": "https://211humboldt.org/extreme-weather-shelter-warming-stations/"
+      "sourceUrl": "https://211humboldt.org/extreme-weather-shelter-warming-stations/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Southern Humboldt Family Resource Center",
@@ -73,7 +89,9 @@
       "phone": "707-923-1147",
       "publicAddress": "344 Humboldt Avenue, Redway, CA 95560",
       "intakeInstructions": "Call about emergency food, hygiene supplies or help applying for CalFresh. Enter from Whitmore Avenue behind Redway School.",
-      "sourceUrl": "https://sohumhealth.org/services/family-resource-center/"
+      "sourceUrl": "https://sohumhealth.org/services/family-resource-center/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Eureka Community Health Center — Open Door",
@@ -81,7 +99,9 @@
       "phone": "707-441-1624",
       "publicAddress": "2200 Tydd Street, Eureka, CA 95501",
       "intakeInstructions": "Call for primary care appointments and ask about new-patient intake and payment options.",
-      "sourceUrl": "https://opendoorhealth.com/locations/eureka-community-health-center/"
+      "sourceUrl": "https://opendoorhealth.com/locations/eureka-community-health-center/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Legal Services of Northern California — Eureka",
@@ -89,7 +109,9 @@
       "phone": "707-445-0866",
       "publicAddress": "",
       "intakeInstructions": "Call the Eureka office to ask about housing legal help or public benefits. Ask about eligibility and the application process.",
-      "sourceUrl": "https://lsnc.net/office/eureka"
+      "sourceUrl": "https://lsnc.net/office/eureka",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     }
   ]
 }

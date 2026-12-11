@@ -9,7 +9,9 @@
       "phone": "818-246-7900",
       "publicAddress": "1851 Tyburn Street, Glendale, CA 91204",
       "intakeInstructions": "Call the access center for assessment and shelter options. Beds are not guaranteed.",
-      "sourceUrl": "https://www.ascenciaca.org/"
+      "sourceUrl": "https://www.ascenciaca.org/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Home Again LA / BTAC",
@@ -17,7 +19,9 @@
       "phone": "818-848-2822",
       "publicAddress": "1304 W Burbank Boulevard, Burbank, CA 91506",
       "intakeInstructions": "Call for food pantry, family shelter or housing assistance; ask about intake and eligibility.",
-      "sourceUrl": "https://www.burbankca.gov/resources"
+      "sourceUrl": "https://www.burbankca.gov/resources",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Union Station Adult Center",
@@ -25,7 +29,9 @@
       "phone": "626-791-6610",
       "publicAddress": "412 S Raymond Avenue, Pasadena, CA 91105",
       "intakeInstructions": "Call for an assessment and shelter referral. This is not a walk-in overnight shelter.",
-      "sourceUrl": "https://pasadenapartnership.org/homeless-individuals/"
+      "sourceUrl": "https://pasadenapartnership.org/homeless-individuals/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Friends In Deed — Women's Room",
@@ -33,7 +39,9 @@
       "phone": "626-797-2402",
       "publicAddress": "444 E Washington Boulevard, Pasadena, CA 91104",
       "intakeInstructions": "Daytime support for women, with food, showers and laundry. Not overnight accommodation.",
-      "sourceUrl": "https://friendsindeedpas.org/programs/the-womens-room/"
+      "sourceUrl": "https://friendsindeedpas.org/programs/the-womens-room/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Friends In Deed — Food Pantry",
@@ -41,7 +49,9 @@
       "phone": "626-797-2402",
       "publicAddress": "444 E Washington Boulevard, Pasadena, CA 91104",
       "intakeInstructions": "Check the pantry page or call for distribution and enrollment requirements.",
-      "sourceUrl": "https://friendsindeedpas.org/programs/the-food-pantry/"
+      "sourceUrl": "https://friendsindeedpas.org/programs/the-food-pantry/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Friends In Deed — Bad Weather Shelter",
@@ -49,7 +59,9 @@
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Seasonal and weather-activated, not a guaranteed nightly shelter. Check the city page and call 211 before traveling.",
-      "sourceUrl": "https://www.cityofpasadena.net/housing/homelessness/"
+      "sourceUrl": "https://www.cityofpasadena.net/housing/homelessness/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "YWCA Glendale & Pasadena",
@@ -57,7 +69,9 @@
       "phone": "888-999-7511",
       "publicAddress": "",
       "intakeInstructions": "24-hour domestic violence hotline. Call for confidential safety planning and shelter screening.",
-      "sourceUrl": "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies"
+      "sourceUrl": "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "LA Family Housing",
@@ -65,7 +79,9 @@
       "phone": "818-255-2766",
       "publicAddress": "",
       "intakeInstructions": "Families with children can call for housing assessment and referral.",
-      "sourceUrl": "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies"
+      "sourceUrl": "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     },
     {
       "name": "Foothill Unity Center",
@@ -73,7 +89,9 @@
       "phone": "626-584-7420",
       "publicAddress": "",
       "intakeInstructions": "Call the Pasadena office for food assistance and housing support.",
-      "sourceUrl": "https://www.pasadenaseniorcenter.org/resources/resource-directory"
+      "sourceUrl": "https://www.pasadenaseniorcenter.org/resources/resource-directory",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
     }
   ]
 }

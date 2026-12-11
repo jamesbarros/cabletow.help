@@ -78,7 +78,8 @@ ${indentHtml(content, 6)}
         Call before traveling.
       </p>
       <small>
-        Source review: ${escapeHtml(reviewed)}. Not confirmed by telephone.
+        Directory source review: ${escapeHtml(reviewed)}. Confirm details with the provider.
+        <a href="${rootPath}about.html#contribute">Help review listings</a>.
         <a href="https://github.com/jamesbarros/cabletow.help">Source and corrections</a>.
         Do not submit personal or identifying information.
       </small>
@@ -89,11 +90,20 @@ ${indentHtml(content, 6)}
 }
 
 function renderReferral(referral, fallbackUrl) {
-  const { name, categories, phone, publicAddress, intakeInstructions, sourceUrl } =
-    referral;
+  const {
+    name, categories, phone, publicAddress, intakeInstructions, sourceUrl,
+    lastHumanReviewDate, reviewedBy,
+  } = referral;
   const source = escapeHtml(sourceUrl || fallbackUrl);
 
   const addressLine = publicAddress ? `\n  <p>${escapeHtml(publicAddress)}</p>` : "";
+  const reviewLine = lastHumanReviewDate && reviewedBy
+    ? `\n  <p class="human-review">
+    <span aria-hidden="true">✓</span> Human reviewed
+    <time datetime="${escapeHtml(lastHumanReviewDate)}">${escapeHtml(lastHumanReviewDate)}</time>
+    by ${escapeHtml(reviewedBy)}
+  </p>`
+    : "";
 
   const links = [];
   if (phone) {
@@ -110,7 +120,7 @@ function renderReferral(referral, fallbackUrl) {
   return `<article>
   <h3>${escapeHtml(name)}</h3>
   <div class="tag">${escapeHtml(categories.join(" · "))}</div>
-  <p>${escapeHtml(intakeInstructions)}</p>${addressLine}
+  <p>${escapeHtml(intakeInstructions)}</p>${addressLine}${reviewLine}
   <div class="actions">
 ${indentHtml(links.join("\n"), 4)}
   </div>
@@ -201,7 +211,18 @@ function renderAbout() {
 </p>
 <p><strong>${escapeHtml(identity.motto)}</strong></p>
 <h2>Dedication</h2>
-<p>${escapeHtml(identity.dedication)}</p>`,
+<p>${escapeHtml(identity.dedication)}</p>
+<h2 id="contribute">Help review local referrals</h2>
+<p>
+  We’re looking for volunteers to check provider listings, call intake lines when
+  possible, and share updates. You can start with one phone number, address, or
+  set of intake instructions. No technical experience or membership is required.
+</p>
+<p>
+  Share a correction with a regional steward, where one is available, or
+  <a href="https://github.com/jamesbarros/cabletow.help/issues">report it on GitHub</a>.
+  Include the provider’s public source and what changed. Leave out personal information.
+</p>`,
   );
 }
 

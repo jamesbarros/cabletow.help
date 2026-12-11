@@ -112,6 +112,13 @@ article,
   color: #39595a;
 }
 
+.human-review {
+  color: #07585a;
+  font-size: 0.88rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
 small {
   display: block;
   color: #40555a;
@@ -148,6 +155,10 @@ footer {
   }
 
   a {
+    color: black;
+  }
+
+  .human-review {
     color: black;
   }
 

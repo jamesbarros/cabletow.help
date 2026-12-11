@@ -25,10 +25,15 @@ region can reach and explain any restrictions that affect how to get help.
 2. Call the public intake number when feasible to confirm details that affect travel,
    eligibility, or safety. If something remains uncertain, leave the field blank or
    explain what the reader should confirm before traveling.
-3. In the pull request, give the dates and methods of verification and include the
-   public sources reviewed. A directory-wide source review date applies to the whole
-   directory. Leave it unchanged for an individual correction. The published build
-   currently uses a shared source review date and has no per-entry verification badge.
+3. After a person checks the listing, set `lastHumanReviewDate` to the day they
+   reviewed it (`YYYY-MM-DD`) and `reviewedBy` to the name or handle they choose
+   to have published. Use `""` in both fields until there is a human review. If an
+   intake number, address, eligibility rule, or other substantial detail changes,
+   update both fields after a fresh review or clear both until one is complete.
+4. In the pull request, describe what was verified and how, and include the public
+   sources. The “Human reviewed” label records who checked the listing and when.
+   Readers should still confirm intake and availability with the provider. Leave the
+   directory-wide source review date unchanged for an individual correction.
 
 The automated checks validate the data and build the site and guides. A reviewer
 checks the evidence and wording before merging. Check addresses and intake
@@ -40,4 +45,5 @@ after a listing changes.
 Discuss public service information only in the dataset, issues, and pull requests.
 Leave out names or contact details of people seeking help, case histories, and
 confidential locations. A correction can identify the provider and the incorrect
-listing without recounting anyone's circumstances.
+listing without recounting anyone's circumstances. Use only a reviewer name or
+handle that the reviewer has agreed to share publicly.

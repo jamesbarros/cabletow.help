@@ -58,6 +58,10 @@ its horizontal center, fold each strip in half, and nest the strips in page orde
 
 ## Maintain resources
 
+We’re looking for human contributors to review local referrals and keep them
+current. Checking a public source, calling a provider, or reporting a single
+outdated listing all help.
+
 You can suggest a correction through a regional steward where one is available,
 or open a GitHub issue with the region, provider, proposed correction, and public
 source. If you are comfortable editing the data, open a pull request against
@@ -85,7 +89,9 @@ Each referral is a JSON object with named fields. For example, an entry in
   "phone": "988",
   "publicAddress": "",
   "intakeInstructions": "Call or text for immediate emotional crisis support.",
-  "sourceUrl": "https://988lifeline.org/"
+  "sourceUrl": "https://988lifeline.org/",
+  "lastHumanReviewDate": "",
+  "reviewedBy": ""
 }
 ```
 
@@ -97,6 +103,12 @@ Use one word or a hyphenated label per category, and match the capitalization of
 existing categories. Use a full `https://` or `http://` address for links. Phone numbers
 can be three-digit service numbers or ten-digit US numbers with an optional `+1`. Put
 any extension in `intakeInstructions`.
+
+Leave `lastHumanReviewDate` and `reviewedBy` as `""` until a person checks the
+listing. After a review, enter the date in `YYYY-MM-DD` format and the reviewer's
+chosen public name or handle. Both appear on the site and in the PDFs. Keep
+personal contact information out of the reviewer field. See the [editorial
+standards](docs/editorial-standards.md#how-to-verify-a-change) for what to check.
 
 To add a region, copy an existing region file to `regions/<slug>.json`, fill in its
 name, state, referral URL, and listings, and add the slug to
