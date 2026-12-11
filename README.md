@@ -7,6 +7,13 @@ Cable Tow connects people experiencing hardship and those helping them with
 community organizations equipped to respond. The mobile-friendly directory and
 its full-size and pocket guides are free to use.
 
+## How it started
+
+CableTow.help was vibe coded in a single evening while its founder was sick
+enough to feel nearly delirious. ChatGPT helped build the site and populate
+the initial referrals. Help with the code or with verifying local resources
+is greatly appreciated.
+
 ## Founding philosophy
 
 Freemasonry teaches us to offer what help we can within our means and to regard
