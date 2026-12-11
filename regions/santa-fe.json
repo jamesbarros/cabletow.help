@@ -1,0 +1,97 @@
+{
+  "name": "Santa Fe",
+  "state": "NM",
+  "referral": "https://www.unitedwayenm.org/NM211",
+  "items": [
+    {
+      "name": "St. Elizabeth — Men’s Emergency Shelter",
+      "categories": ["Shelter", "Housing"],
+      "phone": "505-982-6611",
+      "publicAddress": "804 Alarid Street, Santa Fe, NM 87505",
+      "intakeInstructions": "Call to ask about overnight shelter for men, check-in time and bed availability.",
+      "sourceUrl": "https://steshelter.org/contact/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Casa Familia — Emergency Shelter",
+      "categories": ["Shelter", "Families", "Women"],
+      "phone": "505-983-2042",
+      "publicAddress": "1604 Berry Avenue, Santa Fe, NM 87505",
+      "intakeInstructions": "Emergency shelter for single women and families with children. Call to ask about intake and availability before traveling.",
+      "sourceUrl": "https://steshelter.org/contact/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "New Mexico Coalition to End Homelessness — Housing Intake",
+      "categories": ["Housing", "Outreach"],
+      "phone": "505-772-0547",
+      "publicAddress": "",
+      "intakeInstructions": "Call the statewide line for a housing assessment or referrals if you are experiencing homelessness in Santa Fe.",
+      "sourceUrl": "https://www.nmceh.org/homelesssupport",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Consuelo’s Place — Referral-Based Shelter",
+      "categories": ["Shelter", "Housing"],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Ask 211 how to get a referral. The shelter lists referral intakes from the first through the fifth of each month. Confirm timing before travel.",
+      "sourceUrl": "https://www.consuelosplace.org/resources",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "The Food Depot — Find Food",
+      "categories": ["Food"],
+      "phone": "505-531-5556",
+      "publicAddress": "",
+      "intakeInstructions": "Call the navigation team for the nearest free grocery distribution, hours and eligibility, or use the online finder.",
+      "sourceUrl": "https://thefooddepot.org/find-food/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Esperanza Shelter — Confidential Hotline",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "505-416-7184",
+      "publicAddress": "",
+      "intakeInstructions": "Call the 24-hour hotline for confidential domestic violence support and to ask about safe shelter. Use a safe phone if possible.",
+      "sourceUrl": "https://esperanzashelter.org/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "La Familia Health — Health Care for the Homeless",
+      "categories": ["Medical", "Outreach"],
+      "phone": "505-982-4425",
+      "publicAddress": "1532B Cerrillos Road, Santa Fe, NM 87505",
+      "intakeInstructions": "Call to ask about clinic intake and services for people without permanent housing.",
+      "sourceUrl": "https://lafamiliasf.org/locations/health-care-for-the-homeless/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Youth Shelters & Family Services",
+      "categories": ["Youth", "Shelter", "Outreach"],
+      "phone": "505-983-0586",
+      "publicAddress": "",
+      "intakeInstructions": "Call the office and ask to be connected with youth emergency shelter or street outreach. Confirm intake before visiting.",
+      "sourceUrl": "https://youthshelters.org/contact-us/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "City of Santa Fe — Code Blue",
+      "categories": ["Weather", "Shelter"],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Check the City’s updates or call 211 to find out whether warming or overnight shelter is open and where to go.",
+      "sourceUrl": "https://santafenm.gov/emergency-management/code-blue",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}

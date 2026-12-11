@@ -45,6 +45,8 @@ directly, nevertheless endeavor to be of service.
 | Kingman, Arizona                                         | [`regions/kingman.json`](regions/kingman.json) |
 | Yavapai County, Arizona                                  | [`regions/yavapai.json`](regions/yavapai.json) |
 | Santa Barbara, California                                | [`regions/santa-barbara.json`](regions/santa-barbara.json) |
+| Santa Fe, New Mexico                                     | [`regions/santa-fe.json`](regions/santa-fe.json) |
+| Nashville, Tennessee                                     | [`regions/nashville.json`](regions/nashville.json) |
 
 ## Build and preview
 

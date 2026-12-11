@@ -1,0 +1,97 @@
+{
+  "name": "Nashville",
+  "state": "TN",
+  "referral": "https://www.unitedwaygreaternashville.org/211-helpline/",
+  "items": [
+    {
+      "name": "Nashville Rescue Mission — Men’s Campus",
+      "categories": ["Shelter", "Food", "Hygiene"],
+      "phone": "615-255-2475",
+      "publicAddress": "639 Lafayette Street, Nashville, TN 37203",
+      "intakeInstructions": "Walk-in overnight shelter for men. Call to confirm check-in time and availability. Ask about meals and showers.",
+      "sourceUrl": "https://nashvillerescuemission.org/get-help-now/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Nashville Rescue Mission — Women and Children",
+      "categories": ["Shelter", "Families", "Women", "Food"],
+      "phone": "615-312-1574",
+      "publicAddress": "1716 Rosa Parks Boulevard, Nashville, TN 37208",
+      "intakeInstructions": "Walk-in emergency shelter for women and children. Call to confirm intake times, eligibility and availability.",
+      "sourceUrl": "https://www.nashville.gov/departments/office-homeless-services/get-connected/extreme-weather/shelters",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Metro Nashville — Coordinated Entry",
+      "categories": ["Housing", "Families", "Outreach"],
+      "phone": "615-862-6444",
+      "publicAddress": "",
+      "intakeInstructions": "Call for a housing assessment if you or your family are experiencing homelessness in Davidson County. For a bed tonight, ask about emergency shelter.",
+      "sourceUrl": "https://www.nashville.gov/departments/office-homeless-services/get-connected/coordinated-entry",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Room In The Inn — Winter Shelter",
+      "categories": ["Shelter", "Weather"],
+      "phone": "615-251-7019",
+      "publicAddress": "705 Drexel Street, Nashville, TN 37203",
+      "intakeInstructions": "Seasonal shelter from November through March. Orientation is required. Call for instructions, sign-up times and availability.",
+      "sourceUrl": "https://www.roomintheinn.org/winter-shelter",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Metro Nashville — Cold Weather Overflow Shelter",
+      "categories": ["Shelter", "Weather"],
+      "phone": "615-862-6391",
+      "publicAddress": "",
+      "intakeInstructions": "Call to confirm whether the overflow shelter is open, where to check in and how to get there. It opens on qualifying cold nights.",
+      "sourceUrl": "https://www.nashville.gov/departments/office-homeless-services/get-connected/extreme-weather/shelter-access",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Second Harvest Food Bank — Find Food",
+      "categories": ["Food"],
+      "phone": "615-329-3491",
+      "publicAddress": "",
+      "intakeInstructions": "Use the online finder or call for help locating a food pantry. Check distribution hours and what to bring before visiting.",
+      "sourceUrl": "https://www.secondharvestmidtn.org/find-resources/find-food/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "YWCA Nashville — Crisis and Support Helpline",
+      "categories": ["Abuse", "Shelter"],
+      "phone": "800-334-4628",
+      "publicAddress": "",
+      "intakeInstructions": "Call the confidential 24-hour helpline for domestic violence support and shelter screening. If safe, you can also text 615-983-5170.",
+      "sourceUrl": "https://www.ywcanashville.com/domestic-violence",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Oasis Center — Youth Emergency Shelter",
+      "categories": ["Youth", "Shelter"],
+      "phone": "615-327-4455",
+      "publicAddress": "",
+      "intakeInstructions": "Call any time for crisis support and shelter screening for teens ages 13–17 who need a safe place to stay.",
+      "sourceUrl": "https://oasiscenter.org/about/emergency-shelter/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    },
+    {
+      "name": "Neighborhood Health — Downtown Clinic",
+      "categories": ["Medical"],
+      "phone": "615-227-3000",
+      "publicAddress": "",
+      "intakeInstructions": "Call about primary care downtown for people experiencing homelessness. Ask about appointments, fees and what to bring.",
+      "sourceUrl": "https://neighborhoodhealthtn.org/all-other-services/",
+      "lastHumanReviewDate": "",
+      "reviewedBy": ""
+    }
+  ]
+}
