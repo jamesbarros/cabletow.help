@@ -5,11 +5,7 @@
   "items": [
     {
       "name": "Brian Garcia Welcome Center / CASS",
-      "categories": [
-        "Shelter",
-        "Housing",
-        "Outreach"
-      ],
+      "categories": ["Shelter", "Housing", "Outreach"],
       "phone": "602-229-5155",
       "publicAddress": "",
       "intakeInstructions": "Single adults: start with the welcome center for shelter assessment and referrals. Call to confirm the correct entrance on S 12th Avenue before traveling.",
@@ -17,11 +13,7 @@
     },
     {
       "name": "Family Housing Hub / UMOM",
-      "categories": [
-        "Families",
-        "Shelter",
-        "Housing"
-      ],
+      "categories": ["Families", "Shelter", "Housing"],
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Families with children under 18: request Family Housing Hub assessment. Shelter is subject to capacity.",
@@ -29,10 +21,7 @@
     },
     {
       "name": "UMOM Halle Women's Center",
-      "categories": [
-        "Women",
-        "Shelter"
-      ],
+      "categories": ["Women", "Shelter"],
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Emergency shelter program for single women without children. Ask 211 about current intake or consult UMOM's help page.",
@@ -40,10 +29,7 @@
     },
     {
       "name": "Sojourner Center",
-      "categories": [
-        "Abuse",
-        "Shelter"
-      ],
+      "categories": ["Abuse", "Shelter"],
       "phone": "602-244-0089",
       "publicAddress": "",
       "intakeInstructions": "24-hour confidential support for domestic violence, sexual assault and trafficking. Call for shelter screening.",
@@ -51,10 +37,7 @@
     },
     {
       "name": "André House",
-      "categories": [
-        "Food",
-        "Hygiene"
-      ],
+      "categories": ["Food", "Hygiene"],
       "phone": "",
       "publicAddress": "",
       "intakeInstructions": "Dinner and basic-needs services. Consult the official service schedule before visiting.",
@@ -62,11 +45,7 @@
     },
     {
       "name": "Justa Center",
-      "categories": [
-        "Seniors",
-        "Hygiene",
-        "Housing"
-      ],
+      "categories": ["Seniors", "Hygiene", "Housing"],
       "phone": "",
       "publicAddress": "1001 W Jefferson Street, Phoenix, AZ 85007",
       "intakeInstructions": "Day center for unhoused adults 55 and older. Intake in person; check the current schedule. Not an overnight shelter.",
@@ -74,9 +53,7 @@
     },
     {
       "name": "Circle the City",
-      "categories": [
-        "Medical"
-      ],
+      "categories": ["Medical"],
       "phone": "",
       "publicAddress": "",
       "intakeInstructions": "Health care for people experiencing homelessness. Check the contact page for clinic access.",
@@ -84,10 +61,7 @@
     },
     {
       "name": "Youth crisis and shelter hotline",
-      "categories": [
-        "Youth",
-        "Shelter"
-      ],
+      "categories": ["Youth", "Shelter"],
       "phone": "602-841-5799",
       "publicAddress": "",
       "intakeInstructions": "24-hour hotline for youth ages 12–17 seeking shelter or support.",
@@ -95,10 +69,7 @@
     },
     {
       "name": "Phoenix cooling centers",
-      "categories": [
-        "Weather",
-        "Food"
-      ],
+      "categories": ["Weather", "Food"],
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Check current cooling and hydration locations; seasonal hours vary. Call 911 for a heat-related medical emergency.",

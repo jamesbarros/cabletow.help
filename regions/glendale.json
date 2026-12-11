@@ -5,11 +5,7 @@
   "items": [
     {
       "name": "Ascencia",
-      "categories": [
-        "Shelter",
-        "Housing",
-        "Outreach"
-      ],
+      "categories": ["Shelter", "Housing", "Outreach"],
       "phone": "818-246-7900",
       "publicAddress": "1851 Tyburn Street, Glendale, CA 91204",
       "intakeInstructions": "Call the access center for assessment and shelter options. Beds are not guaranteed.",
@@ -17,11 +13,7 @@
     },
     {
       "name": "Home Again LA / BTAC",
-      "categories": [
-        "Food",
-        "Families",
-        "Housing"
-      ],
+      "categories": ["Food", "Families", "Housing"],
       "phone": "818-848-2822",
       "publicAddress": "1304 W Burbank Boulevard, Burbank, CA 91506",
       "intakeInstructions": "Call for food pantry, family shelter or housing assistance; ask about intake and eligibility.",
@@ -29,10 +21,7 @@
     },
     {
       "name": "Union Station Adult Center",
-      "categories": [
-        "Shelter",
-        "Housing"
-      ],
+      "categories": ["Shelter", "Housing"],
       "phone": "626-791-6610",
       "publicAddress": "412 S Raymond Avenue, Pasadena, CA 91105",
       "intakeInstructions": "Call for an assessment and shelter referral. This is not a walk-in overnight shelter.",
@@ -40,11 +29,7 @@
     },
     {
       "name": "Friends In Deed — Women's Room",
-      "categories": [
-        "Food",
-        "Hygiene",
-        "Women"
-      ],
+      "categories": ["Food", "Hygiene", "Women"],
       "phone": "626-797-2402",
       "publicAddress": "444 E Washington Boulevard, Pasadena, CA 91104",
       "intakeInstructions": "Daytime support for women, with food, showers and laundry. Not overnight accommodation.",
@@ -52,9 +37,7 @@
     },
     {
       "name": "Friends In Deed — Food Pantry",
-      "categories": [
-        "Food"
-      ],
+      "categories": ["Food"],
       "phone": "626-797-2402",
       "publicAddress": "444 E Washington Boulevard, Pasadena, CA 91104",
       "intakeInstructions": "Check the pantry page or call for distribution and enrollment requirements.",
@@ -62,10 +45,7 @@
     },
     {
       "name": "Friends In Deed — Bad Weather Shelter",
-      "categories": [
-        "Shelter",
-        "Weather"
-      ],
+      "categories": ["Shelter", "Weather"],
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Seasonal and weather-activated, not a guaranteed nightly shelter. Check the city page and call 211 before traveling.",
@@ -73,10 +53,7 @@
     },
     {
       "name": "YWCA Glendale & Pasadena",
-      "categories": [
-        "Abuse",
-        "Shelter"
-      ],
+      "categories": ["Abuse", "Shelter"],
       "phone": "888-999-7511",
       "publicAddress": "",
       "intakeInstructions": "24-hour domestic violence hotline. Call for confidential safety planning and shelter screening.",
@@ -84,11 +61,7 @@
     },
     {
       "name": "LA Family Housing",
-      "categories": [
-        "Families",
-        "Housing",
-        "Shelter"
-      ],
+      "categories": ["Families", "Housing", "Shelter"],
       "phone": "818-255-2766",
       "publicAddress": "",
       "intakeInstructions": "Families with children can call for housing assessment and referral.",
@@ -96,10 +69,7 @@
     },
     {
       "name": "Foothill Unity Center",
-      "categories": [
-        "Food",
-        "Housing"
-      ],
+      "categories": ["Food", "Housing"],
       "phone": "626-584-7420",
       "publicAddress": "",
       "intakeInstructions": "Call the Pasadena office for food assistance and housing support.",

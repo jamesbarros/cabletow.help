@@ -17,9 +17,7 @@
   },
   {
     "name": "Suicide & Crisis Lifeline",
-    "categories": [
-      "Crisis"
-    ],
+    "categories": ["Crisis"],
     "phone": "988",
     "publicAddress": "",
     "intakeInstructions": "Call or text for immediate emotional crisis support.",
@@ -27,9 +25,7 @@
   },
   {
     "name": "National Domestic Violence Hotline",
-    "categories": [
-      "Abuse"
-    ],
+    "categories": ["Abuse"],
     "phone": "800-799-7233",
     "publicAddress": "",
     "intakeInstructions": "Use a safe device if possible. Call for confidential support and safety planning.",
@@ -37,10 +33,7 @@
   },
   {
     "name": "VA homeless veterans hotline",
-    "categories": [
-      "Veterans",
-      "Shelter"
-    ],
+    "categories": ["Veterans", "Shelter"],
     "phone": "877-424-3838",
     "publicAddress": "",
     "intakeInstructions": "24-hour assistance for veterans experiencing or at risk of homelessness.",

@@ -5,12 +5,7 @@
   "items": [
     {
       "name": "Valley Oasis — Homeless & Housing Services",
-      "categories": [
-        "Shelter",
-        "Housing",
-        "Families",
-        "Outreach"
-      ],
+      "categories": ["Shelter", "Housing", "Families", "Outreach"],
       "phone": "661-942-2758",
       "publicAddress": "1669 W Avenue J, Suite 202, Lancaster, CA 93534",
       "intakeInstructions": "Call for coordinated entry and housing referrals. Published office hours: weekdays 8 am–5 pm. Not a guaranteed bed.",
@@ -18,9 +13,7 @@
     },
     {
       "name": "Lancaster Community Shelter",
-      "categories": [
-        "Shelter"
-      ],
+      "categories": ["Shelter"],
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "Ask 211 or Valley Oasis about current shelter intake, transportation and bed availability. Do not travel without confirming.",
@@ -28,10 +21,7 @@
     },
     {
       "name": "Valley Oasis — Domestic Violence",
-      "categories": [
-        "Abuse",
-        "Shelter"
-      ],
+      "categories": ["Abuse", "Shelter"],
       "phone": "661-945-6736",
       "publicAddress": "",
       "intakeInstructions": "24-hour emergency shelter hotline. Ask for confidential intake and safety planning.",
@@ -39,10 +29,7 @@
     },
     {
       "name": "Valley Oasis — Sexual Assault Response",
-      "categories": [
-        "Abuse",
-        "Crisis"
-      ],
+      "categories": ["Abuse", "Crisis"],
       "phone": "661-723-7273",
       "publicAddress": "",
       "intakeInstructions": "24-hour sexual assault support hotline.",
@@ -50,9 +37,7 @@
     },
     {
       "name": "Grace Resources",
-      "categories": [
-        "Food"
-      ],
+      "categories": ["Food"],
       "phone": "661-940-5272",
       "publicAddress": "45134 Sierra Highway, Lancaster, CA 93534",
       "intakeInstructions": "Groceries and community hot meals. Call or check the services page for the current schedule.",
@@ -60,11 +45,7 @@
     },
     {
       "name": "South Antelope Valley Emergency Services (SAVES)",
-      "categories": [
-        "Food",
-        "Housing",
-        "Families"
-      ],
+      "categories": ["Food", "Housing", "Families"],
       "phone": "661-267-5191",
       "publicAddress": "1002 E Avenue Q-12, Palmdale, CA 93550",
       "intakeInstructions": "Food and basic needs for eligible South AV residents. Published service hours Mon–Thu 10 am–3 pm. Motel vouchers require referral and funding.",
@@ -72,9 +53,7 @@
     },
     {
       "name": "Antelope Valley food pantry directory",
-      "categories": [
-        "Food"
-      ],
+      "categories": ["Food"],
       "phone": "211",
       "publicAddress": "",
       "intakeInstructions": "See local pantry listings; confirm distribution hours and requirements directly.",
@@ -82,10 +61,7 @@
     },
     {
       "name": "Valley Oasis — CalWORKs Outreach / Legal",
-      "categories": [
-        "Families",
-        "Housing"
-      ],
+      "categories": ["Families", "Housing"],
       "phone": "661-723-7772",
       "publicAddress": "121 Carriage Lane, Suite 101, Lancaster, CA 93534",
       "intakeInstructions": "Call to ask about outreach and legal assistance eligibility. Office hours weekdays 8 am–5 pm.",
