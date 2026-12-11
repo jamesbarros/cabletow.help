@@ -1,0 +1,89 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: production-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish to S3 and CloudFront
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+      AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+
+    steps:
+      - name: Check out the commit to deploy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Validate and build the site
+        run: |
+          node validate-resources.mjs
+          node build.mjs
+
+      - name: Check deployment configuration and branch tip
+        id: deploy-target
+        run: |
+          current_main=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$GITHUB_SHA" != "$current_main" ]]; then
+            echo '::notice::Skipping deploy because this commit is no longer at the tip of main.'
+            exit 0
+          fi
+
+          for variable in SITE_BUCKET CLOUDFRONT_DISTRIBUTION_ID AWS_DEPLOY_ROLE_ARN; do
+            if [[ -z "${!variable}" ]]; then
+              echo "::error::Set the $variable repository variable before deploying. See infra/README.md."
+              exit 1
+            fi
+          done
+
+          test -s dist/index.html
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+
+      - name: Assume the AWS deployment role
+        if: steps.deploy-target.outputs.ready == 'true'
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: github-${{ github.run_id }}-${{ github.run_attempt }}
+          aws-region: us-east-1
+
+      - name: Publish site files
+        if: steps.deploy-target.outputs.ready == 'true'
+        run: |
+          aws s3 sync dist/ "s3://$SITE_BUCKET/" --delete --no-progress
+
+      - name: Invalidate the CloudFront cache
+        if: steps.deploy-target.outputs.ready == 'true'
+        run: |
+          invalidation_id=$(aws cloudfront create-invalidation \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+            --paths '/*' \
+            --query 'Invalidation.Id' \
+            --output text)
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+            --id "$invalidation_id"
