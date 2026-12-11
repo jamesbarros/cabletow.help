@@ -79,7 +79,7 @@ each strip in half, and nest the strips in page order.
 
 | To change | Edit |
 | --- | --- |
-| Referrals or the order of regions on the homepage | [`regions/`](regions/) |
+| Region names and referrals | [`regions/`](regions/) |
 | Website layout, wording, header, footer, and referral cards | [`site/`](site/) |
 | Wording shared by the website and printed guides | [`site/identity.json`](site/identity.json) |
 | Website styling | [`style.css`](style.css) |
@@ -169,8 +169,9 @@ standards](docs/editorial-standards.md#how-to-verify-a-change) for what to check
 To add a region, copy an existing region file to `regions/<slug>.json`, fill in its
 name, state, referral URL, and listings, and add the slug to
 [`regions/index.json`](regions/index.json). Use lowercase letters and hyphens for the
-slug, which becomes part of the public URL. The index also defines the order on the
-homepage and holds the directory-wide review date.
+slug, which becomes part of the public URL. The index holds the directory-wide
+review date. The homepage groups guides by state and sorts both states and
+guides alphabetically by their displayed names.
 
 Follow the [editorial and verification standards](docs/editorial-standards.md).
 Check the provider's public source and call to confirm intake details when
