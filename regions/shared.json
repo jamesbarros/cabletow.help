@@ -1,34 +1,49 @@
 [
-  [
-    "Community referral line",
-    "Shelter|Food|Housing|Families|Medical|Hygiene|Weather",
-    "211",
-    "",
-    "Ask for local services, eligibility, and a confirmed intake destination.",
-    ""
-  ],
-  [
-    "Suicide & Crisis Lifeline",
-    "Crisis",
-    "988",
-    "",
-    "Call or text for immediate emotional crisis support.",
-    "https://988lifeline.org/"
-  ],
-  [
-    "National Domestic Violence Hotline",
-    "Abuse",
-    "800-799-7233",
-    "",
-    "Use a safe device if possible. Call for confidential support and safety planning.",
-    "https://www.thehotline.org/"
-  ],
-  [
-    "VA homeless veterans hotline",
-    "Veterans|Shelter",
-    "877-424-3838",
-    "",
-    "24-hour assistance for veterans experiencing or at risk of homelessness.",
-    "https://www.va.gov/homeless/"
-  ]
+  {
+    "name": "Community referral line",
+    "categories": [
+      "Shelter",
+      "Food",
+      "Housing",
+      "Families",
+      "Medical",
+      "Hygiene",
+      "Weather"
+    ],
+    "phone": "211",
+    "publicAddress": "",
+    "intakeInstructions": "Ask for local services, eligibility, and a confirmed intake destination.",
+    "sourceUrl": ""
+  },
+  {
+    "name": "Suicide & Crisis Lifeline",
+    "categories": [
+      "Crisis"
+    ],
+    "phone": "988",
+    "publicAddress": "",
+    "intakeInstructions": "Call or text for immediate emotional crisis support.",
+    "sourceUrl": "https://988lifeline.org/"
+  },
+  {
+    "name": "National Domestic Violence Hotline",
+    "categories": [
+      "Abuse"
+    ],
+    "phone": "800-799-7233",
+    "publicAddress": "",
+    "intakeInstructions": "Use a safe device if possible. Call for confidential support and safety planning.",
+    "sourceUrl": "https://www.thehotline.org/"
+  },
+  {
+    "name": "VA homeless veterans hotline",
+    "categories": [
+      "Veterans",
+      "Shelter"
+    ],
+    "phone": "877-424-3838",
+    "publicAddress": "",
+    "intakeInstructions": "24-hour assistance for veterans experiencing or at risk of homelessness.",
+    "sourceUrl": "https://www.va.gov/homeless/"
+  }
 ]

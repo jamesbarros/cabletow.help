@@ -3,77 +3,106 @@
   "state": "AZ",
   "referral": "https://211arizona.org/",
   "items": [
-    [
-      "Brian Garcia Welcome Center / CASS",
-      "Shelter|Housing|Outreach",
-      "602-229-5155",
-      "",
-      "Single adults: start with the welcome center for shelter assessment and referrals. Call to confirm the correct entrance on S 12th Avenue before traveling.",
-      "https://www.maricopa.gov/5917/Help-with-Homelessness"
-    ],
-    [
-      "Family Housing Hub / UMOM",
-      "Families|Shelter|Housing",
-      "211",
-      "",
-      "Families with children under 18: request Family Housing Hub assessment. Shelter is subject to capacity.",
-      "https://www.fhhub.org/home"
-    ],
-    [
-      "UMOM Halle Women's Center",
-      "Women|Shelter",
-      "211",
-      "",
-      "Emergency shelter program for single women without children. Ask 211 about current intake or consult UMOM's help page.",
-      "https://www.umom.org/find-help/"
-    ],
-    [
-      "Sojourner Center",
-      "Abuse|Shelter",
-      "602-244-0089",
-      "",
-      "24-hour confidential support for domestic violence, sexual assault and trafficking. Call for shelter screening.",
-      "https://www.sojournercenter.org/contact-us/"
-    ],
-    [
-      "André House",
-      "Food|Hygiene",
-      "",
-      "",
-      "Dinner and basic-needs services. Consult the official service schedule before visiting.",
-      "https://andrehouse.org/what-we-do/"
-    ],
-    [
-      "Justa Center",
-      "Seniors|Hygiene|Housing",
-      "",
-      "1001 W Jefferson Street, Phoenix, AZ 85007",
-      "Day center for unhoused adults 55 and older. Intake in person; check the current schedule. Not an overnight shelter.",
-      "https://www.justacenter.org/daycenter"
-    ],
-    [
-      "Circle the City",
-      "Medical",
-      "",
-      "",
-      "Health care for people experiencing homelessness. Check the contact page for clinic access.",
-      "https://circlethecity.org/contact-us/"
-    ],
-    [
-      "Youth crisis and shelter hotline",
-      "Youth|Shelter",
-      "602-841-5799",
-      "",
-      "24-hour hotline for youth ages 12–17 seeking shelter or support.",
-      "https://www.phoenix.gov/administration/departments/housing/resident-programs/community-resources.html"
-    ],
-    [
-      "Phoenix cooling centers",
-      "Weather|Food",
-      "211",
-      "",
-      "Check current cooling and hydration locations; seasonal hours vary. Call 911 for a heat-related medical emergency.",
-      "https://www.phoenix.gov/administration/departments/emergency/be-informed/cooling-centers.html"
-    ]
+    {
+      "name": "Brian Garcia Welcome Center / CASS",
+      "categories": [
+        "Shelter",
+        "Housing",
+        "Outreach"
+      ],
+      "phone": "602-229-5155",
+      "publicAddress": "",
+      "intakeInstructions": "Single adults: start with the welcome center for shelter assessment and referrals. Call to confirm the correct entrance on S 12th Avenue before traveling.",
+      "sourceUrl": "https://www.maricopa.gov/5917/Help-with-Homelessness"
+    },
+    {
+      "name": "Family Housing Hub / UMOM",
+      "categories": [
+        "Families",
+        "Shelter",
+        "Housing"
+      ],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Families with children under 18: request Family Housing Hub assessment. Shelter is subject to capacity.",
+      "sourceUrl": "https://www.fhhub.org/home"
+    },
+    {
+      "name": "UMOM Halle Women's Center",
+      "categories": [
+        "Women",
+        "Shelter"
+      ],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Emergency shelter program for single women without children. Ask 211 about current intake or consult UMOM's help page.",
+      "sourceUrl": "https://www.umom.org/find-help/"
+    },
+    {
+      "name": "Sojourner Center",
+      "categories": [
+        "Abuse",
+        "Shelter"
+      ],
+      "phone": "602-244-0089",
+      "publicAddress": "",
+      "intakeInstructions": "24-hour confidential support for domestic violence, sexual assault and trafficking. Call for shelter screening.",
+      "sourceUrl": "https://www.sojournercenter.org/contact-us/"
+    },
+    {
+      "name": "André House",
+      "categories": [
+        "Food",
+        "Hygiene"
+      ],
+      "phone": "",
+      "publicAddress": "",
+      "intakeInstructions": "Dinner and basic-needs services. Consult the official service schedule before visiting.",
+      "sourceUrl": "https://andrehouse.org/what-we-do/"
+    },
+    {
+      "name": "Justa Center",
+      "categories": [
+        "Seniors",
+        "Hygiene",
+        "Housing"
+      ],
+      "phone": "",
+      "publicAddress": "1001 W Jefferson Street, Phoenix, AZ 85007",
+      "intakeInstructions": "Day center for unhoused adults 55 and older. Intake in person; check the current schedule. Not an overnight shelter.",
+      "sourceUrl": "https://www.justacenter.org/daycenter"
+    },
+    {
+      "name": "Circle the City",
+      "categories": [
+        "Medical"
+      ],
+      "phone": "",
+      "publicAddress": "",
+      "intakeInstructions": "Health care for people experiencing homelessness. Check the contact page for clinic access.",
+      "sourceUrl": "https://circlethecity.org/contact-us/"
+    },
+    {
+      "name": "Youth crisis and shelter hotline",
+      "categories": [
+        "Youth",
+        "Shelter"
+      ],
+      "phone": "602-841-5799",
+      "publicAddress": "",
+      "intakeInstructions": "24-hour hotline for youth ages 12–17 seeking shelter or support.",
+      "sourceUrl": "https://www.phoenix.gov/administration/departments/housing/resident-programs/community-resources.html"
+    },
+    {
+      "name": "Phoenix cooling centers",
+      "categories": [
+        "Weather",
+        "Food"
+      ],
+      "phone": "211",
+      "publicAddress": "",
+      "intakeInstructions": "Check current cooling and hydration locations; seasonal hours vary. Call 911 for a heat-related medical emergency.",
+      "sourceUrl": "https://www.phoenix.gov/administration/departments/emergency/be-informed/cooling-centers.html"
+    }
   ]
 }

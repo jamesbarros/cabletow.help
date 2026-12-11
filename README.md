@@ -24,7 +24,20 @@ Edit referrals in the corresponding file under `regions/`.
 | Phoenix and surrounding Maricopa County | [`regions/phoenix.json`](regions/phoenix.json) |
 | Referrals shown in every region | [`regions/shared.json`](regions/shared.json) |
 
-Each entry is an array containing the name, pipe-separated categories, telephone, public address, intake instructions, and source URL. Use an empty string for a telephone number that has yet to be confirmed, or for an address that is unconfirmed or confidential.
+Each referral is a JSON object with named fields. For example, an entry in `regions/shared.json` looks like this.
+
+```json
+{
+  "name": "Suicide & Crisis Lifeline",
+  "categories": ["Crisis"],
+  "phone": "988",
+  "publicAddress": "",
+  "intakeInstructions": "Call or text for immediate emotional crisis support.",
+  "sourceUrl": "https://988lifeline.org/"
+}
+```
+
+Add each category as a separate string. Keep telephone numbers in quotes. Use `""` for an unconfirmed phone number or an unconfirmed or confidential address. When `sourceUrl` is `""`, the site links to the region's general referral page.
 
 To add a region, copy an existing region file to `regions/<slug>.json`, fill in its name, state, referral URL, and listings, and add the slug to [`regions/index.json`](regions/index.json). Use lowercase letters and hyphens for the slug, which becomes part of the public URL. The index also defines the order on the homepage and holds the directory-wide review date.
 
