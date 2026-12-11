@@ -14,6 +14,7 @@ const sharedReferrals = readRegionFile("shared.json");
 
 const siteDirectory = new URL("./site/", import.meta.url);
 const identity = JSON.parse(fs.readFileSync(new URL("identity.json", siteDirectory), "utf8"));
+const stateNames = JSON.parse(fs.readFileSync(new URL("state-names.json", siteDirectory), "utf8"));
 const templates = new Map();
 
 const htmlEntities = {
@@ -121,17 +122,42 @@ function renderReferral(referral, fallbackUrl) {
 
 function renderHome() {
   const template = "home.html";
-  const regionLinks = regions
-    .map((region) => renderTemplate(template, {
-      slug: region.slug,
-      name: region.name,
-      state: region.state,
-    }, "region-link"))
-    .join("\n");
+  const regionsByState = new Map();
+  for (const region of regions) {
+    if (!regionsByState.has(region.state)) {
+      regionsByState.set(region.state, []);
+    }
+    regionsByState.get(region.state).push(region);
+  }
+
+  const alphabet = new Intl.Collator("en-US");
+  const states = [...regionsByState].map(([code, guides]) => ({
+    id: `state-${code.toLowerCase()}`,
+    name: stateNames[code] ?? code,
+    guides: guides.sort((left, right) => alphabet.compare(left.name, right.name)),
+  }));
+  states.sort((left, right) => alphabet.compare(left.name, right.name));
+
+  const stateLinks = [];
+  const stateSections = [];
+  for (const { id, name, guides } of states) {
+    const regionLinks = guides
+      .map((guide) => renderTemplate(template, { slug: guide.slug, name: guide.name }, "region-link"))
+      .join("\n");
+    stateLinks.push(renderTemplate(template, { id, name }, "state-link"));
+    stateSections.push(renderTemplate(template, {
+      id,
+      name,
+      regionLinks: indentHtml(regionLinks, 2),
+    }, "state-section"));
+  }
 
   return renderPage(
     renderTemplate(template, {}, "title"),
-    renderTemplate(template, { regionLinks }, "body"),
+    renderTemplate(template, {
+      stateLinks: indentHtml(stateLinks.join("\n"), 2),
+      stateSections: stateSections.join("\n"),
+    }, "body"),
   );
 }
 
