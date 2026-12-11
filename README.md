@@ -45,6 +45,11 @@ Add each category as a separate string. Keep telephone numbers in quotes. Use `"
 an unconfirmed phone number or an unconfirmed or confidential address. When `sourceUrl`
 is `""`, the site links to the region's general referral page.
 
+Use one word or a hyphenated label per category, and match the capitalization of
+existing categories. Use a full `https://` or `http://` address for links. Phone numbers
+can be three-digit service numbers or ten-digit US numbers with an optional `+1`. Put
+any extension in `intakeInstructions`.
+
 To add a region, copy an existing region file to `regions/<slug>.json`, fill in its
 name, state, referral URL, and listings, and add the slug to
 [`regions/index.json`](regions/index.json). Use lowercase letters and hyphens for the
@@ -55,7 +60,22 @@ Review each source and call providers before changing the review date. Never pub
 confidential shelter addresses or imply real-time bed availability. Keep personal data
 out of issues and corrections.
 
+## Check a contribution
+
+Run these commands from the repository root before opening a pull request.
+
+```sh
+node validate-resources.mjs
+node build.mjs
+```
+
+The validator reports the file, referral, and field to fix. For example,
+`regions/glendale.json: Referral 1 ("Ascencia") · phone · Put the phone number in quotes, for example "211".`
+GitHub runs the same checks on pull requests to `main`. A passing check confirms the
+data format and site build. Review contact details, intake instructions, and which
+addresses can be published before approving a change.
+
 Initial source review: 2026-12-10; phone verification pending. This is a starter
 directory, not exhaustive. Future work: per-entry verification dates, Spanish
-translation, offline access, printable pocket guides, automated validation and Terraform
-deployment. No analytics or JavaScript required on the public site.
+translation, offline access, printable pocket guides, and Terraform deployment. No
+analytics or JavaScript required on the public site.
