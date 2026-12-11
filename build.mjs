@@ -1,6 +1,8 @@
-// Dependency-free static generator (Node.js 20+).
+// Static site generator (Node.js 20+).
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const regionsDirectory = new URL("./regions/", import.meta.url);
 const { reviewed, regions: regionSlugs } = readRegionFile("index.json");
@@ -9,6 +11,14 @@ const regions = regionSlugs.map((slug) => ({
   slug,
 }));
 const sharedReferrals = readRegionFile("shared.json");
+
+const identity = {
+  tagline: "Extending the reach of our charity.",
+  motto: "Charity within our means. Compassion without measure.",
+  promise: "We cannot always provide the help someone needs, but we can help them find it.",
+  dedication:
+    "Dedicated to those who find themselves in need, to those who labor to relieve their suffering, and to those who, finding themselves unable to offer relief directly, nevertheless endeavor to be of service.",
+};
 
 const htmlEntities = {
   "&": "&amp;",
@@ -45,7 +55,10 @@ function renderPage(title, content, rootPath = "") {
   </head>
   <body>
     <header>
-      <a href="${rootPath}index.html">Cable Tow · Home</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="${rootPath}index.html">Cable Tow · Home</a>
+        <a href="${rootPath}about.html">About</a>
+      </nav>
       <h1>${pageTitle}</h1>
     </header>
     <main>
@@ -132,6 +145,66 @@ ${regionLinks}
   );
 }
 
+function renderAbout() {
+  return renderPage(
+    "About Cable Tow",
+    `<p><strong>${escapeHtml(identity.tagline)}</strong></p>
+<p>${escapeHtml(identity.promise)}</p>
+<h2>Why Cable Tow exists</h2>
+<p>
+  As Freemasons, we are bound by our cable tow to render what assistance we can to a
+  distressed worthy brother. We are also taught to regard the whole human species as
+  one family, and to recognize in every person a brother or sister deserving of our
+  compassion.
+</p>
+<p>
+  Yet there are times when the needs of another exceed our ability to provide for
+  them. While we may not be able to offer someone a place to sleep, medical care, or
+  refuge from a dangerous situation, we can help them find those who can.
+</p>
+<p>It is in this spirit that Cable Tow was created.</p>
+<p>
+  Cable Tow is a free community resource for those who find themselves in need, and
+  for those who encounter someone in distress and wish to be of assistance. Its
+  purpose is to connect people with the organizations, services, and individuals
+  equipped to help them.
+</p>
+<p>
+  The website is designed to be easily accessible from a mobile phone. Printable
+  guides are also available in both standard letter-size and pocket-booklet formats,
+  suitable for keeping in a glove compartment, lodge room, place of business, or
+  anywhere one might encounter someone in need. <a href="index.html">Choose your area</a>
+  to find the guides.
+</p>
+<p>
+  Although inspired by the teachings of Freemasonry, Cable Tow is intended for
+  everyone, regardless of faith, affiliation, or circumstance. No membership,
+  profession of belief, or payment is required.
+</p>
+<p>
+  Cable Tow does not itself provide shelter, financial assistance, or professional
+  services. Rather, it seeks to make those services easier to find.
+</p>
+<p>
+  We cannot always render the relief another person needs, but we can endeavor to
+  ensure that they do not leave our company without somewhere else to turn.
+</p>
+<h2>Founding principles</h2>
+<ul>
+  <li><strong>The Cable Tow.</strong> Recognizing the extent and limitations of our individual obligations.</li>
+  <li><strong>The Level.</strong> Treating those seeking assistance as our equals, without condescension.</li>
+  <li><strong>The Trowel.</strong> Building connections between people, communities, and organizations through brotherly love.</li>
+</ul>
+<p>
+  The cable tow gives the project its name, the level governs how we treat people,
+  and the trowel describes the work we undertake.
+</p>
+<p><strong>${escapeHtml(identity.motto)}</strong></p>
+<h2>Dedication</h2>
+<p>${escapeHtml(identity.dedication)}</p>`,
+  );
+}
+
 function renderRegion(region) {
   const referrals = [...region.items, ...sharedReferrals];
   const categories = [...new Set(referrals.flatMap((item) => item.categories))];
@@ -162,6 +235,24 @@ ${indentHtml(cards, 2)}
 <nav class="nav" aria-label="Needs">
 ${indentHtml(categoryLinks, 2)}
 </nav>
+<section class="print-guides" aria-labelledby="print-guides-title">
+  <h2 id="print-guides-title">Printable guides</h2>
+  <p>
+    Full-size guide · US Letter (8½ × 11 inches)
+  </p>
+  <div class="actions">
+    <a href="guide.pdf">Open or print full-size PDF</a>
+    <a href="guide.pdf" download>Download full-size PDF</a>
+  </div>
+  <p>
+    Pocket guide · Print on US Letter at actual size, double-sided, flipping on the long edge.
+    Cut across the middle, fold each strip in half, then nest the strips in page order.
+  </p>
+  <div class="actions">
+    <a href="pocket-guide.pdf">Open or print pocket PDF</a>
+    <a href="pocket-guide.pdf" download>Download pocket PDF</a>
+  </div>
+</section>
 ${sections}`,
     "../",
   );
@@ -170,6 +261,7 @@ ${sections}`,
 const output = path.resolve("dist");
 const pages = [
   ["index.html", renderHome()],
+  ["about.html", renderAbout()],
   ...regions.map((region) => [`${region.slug}/index.html`, renderRegion(region)]),
 ];
 
@@ -183,4 +275,16 @@ fs.copyFileSync(
   new URL("./style.css", import.meta.url),
   path.join(output, "style.css"),
 );
-console.log("Built static site in dist/");
+
+const guidesScript = fileURLToPath(new URL("./build-guides.py", import.meta.url));
+const guides = spawnSync("python3", [guidesScript, output], {
+  input: JSON.stringify({ reviewed, regions, sharedReferrals, identity }),
+  stdio: ["pipe", "inherit", "inherit"],
+});
+if (guides.error || guides.status !== 0) {
+  console.error(guides.error?.message ?? "Printable guide generation failed.");
+  console.error("Install Python 3 and run python3 -m pip install -r requirements.txt.");
+  process.exit(1);
+}
+
+console.log("Built static site and printable guides in dist/");

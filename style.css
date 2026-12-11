@@ -25,6 +25,18 @@ header {
   padding-top: 1.5rem;
 }
 
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 h1 {
   font-size: 2rem;
   line-height: 1.15;
@@ -51,6 +63,7 @@ a:focus-visible {
 
 .emergency,
 article,
+.print-guides,
 .region {
   background: white;
   border: 1px solid #c4d4d0;
@@ -61,6 +74,10 @@ article,
 
 .emergency {
   border-left: 5px solid #a23232;
+}
+
+.print-guides h2 {
+  margin-top: 0;
 }
 
 .actions,
@@ -119,6 +136,8 @@ footer {
   }
 
   .nav,
+  .site-nav,
+  .print-guides,
   .actions a:not(.call),
   footer a {
     display: none;
