@@ -5,8 +5,29 @@ import { fileURLToPath } from "node:url";
 
 const regionsDirectory = fileURLToPath(new URL("./regions/", import.meta.url));
 const regionFile = (filename) => `regions/${filename}`;
-const errors = [];
 const reservedSlugs = new Set(["index", "shared"]);
+const indexFields = {
+  reviewed: "text",
+  regions: "array",
+};
+const regionFields = {
+  name: "text",
+  state: "text",
+  referral: "text",
+  items: "array",
+};
+const referralFields = {
+  name: "text",
+  categories: "array",
+  phone: "string",
+  publicAddress: "string",
+  intakeInstructions: "text",
+  sourceUrl: "string",
+  lastHumanReviewDate: "string",
+  reviewedBy: "string",
+};
+
+const errors = [];
 const categorySpellings = new Map();
 const today = new Date().toISOString().slice(0, 10);
 
@@ -110,8 +131,7 @@ function validateUrl(value, location, allowEmpty = false) {
 
 function validateIndex(index, location) {
   const slugs = new Set();
-  if (!checkFields(index, { reviewed: "text", regions: "array" }, location))
-    return slugs;
+  if (!checkFields(index, indexFields, location)) return slugs;
 
   if (typeof index.reviewed === "string" && !validDate(index.reviewed)) {
     report({ ...location, field: "reviewed" }, "Use a real date in YYYY-MM-DD format.");
@@ -175,22 +195,11 @@ function validateCategories(categories, location) {
 function validateReferrals(items, file) {
   if (!Array.isArray(items)) return;
 
-  const schema = {
-    name: "text",
-    categories: "array",
-    phone: "string",
-    publicAddress: "string",
-    intakeInstructions: "text",
-    sourceUrl: "string",
-    lastHumanReviewDate: "string",
-    reviewedBy: "string",
-  };
-
   for (const [index, item] of items.entries()) {
     const name =
       typeof item?.name === "string" && item.name.trim() ? ` ("${item.name}")` : "";
     const location = { file, entry: `Referral ${index + 1}${name}` };
-    if (!checkFields(item, schema, location)) continue;
+    if (!checkFields(item, referralFields, location)) continue;
 
     validateCategories(item.categories, { ...location, field: "categories" });
     validateUrl(item.sourceUrl, { ...location, field: "sourceUrl" }, true);
@@ -208,24 +217,7 @@ function validateReferrals(items, file) {
   }
 }
 
-const indexFile = readJson("index.json");
-const slugs = indexFile
-  ? validateIndex(indexFile.value, { file: regionFile("index.json") })
-  : new Set();
-const shared = readJson("shared.json");
-if (shared) {
-  if (Array.isArray(shared.value)) {
-    validateReferrals(shared.value, regionFile("shared.json"));
-  } else {
-    report(
-      { file: regionFile("shared.json") },
-      "Expected an array of shared referrals.",
-    );
-  }
-}
-
-const indexedRegions = indexFile?.value?.regions;
-if (slugs.size > 0 && slugs.size === indexedRegions?.length) {
+function reportUnlistedRegions(slugs) {
   for (const filename of fs.readdirSync(regionsDirectory)) {
     if (!filename.endsWith(".json")) continue;
     const slug = path.basename(filename, ".json");
@@ -238,21 +230,13 @@ if (slugs.size > 0 && slugs.size === indexedRegions?.length) {
   }
 }
 
-for (const slug of slugs) {
+function validateRegion(slug) {
   const filename = `${slug}.json`;
   const location = { file: regionFile(filename) };
-  const region = readJson(filename);
-  if (
-    !region ||
-    !checkFields(
-      region.value,
-      { name: "text", state: "text", referral: "text", items: "array" },
-      location,
-    )
-  ) {
-    continue;
-  }
-  const { state, referral, items } = region.value;
+  const result = readJson(filename);
+  if (!result || !checkFields(result.value, regionFields, location)) return;
+
+  const { state, referral, items } = result.value;
   if (typeof state === "string" && !/^[A-Z]{2}$/.test(state)) {
     report(
       { ...location, field: "state" },
@@ -265,6 +249,31 @@ for (const slug of slugs) {
 
 function escapeAnnotation(value) {
   return value.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+}
+
+const indexFile = readJson("index.json");
+const slugs = indexFile
+  ? validateIndex(indexFile.value, { file: regionFile("index.json") })
+  : new Set();
+
+const shared = readJson("shared.json");
+if (shared) {
+  const file = regionFile("shared.json");
+  if (Array.isArray(shared.value)) {
+    validateReferrals(shared.value, file);
+  } else {
+    report({ file }, "Expected an array of shared referrals.");
+  }
+}
+
+// A malformed index can make existing region files look unlisted.
+const indexedRegions = indexFile?.value?.regions;
+if (slugs.size > 0 && slugs.size === indexedRegions?.length) {
+  reportUnlistedRegions(slugs);
+}
+
+for (const slug of slugs) {
+  validateRegion(slug);
 }
 
 if (errors.length > 0) {

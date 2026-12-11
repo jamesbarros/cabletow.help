@@ -2,8 +2,8 @@
 
 ## Implemented
 
-- A mobile-friendly English referral directory serving eleven regions, with no
-  JavaScript required for the directory or downloads.
+- A mobile-friendly English referral directory for the [communities served](../README.md#communities-served).
+  The directory and downloads work without JavaScript.
 - Downloadable full-size US Letter guides and quarter-letter pocket booklets laid
   out for double-sided US Letter printing.
 - Editorial and regional stewardship documentation. The process is documented and

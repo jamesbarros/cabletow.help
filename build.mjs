@@ -38,7 +38,8 @@ function escapeHtml(value) {
 }
 
 function indentHtml(html, spaces) {
-  return html.replace(/^.+/gm, (line) => " ".repeat(spaces) + line);
+  const indent = " ".repeat(spaces);
+  return html.replace(/^.+/gm, (line) => indent + line);
 }
 
 function renderPage(title, content, rootPath = "") {
@@ -91,8 +92,14 @@ ${indentHtml(content, 6)}
 
 function renderReferral(referral, fallbackUrl) {
   const {
-    name, categories, phone, publicAddress, intakeInstructions, sourceUrl,
-    lastHumanReviewDate, reviewedBy,
+    name,
+    categories,
+    phone,
+    publicAddress,
+    intakeInstructions,
+    sourceUrl,
+    lastHumanReviewDate,
+    reviewedBy,
   } = referral;
   const source = escapeHtml(sourceUrl || fallbackUrl);
 
@@ -156,74 +163,13 @@ ${regionLinks}
 }
 
 function renderAbout() {
-  return renderPage(
-    "About Cable Tow",
-    `<p><strong>${escapeHtml(identity.tagline)}</strong></p>
-<p>${escapeHtml(identity.promise)}</p>
-<h2>Why Cable Tow exists</h2>
-<p>
-  As Freemasons, we are bound by our cable tow to render what assistance we can to a
-  distressed worthy brother. We are also taught to regard the whole human species as
-  one family, and to recognize in every person a brother or sister deserving of our
-  compassion.
-</p>
-<p>
-  Yet there are times when the needs of another exceed our ability to provide for
-  them. While we may not be able to offer someone a place to sleep, medical care, or
-  refuge from a dangerous situation, we can help them find those who can.
-</p>
-<p>It is in this spirit that Cable Tow was created.</p>
-<p>
-  Cable Tow is a free community resource for those who find themselves in need, and
-  for those who encounter someone in distress and wish to be of assistance. Its
-  purpose is to connect people with the organizations, services, and individuals
-  equipped to help them.
-</p>
-<p>
-  The website is designed to be easily accessible from a mobile phone. Printable
-  guides are also available in both standard letter-size and pocket-booklet formats,
-  suitable for keeping in a glove compartment, lodge room, place of business, or
-  anywhere one might encounter someone in need. <a href="index.html">Choose your area</a>
-  to find the guides.
-</p>
-<p>
-  Although inspired by the teachings of Freemasonry, Cable Tow is intended for
-  everyone, regardless of faith, affiliation, or circumstance. No membership,
-  profession of belief, or payment is required.
-</p>
-<p>
-  Cable Tow does not itself provide shelter, financial assistance, or professional
-  services. Rather, it seeks to make those services easier to find.
-</p>
-<p>
-  We cannot always render the relief another person needs, but we can endeavor to
-  ensure that they do not leave our company without somewhere else to turn.
-</p>
-<h2>Founding principles</h2>
-<ul>
-  <li><strong>The Cable Tow.</strong> Recognizing the extent and limitations of our individual obligations.</li>
-  <li><strong>The Level.</strong> Treating those seeking assistance as our equals, without condescension.</li>
-  <li><strong>The Trowel.</strong> Building connections between people, communities, and organizations through brotherly love.</li>
-</ul>
-<p>
-  The cable tow gives the project its name, the level governs how we treat people,
-  and the trowel describes the work we undertake.
-</p>
-<p><strong>${escapeHtml(identity.motto)}</strong></p>
-<h2>Dedication</h2>
-<p>${escapeHtml(identity.dedication)}</p>
-<h2 id="contribute">Help review local referrals</h2>
-<p>
-  We’re looking for volunteers to check provider listings, call intake lines when
-  possible, and share updates. You can start with one phone number, address, or
-  set of intake instructions. No technical experience or membership is required.
-</p>
-<p>
-  Share a correction with a regional steward, where one is available, or
-  <a href="https://github.com/jamesbarros/cabletow.help/issues">report it on GitHub</a>.
-  Include the provider’s public source and what changed. Leave out personal information.
-</p>`,
+  const template = fs.readFileSync(new URL("./site/about.html", import.meta.url), "utf8");
+  // Share the motto and dedication with the printable guides.
+  const content = template.trimEnd().replace(
+    /{{(tagline|promise|motto|dedication)}}/g,
+    (_, key) => escapeHtml(identity[key]),
   );
+  return renderPage("About Cable Tow", content);
 }
 
 function renderRegion(region) {
