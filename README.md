@@ -48,8 +48,9 @@ static files built from `main`. Terraform manages the private S3 origin,
 CloudFront distribution, and related AWS resources. See the [AWS infrastructure
 instructions](infra/README.md). Explicit `index.html` paths work without URL rewrites.
 
-Each region's page has links to open, print, or download both PDFs. The build
-creates them in `dist/<region>/` from the same referrals as the website. Print
+Each region's page has one link per PDF. Open the guide, then print or save it
+from your PDF viewer. The build creates both guides in `dist/<region>/` from the
+same referrals as the website. Print
 the full-size guide on US Letter paper. For the pocket booklet, print at actual
 size on US Letter, double-sided, flipping on the long edge. Cut each sheet across
 its horizontal center, fold each strip in half, and nest the strips in page order.

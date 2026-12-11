@@ -237,21 +237,15 @@ ${indentHtml(categoryLinks, 2)}
 </nav>
 <section class="print-guides" aria-labelledby="print-guides-title">
   <h2 id="print-guides-title">Printable guides</h2>
-  <p>
-    Full-size guide · US Letter (8½ × 11 inches)
-  </p>
+  <p>Open either PDF to print or save it. Both use US Letter paper (8½ × 11 inches).</p>
   <div class="actions">
-    <a href="guide.pdf">Open or print full-size PDF</a>
-    <a href="guide.pdf" download>Download full-size PDF</a>
+    <a href="guide.pdf">Full-size guide (PDF)</a>
+    <a href="pocket-guide.pdf">Pocket booklet (PDF)</a>
   </div>
   <p>
-    Pocket guide · Print on US Letter at actual size, double-sided, flipping on the long edge.
+    For the pocket booklet, print at actual size, double-sided, flipping on the long edge.
     Cut across the middle, fold each strip in half, then nest the strips in page order.
   </p>
-  <div class="actions">
-    <a href="pocket-guide.pdf">Open or print pocket PDF</a>
-    <a href="pocket-guide.pdf" download>Download pocket PDF</a>
-  </div>
 </section>
 ${sections}`,
     "../",
