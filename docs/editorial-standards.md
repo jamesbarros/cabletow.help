@@ -1,0 +1,43 @@
+# Editorial and verification standards
+
+Publish referrals that help someone take a practical next step. Write in plain
+language and describe people with dignity. Prioritize services that people in the
+region can reach and explain any restrictions that affect how to get help.
+
+## What to include
+
+- Use the provider's name, public intake phone number or website, and the steps
+  someone can take to ask for help. Distinguish a direct intake line from a general
+  referral line.
+- Include eligibility, hours, appointment requirements, or accessibility details
+  when they affect intake and you can verify them. Use an official provider or
+  government page for the source when available.
+- Use only addresses the provider publishes for public access. For confidential
+  services, share the public hotline or intake process and leave the address blank.
+- Describe whether someone should call, schedule an appointment, or go to a public
+  intake location. Avoid promising shelter, placement, financial aid, or a response
+  from any provider. For seasonal services, explain how to check current operations.
+
+## How to verify a change
+
+1. Check the provider's public source. Confirm the listing serves the region and
+   that the contact information leads to the described service.
+2. Call the public intake number when feasible to confirm details that affect travel,
+   eligibility, or safety. If something remains uncertain, leave the field blank or
+   explain what the reader should confirm before traveling.
+3. In the pull request, give the dates and methods of verification and include the
+   public sources reviewed. A directory-wide source review date applies to the whole
+   directory. Leave it unchanged for an individual correction. The published build
+   currently uses a shared source review date and has no per-entry verification badge.
+
+The automated checks validate the data and build the site and guides. A reviewer
+checks the evidence and wording before merging. Check addresses and intake
+instructions especially carefully because printed guides can remain in circulation
+after a listing changes.
+
+## Privacy
+
+Discuss public service information only in the dataset, issues, and pull requests.
+Leave out names or contact details of people seeking help, case histories, and
+confidential locations. A correction can identify the provider and the incorrect
+listing without recounting anyone's circumstances.

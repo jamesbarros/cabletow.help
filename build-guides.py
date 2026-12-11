@@ -35,7 +35,9 @@ REFERRAL_CHECKLIST = (
 
 def guide_styles(pocket):
     body_size = 11.5 if pocket else 12
-    body = ParagraphStyle("Body", fontSize=body_size, leading=body_size * 1.23, spaceAfter=4)
+    body = ParagraphStyle(
+        "Body", fontSize=body_size, leading=body_size * 1.23, spaceAfter=4 if pocket else 3,
+    )
     return {
         "body": body,
         "title": ParagraphStyle(
@@ -79,7 +81,7 @@ def referral_card(item, region, styles, pocket):
     return KeepTogether([name, *body])
 
 
-def guide_story(region, shared_referrals, reviewed, pocket):
+def guide_story(region, shared_referrals, reviewed, identity, pocket):
     styles = guide_styles(pocket)
     region_url = f'cabletow.help/{region["slug"]}/index.html'
     story = [
@@ -122,12 +124,16 @@ def guide_story(region, shared_referrals, reviewed, pocket):
         story.append(Paragraph(f'<link href="https://{escape(region_url)}">{escape(region_url)}</link>', styles["body"]))
     else:
         story.append(Paragraph(HELPING, styles["body"]))
+    story.extend([
+        Paragraph(f'<b>{escape(identity["motto"])}</b>', styles["body"]),
+        Paragraph(escape(identity["dedication"]), styles["details"]),
+    ])
     return story
 
 
-def render_guide(target, region, shared_referrals, reviewed, pocket=False):
+def render_guide(target, region, shared_referrals, reviewed, identity, pocket=False):
     paper = (PANEL_WIDTH, PANEL_HEIGHT) if pocket else letter
-    margin = 20 if pocket else 42
+    margin = 20 if pocket else 36
     title = f'{region["name"]} | Cable Tow {"pocket" if pocket else "full-size"} guide'
     document = SimpleDocTemplate(
         target, pagesize=paper, title=title, author="Cable Tow",
@@ -140,7 +146,8 @@ def render_guide(target, region, shared_referrals, reviewed, pocket=False):
         canvas.drawString(margin + 6, margin - 5, f"Cable Tow  /  Source review {reviewed}")
         canvas.drawRightString(paper[0] - margin - 6, margin - 5, str(page.page))
 
-    document.build(guide_story(region, shared_referrals, reviewed, pocket), page_footer, page_footer)
+    story = guide_story(region, shared_referrals, reviewed, identity, pocket)
+    document.build(story, page_footer, page_footer)
 
 
 def add_cut_and_fold_marks(page):
@@ -184,14 +191,15 @@ def impose_booklet(logical_pdf, target, region):
 def main():
     output = Path(sys.argv[1])
     data = json.load(sys.stdin.buffer)
+    identity = data["identity"]
     for region in data["regions"]:
         folder = output / region["slug"]
         shared = data["sharedReferrals"]
         reviewed = data["reviewed"]
-        render_guide(str(folder / "guide.pdf"), region, shared, reviewed)
+        render_guide(str(folder / "guide.pdf"), region, shared, reviewed, identity)
 
         logical_pdf = BytesIO()
-        render_guide(logical_pdf, region, shared, reviewed, pocket=True)
+        render_guide(logical_pdf, region, shared, reviewed, identity, pocket=True)
         impose_booklet(logical_pdf, folder / "pocket-guide.pdf", region)
 
 

@@ -1,7 +1,32 @@
 # Cable Tow · cabletow.help
 
-Practical community referrals for people in need and those helping them. Initial
-coverage: Glendale/Burbank/Pasadena, Antelope Valley, and Phoenix/Maricopa County.
+**Extending the reach of our charity.**
+
+We cannot always provide the help someone needs, but we can help them find it.
+Cable Tow connects people experiencing hardship and those helping them with
+community organizations equipped to respond. The mobile-friendly directory and
+its full-size and pocket guides are free to use.
+
+## Founding philosophy
+
+Freemasonry teaches us to offer what help we can within our means and to regard
+humanity as one family. Three symbols guide the project. The **cable tow** gives
+the project its name and reminds us of the limits of what we can do. The **level**
+governs how we treat people, as equals. The **trowel** describes the work of
+building connections through brotherly love.
+
+Cable Tow is secular and open to everyone, regardless of faith, affiliation, or
+circumstance. **Charity within our means. Compassion without measure.**
+
+Dedicated to those who find themselves in need, to those who labor to relieve
+their suffering, and to those who, finding themselves unable to offer relief
+directly, nevertheless endeavor to be of service.
+
+## Communities served
+
+- Glendale, Burbank, and Pasadena, California
+- Lancaster, Palmdale, and the Antelope Valley, California
+- Phoenix and surrounding Maricopa County, Arizona
 
 ## Build and preview
 
@@ -16,9 +41,11 @@ node build.mjs
 python3 -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000. See the [AWS infrastructure instructions](infra/README.md)
-for the Terraform stack that serves `dist/` through S3 and CloudFront. Explicit
-`index.html` paths work without URL rewrites.
+Open http://localhost:8000. GitHub is the source of truth for referral data, the
+build, and infrastructure. GitHub Actions checks pull requests and publishes the
+static files built from `main`. Terraform manages the private S3 origin,
+CloudFront distribution, and related AWS resources. See the [AWS infrastructure
+instructions](infra/README.md). Explicit `index.html` paths work without URL rewrites.
 
 Each region's page has links to open, print, or download both PDFs. The build
 creates them in `dist/<region>/` from the same referrals as the website. Print
@@ -27,6 +54,12 @@ size on US Letter, double-sided, flipping on the long edge. Cut each sheet acros
 its horizontal center, fold each strip in half, and nest the strips in page order.
 
 ## Maintain resources
+
+You can suggest a correction through a regional steward where one is available,
+or open a GitHub issue with the region, provider, proposed correction, and public
+source. If you are comfortable editing the data, open a pull request against
+`main`. The [regional stewardship model](docs/regional-stewardship.md) describes
+how community groups and individuals can take part.
 
 Edit referrals in the corresponding file under `regions/`.
 
@@ -66,9 +99,11 @@ name, state, referral URL, and listings, and add the slug to
 slug, which becomes part of the public URL. The index also defines the order on the
 homepage and holds the directory-wide review date.
 
-Review each source and call providers before changing the review date. Never publish
-confidential shelter addresses or imply real-time bed availability. Keep personal data
-out of issues and corrections.
+Follow the [editorial and verification standards](docs/editorial-standards.md).
+Check the provider's public source and call to confirm intake details when
+possible. Record what you checked in the pull request. The directory-wide date
+records a review of published sources. Never use it to imply every entry was
+confirmed by phone or that shelter availability is live.
 
 ## Check a contribution
 
@@ -85,6 +120,22 @@ GitHub runs the same checks on pull requests to `main`. A passing check confirms
 data format and site build. Review contact details, intake instructions, and which
 addresses can be published before approving a change.
 
-Initial source review: 2026-12-10; phone verification pending. This is a starter
-directory, not exhaustive. Future work: per-entry verification dates, Spanish
-translation and offline access. No analytics or JavaScript required on the public site.
+Initial source review was December 10, 2026. Phone verification is pending.
+
+## Privacy and limits
+
+The public site has no advertising, analytics, tracking scripts, or registration.
+The directory, call links, and PDF downloads work without JavaScript. Some links
+go to provider or map websites with their own privacy practices. Keep personal
+information and confidential locations out of the directory and its public issue
+tracker.
+
+Cable Tow provides referrals. It does not provide shelter, financial assistance,
+professional services, or emergency response. Call providers to confirm intake
+and availability before traveling.
+
+## Roadmap
+
+The website and both US Letter print formats are implemented in the build. The
+[project roadmap](docs/roadmap.md) tracks planned print materials, educational
+guides, accessibility, and how to put the stewardship model into practice.

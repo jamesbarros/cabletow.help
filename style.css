@@ -25,6 +25,18 @@ header {
   padding-top: 1.5rem;
 }
 
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 h1 {
   font-size: 2rem;
   line-height: 1.15;
@@ -124,6 +136,7 @@ footer {
   }
 
   .nav,
+  .site-nav,
   .print-guides,
   .actions a:not(.call),
   footer a {
