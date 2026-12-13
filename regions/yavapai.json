@@ -11,7 +11,9 @@
       "intakeInstructions": "Give your ZIP code and ask about nearby shelter, food or transportation. If 211 does not connect, call 877-211-8661.",
       "sourceUrl": "https://211arizona.org/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Stagger Straight Community Emergency Shelter",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Overnight shelter for adults. Call to confirm check-in and bed availability. The shelter lists a $3 nightly fee.",
       "sourceUrl": "https://yavapaiccj.org/stagger-straight/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Prescott Area Women’s Shelter",
@@ -31,7 +35,9 @@
       "intakeInstructions": "Emergency shelter in Prescott for women and women with children. Call to ask about intake, eligibility and current availability.",
       "sourceUrl": "https://prescottshelters.org/services/prescott-area-womens-shelter-paws/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Verde Valley Homeless Coalition — Cottonwood",
@@ -41,7 +47,9 @@
       "intakeInstructions": "Call the drop-in center for day services, housing assessment or overnight shelter. Confirm check-in hours and availability before traveling.",
       "sourceUrl": "https://verdevalleyhomelesscoalition.com/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Stepping Stones — West Yavapai",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Call the 24-hour confidential helpline for domestic violence or sexual assault support, safety planning and safe shelter screening.",
       "sourceUrl": "https://steppingstonesaz.org/advocacy-services/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Verde Valley Sanctuary",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Call the 24-hour confidential helpline for domestic or sexual violence support, safety planning or emergency shelter. English and Spanish.",
       "sourceUrl": "https://verdevalleysanctuary.org/get-help/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Old Town Mission — Cottonwood Food Pantry",
@@ -71,7 +83,9 @@
       "intakeInstructions": "Free groceries for people who need them. Check the current pantry schedule or call before visiting.",
       "sourceUrl": "https://www.oldtownmission.org/food-pantry",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Prescott Community Cupboard — Mobile Food Bank",
@@ -81,7 +95,9 @@
       "intakeInstructions": "Call for the next mobile food stop in rural Yavapai County or for grocery pickup at the Prescott location. Ask what to bring.",
       "sourceUrl": "https://thecommunitycupboard.org/mobile-food-bank.html",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
     },
     {
       "name": "Gospel of Faith — Ash Fork Mobile Pantry",
@@ -91,7 +107,9 @@
       "intakeInstructions": "Call before driving to confirm the next mobile pantry distribution, directions and what to bring.",
       "sourceUrl": "https://sites.vivery.com/gospel-of-faith-church-ashfork/ash-fork-az/5777",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
     },
     {
       "name": "Community Health Center of Yavapai",
@@ -101,7 +119,16 @@
       "intakeInstructions": "Call for primary care in Ash Fork, Prescott or Prescott Valley. For Cottonwood, call 928-639-8132. Ask about sliding fees and clinic hours.",
       "sourceUrl": "https://www.yavapaiaz.gov/Resident-Services/Health-Services/Community-Health-Center-of-Yavapai",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
+    }
+  ],
+  "guides": [
+    {
+      "name": "Yavapai Cares directory and food calendar",
+      "publisher": "Yavapai Cares",
+      "url": "https://yavapaicares.org/"
     }
   ]
 }

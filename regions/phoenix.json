@@ -11,7 +11,9 @@
       "intakeInstructions": "Single adults: start with the welcome center for shelter assessment and referrals. Call to confirm the correct entrance on S 12th Avenue before traveling.",
       "sourceUrl": "https://www.maricopa.gov/5917/Help-with-Homelessness",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Family Housing Hub / UMOM",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Families with children under 18: request Family Housing Hub assessment. Shelter is subject to capacity.",
       "sourceUrl": "https://www.fhhub.org/home",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "UMOM Halle Women's Center",
@@ -31,7 +35,9 @@
       "intakeInstructions": "Emergency shelter program for single women without children. Ask 211 about current intake or consult UMOM's help page.",
       "sourceUrl": "https://www.umom.org/find-help/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
     },
     {
       "name": "Sojourner Center",
@@ -41,7 +47,9 @@
       "intakeInstructions": "24-hour confidential support for domestic violence, sexual assault and trafficking. Call for shelter screening.",
       "sourceUrl": "https://www.sojournercenter.org/contact-us/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "André House",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Dinner and basic-needs services. Consult the official service schedule before visiting.",
       "sourceUrl": "https://andrehouse.org/what-we-do/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Justa Center",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Day center for unhoused adults 55 and older. Intake in person; check the current schedule. Not an overnight shelter.",
       "sourceUrl": "https://www.justacenter.org/daycenter",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Circle the City",
@@ -71,7 +83,9 @@
       "intakeInstructions": "Health care for people experiencing homelessness. Check the contact page for clinic access.",
       "sourceUrl": "https://circlethecity.org/contact-us/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Youth crisis and shelter hotline",
@@ -81,7 +95,9 @@
       "intakeInstructions": "24-hour hotline for youth ages 12–17 seeking shelter or support.",
       "sourceUrl": "https://www.phoenix.gov/administration/departments/housing/resident-programs/community-resources.html",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Phoenix cooling centers",
@@ -91,7 +107,16 @@
       "intakeInstructions": "Check current cooling and hydration locations; seasonal hours vary. Call 911 for a heat-related medical emergency.",
       "sourceUrl": "https://www.phoenix.gov/administration/departments/emergency/be-informed/cooling-centers.html",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
+    }
+  ],
+  "guides": [
+    {
+      "name": "Community resource guide",
+      "publisher": "Circle the City",
+      "url": "https://circlethecity.org/community-resource-guide/"
     }
   ]
 }

@@ -11,7 +11,9 @@
       "intakeInstructions": "Call for a shelter assessment and housing referrals, including family shelter. If 211 does not connect, call 916-498-1000.",
       "sourceUrl": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Salvation Army — Center of Hope",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Emergency shelter for men and women. Call to confirm how to get referred or check in and whether space is available.",
       "sourceUrl": "https://www.salvationarmyusa.org/ca/sacramento/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Sacramento Loaves & Fishes",
@@ -31,7 +35,9 @@
       "intakeInstructions": "Midday meals and daytime services. Check the program page or call to ask where and when to arrive.",
       "sourceUrl": "https://www.sacloaves.org/programs-services",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Sacramento Food Bank & Family Services — Find Food",
@@ -41,7 +47,9 @@
       "intakeInstructions": "Use the food finder to locate a pantry. Check distribution hours and what to bring before traveling.",
       "sourceUrl": "https://www.sacramentofoodbank.org/find-food",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "WEAVE — Safe Shelter and Support",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Call the 24-hour support line for confidential help and to ask about safe shelter. Use a safe phone if possible.",
       "sourceUrl": "https://www.weaveinc.org/safe-shelter",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Wind Youth Drop-In Center",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Youth and young adults in crisis can contact the drop-in center. Call to confirm hours and ask about shelter referrals.",
       "sourceUrl": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "WellSpace Health — Primary Care",
@@ -71,7 +83,9 @@
       "intakeInstructions": "Call to schedule primary care or pediatric care. Ask which clinic is closest and what to bring to your appointment.",
       "sourceUrl": "https://www.wellspacehealth.org/get-care/schedule-an-appointment/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Legal Services of Northern California — Sacramento",
@@ -81,7 +95,16 @@
       "intakeInstructions": "Call to ask about legal aid for eviction or other housing issues. Check the office page for intake hours and eligibility.",
       "sourceUrl": "https://lsnc.net/office/sacramento",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
+    }
+  ],
+  "guides": [
+    {
+      "name": "Street Sheet and full resource guide",
+      "publisher": "AACFC",
+      "url": "https://www.aacfc.us/aacfc-street-sheet/"
     }
   ]
 }

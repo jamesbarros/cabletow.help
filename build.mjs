@@ -189,6 +189,9 @@ function renderRegion(region) {
   }
 
   const content = renderTemplate(template, {
+    localGuides: (region.guides ?? []).map((guide) => renderTemplate(template, guide, "local-guide")).join("\n"),
+    coordinators: region.items.filter((item) => item.coordinator)
+      .map((item) => renderReferral(item, region.referral)).join("\n"),
     categoryLinks: indentHtml(categoryLinks.join("\n"), 2),
     sections: sections.join("\n"),
   }, "body");

@@ -15,6 +15,7 @@ const regionFields = {
   state: "text",
   referral: "text",
   items: "array",
+  guides: "?array",
 };
 const referralFields = {
   name: "text",
@@ -25,6 +26,8 @@ const referralFields = {
   sourceUrl: "string",
   lastHumanReviewDate: "string",
   reviewedBy: "string",
+  coordinator: "?boolean",
+  pocket: "?boolean",
 };
 
 const errors = [];
@@ -67,18 +70,23 @@ function checkFields(value, schema, location) {
     }
   }
 
-  for (const [key, type] of Object.entries(schema)) {
+  for (const [key, definition] of Object.entries(schema)) {
+    const optional = definition.startsWith("?");
+    const type = definition.replace(/^\?/, "");
     const field = { ...location, field: key };
     if (!Object.hasOwn(value, key)) {
+      if (optional) continue;
       report(field, "Required field is missing.");
       continue;
     }
     if (
-      type === "array" ? !Array.isArray(value[key]) : typeof value[key] !== "string"
+      type === "array" ? !Array.isArray(value[key]) : typeof value[key] !== (type === "boolean" ? "boolean" : "string")
     ) {
       const message =
         type === "array"
           ? "Use a JSON array."
+          : type === "boolean"
+            ? "Use true or false without quotes."
           : key === "phone"
             ? 'Put the phone number in quotes, for example "211".'
             : "Use a quoted string.";
@@ -245,6 +253,12 @@ function validateRegion(slug) {
   }
   validateUrl(referral, { ...location, field: "referral" });
   validateReferrals(items, location.file);
+  for (const [index, guide] of (Array.isArray(result.value.guides) ? result.value.guides : []).entries()) {
+    const entry = { ...location, entry: `Local guide ${index + 1}` };
+    if (checkFields(guide, { name: "text", publisher: "text", url: "text" }, entry)) {
+      validateUrl(guide.url, { ...entry, field: "url" });
+    }
+  }
 }
 
 function escapeAnnotation(value) {

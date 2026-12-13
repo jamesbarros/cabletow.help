@@ -179,6 +179,12 @@ def guide_story(templates, region, shared_referrals, values):
     story = list(render_block(templates, "header", values, styles))
 
     local = region["items"]
+    if not pocket:
+        for guide in region.get("guides", []):
+            story.extend(render_block(templates, "local-guide", guide, styles))
+    local = sorted(local, key=lambda item: not item.get("coordinator", False))
+    if pocket:
+        local = [item for item in local if item.get("pocket", True)]
     sections = [("local-referrals", local), ("shared-referrals", shared_referrals)]
     if pocket:
         # Reserve the cover, shared contacts panel, and back cover.

@@ -11,7 +11,9 @@
       "intakeInstructions": "Call for a shelter assessment and housing referrals, including family shelter. If 211 does not connect, call 916-498-1000.",
       "sourceUrl": "https://schs.saccounty.gov/us/en/how-to-get-help.html",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Powerhouse Ministries — The Help Center",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Call or visit during published hours for help with housing referrals, homelessness prevention or access to a medical clinic.",
       "sourceUrl": "https://www.phmfolsom.org/helpcenter",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Twin Lakes Food Bank",
@@ -31,7 +35,9 @@
       "intakeInstructions": "Groceries for residents of Folsom, El Dorado Hills and Granite Bay. Check distribution hours and what to bring.",
       "sourceUrl": "https://twinlakesfoodbank.org/get-food/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "HART of Folsom — Winter Shelter",
@@ -41,7 +47,9 @@
       "intakeInstructions": "For unhoused adults living in Folsom. Published season: Jan 3–Feb 28, 2027. Call to confirm check-in at Upper Rodeo Park and availability.",
       "sourceUrl": "https://www.hartoffolsom.org/winter-shelter",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Jake’s Journey Home",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Call for help finding local outreach, housing and other support while experiencing homelessness.",
       "sourceUrl": "https://www.folsom.ca.us/government/community-development/housing-services/housing-resources/homeless-information-and-referral",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "WEAVE — Safe Shelter and Support",
@@ -61,7 +71,16 @@
       "intakeInstructions": "Call the 24-hour support line for confidential help and to ask about safe shelter. Use a safe phone if possible.",
       "sourceUrl": "https://www.weaveinc.org/safe-shelter",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
+    }
+  ],
+  "guides": [
+    {
+      "name": "Local homelessness resources",
+      "publisher": "City of Folsom",
+      "url": "https://www.folsom.ca.us/government/community-development/housing-services/housing-resources/homeless-information-and-referral"
     }
   ]
 }
