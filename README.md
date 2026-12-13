@@ -88,6 +88,7 @@ each strip in half, and nest the strips in page order.
 | Referral data rules and error messages | [`validate-resources.mjs`](validate-resources.mjs) |
 | PR checks or deployment | [`.github/workflows/`](.github/workflows/) |
 | AWS infrastructure | [`infra/`](infra/) |
+| Regional subdomain aliases | [`infra/region-subdomains.json`](infra/region-subdomains.json) |
 
 ### Edit templates
 
@@ -185,13 +186,14 @@ Run these commands from the repository root before opening a pull request.
 
 ```sh
 node validate-resources.mjs
+node --test infra/regional-redirect.test.mjs
 node build.mjs
 ```
 
 The validator reports the file, referral, and field to fix. For example,
 `regions/glendale.json: Referral 1 ("Ascencia") · phone · Put the phone number in quotes, for example "211".`
 GitHub runs the same checks on pull requests to `main`. A passing check confirms the
-data format and site build. Review contact details, intake instructions, and which
+data format, regional alias mapping, redirects, and site build. Review contact details, intake instructions, and which
 addresses can be published before approving a change.
 
 Initial source review was December 10, 2026. Phone verification is pending.

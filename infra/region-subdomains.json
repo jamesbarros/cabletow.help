@@ -1,0 +1,16 @@
+{
+  "glendale": ["burbank", "pasadena"],
+  "antelope-valley": ["av", "antelopevalley", "lancaster", "palmdale"],
+  "phoenix": [],
+  "boise": [],
+  "humboldt": [],
+  "folsom": [],
+  "san-francisco": ["sf", "sanfrancisco"],
+  "sacramento": ["sac"],
+  "east-ventura": ["eastventura", "simivalley", "moorpark", "thousandoaks"],
+  "kingman": [],
+  "yavapai": [],
+  "santa-barbara": ["santabarbara"],
+  "santa-fe": ["santafe"],
+  "nashville": []
+}
