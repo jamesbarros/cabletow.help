@@ -11,7 +11,9 @@
       "intakeInstructions": "Call the access center for assessment and shelter options. Beds are not guaranteed.",
       "sourceUrl": "https://www.ascenciaca.org/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Home Again LA / BTAC",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Call for food pantry, family shelter or housing assistance; ask about intake and eligibility.",
       "sourceUrl": "https://www.burbankca.gov/resources",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Union Station Adult Center",
@@ -31,7 +35,9 @@
       "intakeInstructions": "Call for an assessment and shelter referral. This is not a walk-in overnight shelter.",
       "sourceUrl": "https://pasadenapartnership.org/homeless-individuals/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Friends In Deed — Women's Room",
@@ -41,7 +47,9 @@
       "intakeInstructions": "Daytime support for women, with food, showers and laundry. Not overnight accommodation.",
       "sourceUrl": "https://friendsindeedpas.org/programs/the-womens-room/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Friends In Deed — Food Pantry",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Check the pantry page or call for distribution and enrollment requirements.",
       "sourceUrl": "https://friendsindeedpas.org/programs/the-food-pantry/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Friends In Deed — Bad Weather Shelter",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Seasonal and weather-activated, not a guaranteed nightly shelter. Check the city page and call 211 before traveling.",
       "sourceUrl": "https://www.cityofpasadena.net/housing/homelessness/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "YWCA Glendale & Pasadena",
@@ -71,7 +83,9 @@
       "intakeInstructions": "24-hour domestic violence hotline. Call for confidential safety planning and shelter screening.",
       "sourceUrl": "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "LA Family Housing",
@@ -81,7 +95,9 @@
       "intakeInstructions": "Families with children can call for housing assessment and referral.",
       "sourceUrl": "https://www.glendaleca.gov/government/departments/community-development/housing/homeless-services/glendale-continuum-of-care-social-service-agencies",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
     },
     {
       "name": "Foothill Unity Center",
@@ -91,7 +107,21 @@
       "intakeInstructions": "Call the Pasadena office for food assistance and housing support.",
       "sourceUrl": "https://www.pasadenaseniorcenter.org/resources/resource-directory",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
+    }
+  ],
+  "guides": [
+    {
+      "name": "Burbank community resources",
+      "publisher": "City of Burbank",
+      "url": "https://www.burbankca.gov/resources"
+    },
+    {
+      "name": "Pasadena homeless resources",
+      "publisher": "Pasadena Partnership",
+      "url": "https://pasadenapartnership.org/wp-content/uploads/2026/01/HSNG_Homeless_Resources_2026-Final.pdf"
     }
   ]
 }

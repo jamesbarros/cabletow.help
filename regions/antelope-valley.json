@@ -11,7 +11,9 @@
       "intakeInstructions": "Call for coordinated entry and housing referrals. Published office hours: weekdays 8 am–5 pm. Not a guaranteed bed.",
       "sourceUrl": "https://www.valleyoasis.org/contact/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Lancaster Community Shelter",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Ask 211 or Valley Oasis about current shelter intake, transportation and bed availability. Do not travel without confirming.",
       "sourceUrl": "https://locator.lacounty.gov/lac/Location/3174483/lancaster-community-shelter-for-the-homeless",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Valley Oasis — Domestic Violence",
@@ -31,7 +35,9 @@
       "intakeInstructions": "24-hour emergency shelter hotline. Ask for confidential intake and safety planning.",
       "sourceUrl": "https://www.valleyoasis.org/contact/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Valley Oasis — Sexual Assault Response",
@@ -41,7 +47,9 @@
       "intakeInstructions": "24-hour sexual assault support hotline.",
       "sourceUrl": "https://www.valleyoasis.org/contact/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
     },
     {
       "name": "Grace Resources",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Groceries and community hot meals. Call or check the services page for the current schedule.",
       "sourceUrl": "https://graceresources.org/services/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "South Antelope Valley Emergency Services (SAVES)",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Food and basic needs for eligible South AV residents. Published service hours Mon–Thu 10 am–3 pm. Motel vouchers require referral and funding.",
       "sourceUrl": "https://www.cityofpalmdaleca.gov/338/SAVES",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Antelope Valley food pantry directory",
@@ -71,7 +83,9 @@
       "intakeInstructions": "See local pantry listings; confirm distribution hours and requirements directly.",
       "sourceUrl": "https://www.avph.org/food-pantry-resources/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Valley Oasis — CalWORKs Outreach / Legal",
@@ -81,7 +95,16 @@
       "intakeInstructions": "Call to ask about outreach and legal assistance eligibility. Office hours weekdays 8 am–5 pm.",
       "sourceUrl": "https://www.valleyoasis.org/contact/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
+    }
+  ],
+  "guides": [
+    {
+      "name": "Antelope Valley resource directory",
+      "publisher": "LA County Department of Mental Health",
+      "url": "https://dmh.lacounty.gov/about/service-areas/service-area-1/"
     }
   ]
 }

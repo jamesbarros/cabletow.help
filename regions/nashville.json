@@ -11,7 +11,9 @@
       "intakeInstructions": "Walk-in overnight shelter for men. Call to confirm check-in time and availability. Ask about meals and showers.",
       "sourceUrl": "https://nashvillerescuemission.org/get-help-now/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Nashville Rescue Mission — Women and Children",
@@ -21,17 +23,21 @@
       "intakeInstructions": "Walk-in emergency shelter for women and children. Call to confirm intake times, eligibility and availability.",
       "sourceUrl": "https://www.nashville.gov/departments/office-homeless-services/get-connected/extreme-weather/shelters",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Metro Nashville — Coordinated Entry",
       "categories": ["Housing", "Families", "Outreach"],
       "phone": "615-862-6444",
       "publicAddress": "",
-      "intakeInstructions": "Call for a housing assessment if you or your family are experiencing homelessness in Davidson County. For a bed tonight, ask about emergency shelter.",
+      "intakeInstructions": "Call Monday–Friday, 8 am–4:30 pm, for housing assessment. The person seeking help must join the call. Assessment may take up to an hour; after-hours calls receive a callback.",
       "sourceUrl": "https://www.nashville.gov/departments/office-homeless-services/get-connected/coordinated-entry",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Room In The Inn — Winter Shelter",
@@ -41,7 +47,9 @@
       "intakeInstructions": "Seasonal shelter from November through March. Orientation is required. Call for instructions, sign-up times and availability.",
       "sourceUrl": "https://www.roomintheinn.org/winter-shelter",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Metro Nashville — Cold Weather Overflow Shelter",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Call to confirm whether the overflow shelter is open, where to check in and how to get there. It opens on qualifying cold nights.",
       "sourceUrl": "https://www.nashville.gov/departments/office-homeless-services/get-connected/extreme-weather/shelter-access",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Second Harvest Food Bank — Find Food",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Use the online finder or call for help locating a food pantry. Check distribution hours and what to bring before visiting.",
       "sourceUrl": "https://www.secondharvestmidtn.org/find-resources/find-food/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "YWCA Nashville — Crisis and Support Helpline",
@@ -71,7 +83,9 @@
       "intakeInstructions": "Call the confidential 24-hour helpline for domestic violence support and shelter screening. If safe, you can also text 615-983-5170.",
       "sourceUrl": "https://www.ywcanashville.com/domestic-violence",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Oasis Center — Youth Emergency Shelter",
@@ -81,7 +95,9 @@
       "intakeInstructions": "Call any time for crisis support and shelter screening for teens ages 13–17 who need a safe place to stay.",
       "sourceUrl": "https://oasiscenter.org/about/emergency-shelter/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Neighborhood Health — Downtown Clinic",
@@ -91,7 +107,16 @@
       "intakeInstructions": "Call about primary care downtown for people experiencing homelessness. Ask about appointments, fees and what to bring.",
       "sourceUrl": "https://neighborhoodhealthtn.org/all-other-services/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
+    }
+  ],
+  "guides": [
+    {
+      "name": "Where to Turn in Nashville",
+      "publisher": "The Contributor and Open Table Nashville",
+      "url": "https://wttin.org/"
     }
   ]
 }

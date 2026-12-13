@@ -213,3 +213,32 @@ and availability before traveling.
 The website and both US Letter print formats are implemented in the build. The
 [project roadmap](docs/roadmap.md) tracks planned print materials, educational
 guides, accessibility, and how to put the stewardship model into practice.
+
+## Local guides, navigation, and pocket selections
+
+Regional pages begin with locally maintained guides, credited to their publishers.
+Add these to the region's `guides` array using `name`, `publisher`, and `url`.
+Link to the publisher's current download page when available.
+
+Set `coordinator` to `true` on referrals that help people navigate services.
+Explain who the line serves, the type of assessment or support available, and
+how to start. Call together with the person's permission. Confirm whether the
+provider can speak with them directly and what follow-up it offers.
+
+Set `pocket` to `true` for essential street resources. Prioritize shelter intake,
+food, safety, hygiene, urgent healthcare, and referral help. Set it to `false`
+for entries that belong only in the full directory. The full-size guide includes
+all referrals and the local guide links. A missing `pocket` field keeps an older
+entry in the booklet. A missing `coordinator` field defaults to false.
+
+Check the printed booklets after changing selections. Keep human review dates
+blank until a person verifies the listing, and confirm seasonal services before
+traveling. Coordinated entry and referral services can involve appointments,
+longer interviews, waitlists, or eligibility checks.
+
+Regional pages use the need labels and order in `site/needs.json`. Within each
+need, the first referral in the regional data is marked “Try this first”. Review
+that ordering for the population served and the published intake process.
+Additional listings and 211 provide fallbacks. Pocket covers point to local
+contacts first, and each selected entry has a plain-language need label. Keep
+instructions explicit about calling, booking, joining a waitlist, or visiting.

@@ -15,6 +15,7 @@ const sharedReferrals = readRegionFile("shared.json");
 const siteDirectory = new URL("./site/", import.meta.url);
 const identity = JSON.parse(fs.readFileSync(new URL("identity.json", siteDirectory), "utf8"));
 const stateNames = JSON.parse(fs.readFileSync(new URL("state-names.json", siteDirectory), "utf8"));
+const needs = JSON.parse(fs.readFileSync(new URL("needs.json", siteDirectory), "utf8"));
 const templates = new Map();
 
 const htmlEntities = {
@@ -78,7 +79,7 @@ function renderPage(title, content, rootPath = "") {
   }) + "\n";
 }
 
-function renderReferral(referral, fallbackUrl) {
+function renderReferral(referral, fallbackUrl, first = false) {
   const {
     name,
     categories,
@@ -117,6 +118,7 @@ function renderReferral(referral, fallbackUrl) {
     addressLine: address ? "\n" + indentHtml(address, 2) : "",
     reviewLine: review ? "\n" + indentHtml(review, 2) : "",
     links: indentHtml(links.join("\n"), 4),
+    priority: first ? renderTemplate(template, {}, "priority") : "",
   }, "card");
 }
 
@@ -172,16 +174,17 @@ function renderAbout() {
 function renderRegion(region) {
   const template = "region.html";
   const referrals = [...region.items, ...sharedReferrals];
-  const categories = [...new Set(referrals.flatMap((item) => item.categories))];
+  const present = new Set(referrals.flatMap((item) => item.categories));
+  const categories = [...new Set([...Object.keys(needs), ...present])].filter((category) => present.has(category));
 
   const categoryLinks = [];
   const sections = [];
   for (const category of categories) {
     const id = category.toLowerCase();
-    const label = category;
+    const label = needs[category] ?? category;
     const cards = referrals
       .filter((item) => item.categories.includes(category))
-      .map((item) => renderReferral(item, region.referral))
+      .map((item, index) => renderReferral(item, region.referral, index === 0))
       .join("\n");
 
     categoryLinks.push(renderTemplate(template, { id, label }, "category-link"));
@@ -189,6 +192,9 @@ function renderRegion(region) {
   }
 
   const content = renderTemplate(template, {
+    localGuides: (region.guides ?? []).map((guide) => renderTemplate(template, guide, "local-guide")).join("\n"),
+    coordinators: region.items.filter((item) => item.coordinator)
+      .map((item) => renderReferral(item, region.referral)).join("\n"),
     categoryLinks: indentHtml(categoryLinks.join("\n"), 2),
     sections: sections.join("\n"),
   }, "body");

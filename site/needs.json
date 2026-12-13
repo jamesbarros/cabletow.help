@@ -1,0 +1,18 @@
+{
+  "Shelter": "Somewhere to sleep",
+  "Food": "Food today",
+  "Abuse": "Somewhere safe",
+  "Medical": "Medical care",
+  "Hygiene": "Showers and hygiene",
+  "Weather": "Heat or cold relief",
+  "Housing": "Help with housing",
+  "Outreach": "Help finding services",
+  "Families": "Help for families",
+  "Youth": "Help for young people",
+  "Women": "Services for women",
+  "Seniors": "Help for older adults",
+  "Legal": "Legal help",
+  "Utilities": "Help with utilities",
+  "Veterans": "Help for veterans",
+  "Crisis": "Emotional crisis support"
+}

@@ -1,11 +1,26 @@
 <template id="body">
-<p>Choose a need. For tonight's shelter, call first: no listing guarantees a bed.</p>
-<nav class="nav" aria-label="Needs">
+<section aria-labelledby="local-guides-title">
+  <h2 id="local-guides-title">Locally maintained guides</h2>
+{{{localGuides}}}
+</section>
+<h2 id="needs-title">What is needed today?</h2>
+<nav class="nav" aria-labelledby="needs-title">
+  <a href="#coordinators-title">Help finding services</a>
 {{{categoryLinks}}}
 </nav>
+<section aria-labelledby="coordinators-title">
+  <h2 id="coordinators-title">Ask someone to help find services</h2>
+  <p>With permission, call together. Explain what is needed today and ask what the service can arrange.
+    Ask whether someone can speak directly with the person and help arrange next steps.</p>
+  <blockquote>“I’m with someone who needs help with ___ today. Can you speak with them and help work out the next step?”</blockquote>
+{{{coordinators}}}
+  <p>For other needs, <a href="tel:211">call 211</a> and ask for local assistance.</p>
+</section>
+
 <section class="print-guides" aria-labelledby="print-guides-title">
   <h2 id="print-guides-title">Printable guides</h2>
-  <p>Open either PDF to print or save it. Both use US Letter paper (8½ × 11 inches).</p>
+  <p>The pocket booklet selects urgent street resources. The full-size guide includes all our referrals.
+    Open either PDF to print or save it. Both use US Letter paper (8½ × 11 inches).</p>
   <div class="actions">
     <a href="guide.pdf">Full-size guide (PDF)</a>
     <a href="pocket-guide.pdf">Pocket booklet (PDF)</a>
@@ -18,10 +33,16 @@
 {{{sections}}}
 </template>
 
+<template id="local-guide">
+<p><a href="{{url}}">{{name}}</a> — maintained by {{publisher}}.</p>
+</template>
+
 <template id="category">
 <section id="{{id}}">
   <h2>{{label}}</h2>
+  <p>Call to confirm eligibility, opening hours and where to go. No listing guarantees a bed.</p>
 {{{cards}}}
+  <p>If the first service is closed or cannot help, try another option above or <a href="tel:211">call 211</a> for local referrals.</p>
 </section>
 </template>
 

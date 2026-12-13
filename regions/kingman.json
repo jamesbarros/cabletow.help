@@ -11,7 +11,9 @@
       "intakeInstructions": "Call to check shelter intake. Men can request screening at the mission when beds are open. Women and children should call or text for intake. Ask about meals and showers.",
       "sourceUrl": "https://cornerstonemissionaz.com/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "211 Arizona — Kingman Referrals",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Give your ZIP code and ask about nearby shelter, meals or weather relief. If 211 does not connect, call 877-211-8661.",
       "sourceUrl": "https://211arizona.org/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Kingman Area Food Bank",
@@ -31,7 +35,9 @@
       "intakeInstructions": "Call for the current public grocery pickup hours and what to bring. Wednesday mornings are for veterans and Thursday mornings are for seniors.",
       "sourceUrl": "https://kingmanareafoodbank.org/contact-us",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Kingman Aid to Abused People",
@@ -41,7 +47,9 @@
       "intakeInstructions": "Call the 24-hour crisis line for confidential domestic violence support and to ask about safe shelter. Use a safe phone if possible.",
       "sourceUrl": "https://www.mykaapaz.org/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "WACOG — Utility Assistance",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Call the Kingman office for help applying for utility assistance. Ask what documents you need and which programs are accepting applications.",
       "sourceUrl": "https://wacog.com/family-community-services/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
     },
     {
       "name": "Community Legal Services — Kingman",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Call the Kingman office for civil legal aid intake, including eviction or other housing issues. Ask about eligibility and how to apply.",
       "sourceUrl": "https://clsaz.org/office-locations/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
     },
     {
       "name": "Kingman Regional Medical Center — Financial Assistance",
@@ -71,7 +83,16 @@
       "intakeInstructions": "If you are uninsured or underinsured, call Patient Financial Services to ask about help with eligible hospital bills and how to apply.",
       "sourceUrl": "https://www.azkrmc.com/patients-visitors/krmc-pricing-financial-services/financial-assistance-program",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": false
+    }
+  ],
+  "guides": [
+    {
+      "name": "Kingman resource list",
+      "publisher": "Mohave County Community Services",
+      "url": "https://www.mohave.gov/departments/community-services/documents/kingman-resource-list/"
     }
   ]
 }

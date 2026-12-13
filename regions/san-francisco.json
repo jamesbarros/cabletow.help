@@ -11,7 +11,9 @@
       "intakeInstructions": "Adults can call to join the shelter waitlist or request outreach. Ask about walk-up options if you need a place tonight.",
       "sourceUrl": "https://media.api.sf.gov/documents/HRC_Community_Guidance_2026.pdf#page=11",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "Dolores Shelter Program — Mission Action",
@@ -21,7 +23,9 @@
       "intakeInstructions": "Overnight walk-up shelter. Check the provider page for current hours. Places are assigned in arrival order and depend on availability.",
       "sourceUrl": "https://www.missionaction.org/find-services/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Compass Family Services — Central City Access Point",
@@ -31,7 +35,9 @@
       "intakeInstructions": "Families needing a place to stay can visit during drop-in hours for an assessment. Call for current hours and next steps.",
       "sourceUrl": "https://www.compass-sf.org/get-help/get-help",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": true,
+      "pocket": true
     },
     {
       "name": "GLIDE — Daily Free Meals",
@@ -41,7 +47,9 @@
       "intakeInstructions": "Free prepared meals. Call or check the meal schedule before visiting.",
       "sourceUrl": "https://www.glide.org/programs/daily-free-meals/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "San Francisco–Marin Food Bank — Find Food",
@@ -51,7 +59,9 @@
       "intakeInstructions": "Use the food locator to find a pantry near your address or ZIP code. Confirm hours and any enrollment steps with the site.",
       "sourceUrl": "https://www.sfmfoodbank.org/find-food/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "La Casa de las Madres — Adult Crisis Line",
@@ -61,7 +71,9 @@
       "intakeInstructions": "Call the 24-hour confidential domestic violence line to discuss safety and shelter options. Use a safe phone if possible.",
       "sourceUrl": "https://www.lacasa.org/crisis",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "Larkin Street Youth Services",
@@ -71,7 +83,9 @@
       "intakeInstructions": "Young people experiencing homelessness or at risk can call 24/7. Ask for drop-in services, housing help or shelter intake.",
       "sourceUrl": "https://larkinstreetyouth.org/get-help/",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
     },
     {
       "name": "San Francisco Community Health Center",
@@ -81,7 +95,21 @@
       "intakeInstructions": "Call for a primary care appointment. Confirm the location for your service before traveling.",
       "sourceUrl": "https://www.sfcommunityhealth.org/appointments",
       "lastHumanReviewDate": "",
-      "reviewedBy": ""
+      "reviewedBy": "",
+      "coordinator": false,
+      "pocket": true
+    }
+  ],
+  "guides": [
+    {
+      "name": "SF Service Guide",
+      "publisher": "ShelterTech",
+      "url": "https://www.sfserviceguide.org/"
+    },
+    {
+      "name": "Housing resources and multilingual guides",
+      "publisher": "SF Planning",
+      "url": "https://sfplanning.org/housing-resources"
     }
   ]
 }
