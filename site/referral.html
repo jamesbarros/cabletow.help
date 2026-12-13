@@ -1,5 +1,6 @@
 <template id="card">
 <article>
+{{{priority}}}
   <h3>{{name}}</h3>
   <div class="tag">{{categories}}</div>
   <p>{{intakeInstructions}}</p>{{{addressLine}}}{{{reviewLine}}}
@@ -31,4 +32,8 @@
 
 <template id="directions">
 <a href="https://www.google.com/maps/search/?api=1&amp;query={{query}}">Directions</a>
+</template>
+
+<template id="priority">
+<p><strong>Try this first</strong></p>
 </template>

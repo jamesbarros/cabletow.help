@@ -1,11 +1,14 @@
 <div>
   <template id="header">
     <p class="details">CABLE TOW</p>
-    <h1>Community assistance &amp; emergency referrals</h1>
-    <p><b>{{region_name}}, {{state}}</b></p>
+    <h1 data-unless="pocket">Community assistance &amp; emergency referrals</h1>
+    <p data-unless="pocket"><b>{{region_name}}, {{state}}</b></p>
+    <h1 data-if="pocket">Help today</h1>
+    <p data-if="pocket"><b>{{region_name}}, {{state}}</b></p>
     <p><b>911</b> Immediate danger or medical emergency</p>
     <p><b>211</b> Shelter, food and community referrals</p>
     <p><b>988</b> Suicide and emotional crisis support</p>
+    <p data-if="pocket">Local contacts follow. For another option, call 211.</p>
     <p data-include="call-first" />
     <p data-include="region-link" />
     <p class="details">

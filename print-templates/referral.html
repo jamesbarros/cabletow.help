@@ -2,7 +2,7 @@
   <template id="referral">
     <h3>{{name}}</h3>
     <p class="details">
-      {{categories}}
+      <span data-if="pocket">{{need_label}}</span><span data-unless="pocket">{{categories}}</span>
       <span data-if="phone"> · <b>{{phone}}</b></span>
       <span data-if="show_source"> · <a href="{{source_url}}">{{source_label}}</a></span>
     </p>

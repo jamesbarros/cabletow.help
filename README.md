@@ -235,3 +235,10 @@ Check the printed booklets after changing selections. Keep human review dates
 blank until a person verifies the listing, and confirm seasonal services before
 traveling. Coordinated entry and referral services can involve appointments,
 longer interviews, waitlists, or eligibility checks.
+
+Regional pages use the need labels and order in `site/needs.json`. Within each
+need, the first referral in the regional data is marked “Try this first”. Review
+that ordering for the population served and the published intake process.
+Additional listings and 211 provide fallbacks. Pocket covers point to local
+contacts first, and each selected entry has a plain-language need label. Keep
+instructions explicit about calling, booking, joining a waitlist, or visiting.

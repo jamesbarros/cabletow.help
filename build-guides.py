@@ -30,6 +30,7 @@ PANEL_POSITIONS = (
 )
 
 TEMPLATE_DIRECTORY = Path(__file__).with_name("print-templates")
+NEED_LABELS = json.loads((Path(__file__).parent / "site" / "needs.json").read_text())
 PLACEHOLDER = re.compile(r"{{\s*(\w+)\s*}}")
 PARAGRAPH_STYLES = {"p": "body", "h1": "title", "h2": "section", "h3": "name"}
 
@@ -159,6 +160,11 @@ def referral_card(templates, item, fallback_url, styles, pocket):
     source = item["sourceUrl"] or fallback_url
     values = {
         **item,
+        "pocket": pocket,
+        "need_label": (
+            NEED_LABELS["Outreach"] if item.get("coordinator") else
+            next((NEED_LABELS[category] for category in NEED_LABELS if category in item["categories"]), item["categories"][0])
+        ),
         "categories": " · ".join(item["categories"]),
         "source_url": source,
         "source_label": (
@@ -189,13 +195,14 @@ def guide_story(templates, region, shared_referrals, values):
     if pocket:
         # Reserve the cover, shared contacts panel, and back cover.
         # Divide local listings evenly across the remaining panels, rounding up.
-        sections = [("shared-referrals", shared_referrals)]
+        sections = []
         next_item = 0
         local_panels = min(len(local), LOCAL_PANELS_PER_BOOKLET)
         for panels_left in range(local_panels, 0, -1):
             count = (len(local) - next_item + panels_left - 1) // panels_left
             sections.append(("local-referrals", local[next_item : next_item + count]))
             next_item += count
+        sections.append(("shared-referrals", shared_referrals))
 
     for block, items in sections:
         if not items:
