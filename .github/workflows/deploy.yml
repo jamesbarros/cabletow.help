@@ -51,6 +51,7 @@ jobs:
         run: |
           node validate-resources.mjs
           node build.mjs
+          python3 test-site.py
 
       - name: Check deployment configuration and branch tip
         id: deploy-target

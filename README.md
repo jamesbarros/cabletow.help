@@ -82,6 +82,7 @@ each strip in half, and nest the strips in page order.
 | Region names and referrals | [`regions/`](regions/) |
 | Website layout, wording, header, footer, and referral cards | [`site/`](site/) |
 | Wording shared by the website and printed guides | [`site/identity.json`](site/identity.json) |
+| Need labels, visible navigation groups, and contextual guidance | [`site/needs.json`](site/needs.json), [`site/need-groups.json`](site/need-groups.json), [`site/need-guidance.json`](site/need-guidance.json) |
 | Website styling | [`style.css`](style.css) |
 | Printed guide wording, header, footer, and referral blocks | [`print-templates/`](print-templates/) |
 | PDF page sizes, fonts, and booklet page order | [`build-guides.py`](build-guides.py) |
@@ -161,6 +162,48 @@ existing categories. Use a full `https://` or `http://` address for links. Phone
 can be three-digit service numbers or ten-digit US numbers with an optional `+1`. Put
 any extension in `intakeInstructions`.
 
+Optional `hours` and `eligibility` fields pull published constraints into labeled
+rows on the website and into both PDF formats. Use them only for information the
+provider publishes. They do not indicate live availability or that a service is
+open now. Leave the fields out when information is unknown.
+
+For a coordinator, optional `scope` gives a concise description of the specific
+intake or referral service, such as “Housing assessment and referrals”. It appears
+under the service name in the local intake contacts section.
+
+For a service with several categories, `instructionsByNeed` can give a reader
+the relevant next step without repeating an unrelated program description:
+
+```json
+"instructionsByNeed": {
+  "Housing": "Press 1 and ask for help applying for housing.",
+  "Hygiene": "Press 1 and ask about hygiene supplies. Confirm whether showers are available."
+}
+```
+
+These keys must also appear in the referral's `categories`. The website uses
+the matching instructions; print guides retain the general `intakeInstructions`.
+Keep that general description complete enough to stand alone.
+
+Each region can explicitly identify a starting point for a need:
+
+```json
+"startingPoints": {
+  "Food": "Food for People — Countywide Pantry Network"
+}
+```
+
+Use the exact name of an existing local or shared service in that category.
+This moves the service to the top of that section and adds “Start here”. Without
+an explicit selection, no recommendation badge appears. Select a service whose
+scope matches the need and explain the evidence in the PR; file order and human
+review dates do not determine recommendations. See the
+[editorial standards](docs/editorial-standards.md#starting-points-and-intake-contacts).
+
+The shared community referral entry has `generalReferral: true`. It remains in
+printed guides, while the website presents it in the start panel and contextual
+fallback links rather than duplicating its full card in every category.
+
 Leave `lastHumanReviewDate` and `reviewedBy` as `""` until a person checks the
 listing. After a review, enter the date in `YYYY-MM-DD` format and the reviewer's
 chosen public name or handle. Both appear on the site and in the PDFs. Keep
@@ -186,8 +229,10 @@ Run these commands from the repository root before opening a pull request.
 
 ```sh
 node validate-resources.mjs
+node --test test-resources.mjs
 node --test infra/regional-redirect.test.mjs
 node build.mjs
+python3 test-site.py
 ```
 
 The validator reports the file, referral, and field to fix. For example,

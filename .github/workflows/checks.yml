@@ -26,6 +26,9 @@ jobs:
       - name: Validate referral data
         run: node validate-resources.mjs
 
+      - name: Check referral validation errors
+        run: node --test test-resources.mjs
+
       - name: Check regional subdomains and redirects
         run: node --test infra/regional-redirect.test.mjs
 
@@ -39,3 +42,6 @@ jobs:
 
       - name: Build the static site and PDFs
         run: node build.mjs
+
+      - name: Check generated help flows
+        run: python3 test-site.py

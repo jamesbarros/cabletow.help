@@ -8,24 +8,28 @@
       "categories": ["Shelter", "Housing", "Outreach"],
       "phone": "602-229-5155",
       "publicAddress": "",
-      "intakeInstructions": "Single adults: start with the welcome center for shelter assessment and referrals. Call to confirm the correct entrance on S 12th Avenue before traveling.",
+      "intakeInstructions": "Call the welcome center for shelter assessment and referrals. Confirm the correct entrance on S 12th Avenue before traveling.",
       "sourceUrl": "https://www.maricopa.gov/5917/Help-with-Homelessness",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "eligibility": "Single adults",
+      "scope": "Single-adult shelter assessment and referrals"
     },
     {
       "name": "Family Housing Hub / UMOM",
       "categories": ["Families", "Shelter", "Housing"],
       "phone": "211",
       "publicAddress": "",
-      "intakeInstructions": "Families with children under 18: request Family Housing Hub assessment. Shelter is subject to capacity.",
+      "intakeInstructions": "Request Family Housing Hub assessment. Shelter is subject to capacity.",
       "sourceUrl": "https://www.fhhub.org/home",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "eligibility": "Families with children under 18",
+      "scope": "Family housing assessment"
     },
     {
       "name": "UMOM Halle Women's Center",
@@ -68,12 +72,13 @@
       "categories": ["Seniors", "Hygiene", "Housing"],
       "phone": "",
       "publicAddress": "1001 W Jefferson Street, Phoenix, AZ 85007",
-      "intakeInstructions": "Day center for unhoused adults 55 and older. Intake in person; check the current schedule. Not an overnight shelter.",
+      "intakeInstructions": "Day center. Intake in person; check the current schedule. Not an overnight shelter.",
       "sourceUrl": "https://www.justacenter.org/daycenter",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": false,
-      "pocket": true
+      "pocket": true,
+      "eligibility": "Adults 55 and older who are experiencing homelessness."
     },
     {
       "name": "Circle the City",
@@ -118,5 +123,8 @@
       "publisher": "Circle the City",
       "url": "https://circlethecity.org/community-resource-guide/"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

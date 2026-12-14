@@ -32,12 +32,14 @@
       "categories": ["Housing", "Families", "Outreach"],
       "phone": "615-862-6444",
       "publicAddress": "",
-      "intakeInstructions": "Call Monday–Friday, 8 am–4:30 pm, for housing assessment. The person seeking help must join the call. Assessment may take up to an hour; after-hours calls receive a callback.",
+      "intakeInstructions": "Call for housing assessment. The person seeking help must join the call. Assessment may take up to an hour.",
       "sourceUrl": "https://www.nashville.gov/departments/office-homeless-services/get-connected/coordinated-entry",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "hours": "Monday–Friday, 8 am–4:30 pm; after-hours calls receive a callback.",
+      "scope": "Housing assessment"
     },
     {
       "name": "Room In The Inn — Winter Shelter",
@@ -118,5 +120,8 @@
       "publisher": "The Contributor and Open Table Nashville",
       "url": "https://wttin.org/"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

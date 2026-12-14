@@ -37,7 +37,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Housing assessment and referrals"
     },
     {
       "name": "Consuelo’s Place — Referral-Based Shelter",
@@ -118,5 +119,8 @@
       "publisher": "Santa Fe County",
       "url": "https://www.santafecountynm.gov/community-services/hhsd/mchdirectory"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

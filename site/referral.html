@@ -1,33 +1,70 @@
 <template id="card">
-<article>
+<article class="referral">
 {{{priority}}}
   <h3>{{name}}</h3>
-  <div class="tag">{{categories}}</div>
-  <p>{{intakeInstructions}}</p>{{{addressLine}}}{{{reviewLine}}}
+  <p class="tag">{{categories}}</p>
+  <p><strong>What to do:</strong> {{intakeInstructions}}</p>
+{{{facts}}}
   <div class="actions">
+{{{call}}}
+  </div>
+  <div class="supporting-links">
 {{{links}}}
   </div>
+{{{reviewLine}}}
 </article>
+</template>
+
+<template id="coordinator">
+<article class="coordinator">
+  <h3>{{name}}</h3>
+  <p class="tag">{{categories}}</p>
+  <p>{{intakeInstructions}}</p>
+{{{facts}}}
+  <div class="supporting-links">
+{{{call}}}
+{{{links}}}
+  </div>
+{{{reviewLine}}}
+</article>
+</template>
+
+<template id="facts">
+<dl class="service-facts">
+{{{rows}}}
+</dl>
+</template>
+
+<template id="hours">
+<div><dt>Published hours</dt><dd>{{value}}</dd></div>
+</template>
+
+<template id="eligibility">
+<div><dt>Who it serves</dt><dd>{{value}}</dd></div>
+</template>
+
+<template id="address">
+<div><dt>Public address</dt><dd>{{value}}</dd></div>
 </template>
 
 <template id="review">
 <p class="human-review">
   <span aria-hidden="true">✓</span> Human reviewed
-  <time datetime="{{lastHumanReviewDate}}">{{lastHumanReviewDate}}</time>
-  by {{reviewedBy}}
+  <time datetime="{{lastHumanReviewDate}}">{{reviewDateLabel}}</time>
+  by {{reviewedBy}}. Confirm current intake with the provider.
 </p>
 </template>
 
-<template id="address">
-<p>{{publicAddress}}</p>
-</template>
-
 <template id="call">
-<a class="call" href="{{phoneUrl}}">Call {{phone}}</a>
+<a class="{{callClass}}" href="{{phoneUrl}}">Call {{name}} <span class="phone-number">{{phone}}</span></a>
 </template>
 
 <template id="source">
-<a href="{{source}}">Official information / source</a>
+<a href="{{source}}">Provider website</a>
+</template>
+
+<template id="referral-source">
+<a href="{{source}}">Local referral website</a>
 </template>
 
 <template id="directions">
@@ -35,5 +72,5 @@
 </template>
 
 <template id="priority">
-<p><strong>Try this first</strong></p>
+<p class="priority">Start here</p>
 </template>

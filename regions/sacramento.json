@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter assessments and housing referrals"
     },
     {
       "name": "Salvation Army — Center of Hope",
@@ -106,5 +107,8 @@
       "publisher": "AACFC",
       "url": "https://www.aacfc.us/aacfc-street-sheet/"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

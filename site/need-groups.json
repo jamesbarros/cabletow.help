@@ -1,0 +1,17 @@
+[
+  {
+    "id": "today",
+    "title": "Help today",
+    "categories": ["Food", "Shelter", "Abuse", "Medical", "Crisis"]
+  },
+  {
+    "id": "other",
+    "title": "Other needs",
+    "categories": ["Hygiene", "Weather", "Housing", "Legal", "Utilities", "Outreach"]
+  },
+  {
+    "id": "circumstances",
+    "title": "Support for particular circumstances",
+    "categories": ["Families", "Youth", "Women", "Seniors", "Veterans"]
+  }
+]
