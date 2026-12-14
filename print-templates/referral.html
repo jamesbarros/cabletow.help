@@ -8,6 +8,8 @@
     </p>
     <p data-if="publicAddress">{{publicAddress}}</p>
     <p>{{intakeInstructions}}</p>
+    <p data-if="hours"><b>Published hours:</b> {{hours}}</p>
+    <p data-if="eligibility"><b>Who it serves:</b> {{eligibility}}</p>
     <p class="details" data-if="human_review">Human reviewed {{lastHumanReviewDate}} by {{reviewedBy}}</p>
   </template>
 </div>

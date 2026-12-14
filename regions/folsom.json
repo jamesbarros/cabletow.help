@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter assessments and housing referrals"
     },
     {
       "name": "Powerhouse Ministries — The Help Center",
@@ -25,7 +26,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Housing referrals, homelessness prevention and clinic access"
     },
     {
       "name": "Twin Lakes Food Bank",
@@ -82,5 +84,8 @@
       "publisher": "City of Folsom",
       "url": "https://www.folsom.ca.us/government/community-development/housing-services/housing-resources/homeless-information-and-referral"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

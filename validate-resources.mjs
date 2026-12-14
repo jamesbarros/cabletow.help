@@ -16,6 +16,7 @@ const regionFields = {
   referral: "text",
   items: "array",
   guides: "?array",
+  startingPoints: "?object",
 };
 const referralFields = {
   name: "text",
@@ -28,6 +29,11 @@ const referralFields = {
   reviewedBy: "string",
   coordinator: "?boolean",
   pocket: "?boolean",
+  generalReferral: "?boolean",
+  hours: "?text",
+  eligibility: "?text",
+  scope: "?text",
+  instructionsByNeed: "?object",
 };
 
 const errors = [];
@@ -79,23 +85,27 @@ function checkFields(value, schema, location) {
       report(field, "Required field is missing.");
       continue;
     }
-    if (
-      type === "array" ? !Array.isArray(value[key]) : typeof value[key] !== (type === "boolean" ? "boolean" : "string")
-    ) {
-      const message =
-        type === "array"
-          ? "Use a JSON array."
-          : type === "boolean"
-            ? "Use true or false without quotes."
-          : key === "phone"
-            ? 'Put the phone number in quotes, for example "211".'
-            : "Use a quoted string.";
+    if (!matchesFieldType(value[key], type)) {
+      const messages = {
+        array: "Use a JSON array.",
+        object: "Use a JSON object with named fields.",
+        boolean: "Use true or false without quotes.",
+      };
+      const message = messages[type] ?? (key === "phone"
+        ? 'Put the phone number in quotes, for example "211".' : "Use a quoted string.");
       report(field, message);
     } else if (type === "text" && !value[key].trim()) {
       report(field, "Enter a nonempty value.");
     }
   }
   return true;
+}
+
+function matchesFieldType(value, type) {
+  if (type === "array") return Array.isArray(value);
+  if (type === "object") return value !== null && typeof value === "object" && !Array.isArray(value);
+  if (type === "boolean") return typeof value === "boolean";
+  return typeof value === "string";
 }
 
 function validDate(value) {
@@ -212,6 +222,17 @@ function validateReferrals(items, file) {
     validateCategories(item.categories, { ...location, field: "categories" });
     validateUrl(item.sourceUrl, { ...location, field: "sourceUrl" }, true);
     validateHumanReview(item, location);
+    if (item.instructionsByNeed && typeof item.instructionsByNeed === "object" && !Array.isArray(item.instructionsByNeed)) {
+      for (const [category, instructions] of Object.entries(item.instructionsByNeed)) {
+        const field = { ...location, field: `instructionsByNeed.${category}` };
+        if (!item.categories?.includes?.(category)) {
+          report(field, "Use a category listed in this referral's categories array.");
+        }
+        if (typeof instructions !== "string" || !instructions.trim()) {
+          report(field, "Enter nonempty instructions for this need as a quoted string.");
+        }
+      }
+    }
 
     if (typeof item.phone === "string" && item.phone !== "") {
       const dialable = item.phone.replace(/[(). -]/g, "");
@@ -253,6 +274,18 @@ function validateRegion(slug) {
   }
   validateUrl(referral, { ...location, field: "referral" });
   validateReferrals(items, location.file);
+  const startingPoints = result.value.startingPoints;
+  if (startingPoints && typeof startingPoints === "object" && !Array.isArray(startingPoints)) {
+    const referrals = [...(Array.isArray(items) ? items : []), ...(Array.isArray(shared?.value) ? shared.value : [])];
+    for (const [category, name] of Object.entries(startingPoints)) {
+      const matches = referrals.filter((item) => item.name === name);
+      if (typeof name !== "string" || matches.length !== 1 ||
+          !matches[0].categories?.includes?.(category) || matches[0].generalReferral) {
+        report({ ...location, field: `startingPoints.${category}` },
+          "Use the exact name of one local or shared service with this category. General referral lines belong in the start panel.");
+      }
+    }
+  }
   for (const [index, guide] of (Array.isArray(result.value.guides) ? result.value.guides : []).entries()) {
     const entry = { ...location, entry: `Local guide ${index + 1}` };
     if (checkFields(guide, { name: "text", publisher: "text", url: "text" }, entry)) {

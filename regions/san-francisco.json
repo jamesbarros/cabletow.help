@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Adult shelter waitlist and outreach"
     },
     {
       "name": "Dolores Shelter Program — Mission Action",
@@ -37,7 +38,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Family shelter and housing assessment"
     },
     {
       "name": "GLIDE — Daily Free Meals",
@@ -111,5 +113,8 @@
       "publisher": "SF Planning",
       "url": "https://sfplanning.org/housing-resources"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

@@ -1,51 +1,92 @@
 <template id="body">
-<section aria-labelledby="local-guides-title">
-  <h2 id="local-guides-title">Locally maintained guides</h2>
 {{{localGuides}}}
-</section>
-<h2 id="needs-title">What is needed today?</h2>
-<nav class="nav" aria-labelledby="needs-title">
-  <a href="#coordinators-title">Help finding services</a>
-{{{categoryLinks}}}
+<nav class="page-tools" aria-label="On this page">
+  <a href="#needs-title">Choose a need</a>
+  <a href="#print-guides-title">Print or save a guide</a>
 </nav>
-<section aria-labelledby="coordinators-title">
-  <h2 id="coordinators-title">Ask someone to help find services</h2>
-  <p>With permission, call together. Explain what is needed today and ask what the service can arrange.
-    Ask whether someone can speak directly with the person and help arrange next steps.</p>
+<section class="start-panel" aria-labelledby="start-title">
+  <h2 id="start-title">Not sure where to start?</h2>
+  <div class="actions">
+    <a class="call" href="tel:211">Call 211 for local referrals</a>
+  </div>
+  <p>Ask about local options and tell the adviser where the person needs help.
+    <a href="{{referral}}">Local referral website</a>.</p>
+{{{coordinatorLink}}}
+  <p class="reassurance">You don’t have to solve everything. With their permission, help them take the next step.</p>
   <blockquote>“I’m with someone who needs help with ___ today. Can you speak with them and help work out the next step?”</blockquote>
-{{{coordinators}}}
-  <p>For other needs, <a href="tel:211">call 211</a> and ask for local assistance.</p>
 </section>
-
+<section aria-labelledby="needs-title">
+  <h2 id="needs-title" tabindex="-1">What is needed today?</h2>
+{{{needGroups}}}
+</section>
+{{{coordinators}}}
+{{{sections}}}
 <section class="print-guides" aria-labelledby="print-guides-title">
-  <h2 id="print-guides-title">Printable guides</h2>
+  <h2 id="print-guides-title" tabindex="-1">Print or save a guide</h2>
   <p>The pocket booklet selects urgent street resources. The full-size guide includes all our referrals.
     Open either PDF to print or save it. Both use US Letter paper (8½ × 11 inches).</p>
   <div class="actions">
     <a href="guide.pdf">Full-size guide (PDF)</a>
     <a href="pocket-guide.pdf">Pocket booklet (PDF)</a>
   </div>
-  <p>
-    For the pocket booklet, print at actual size, double-sided, flipping on the long edge.
-    Cut across the middle, fold each strip in half, then nest the strips in page order.
-  </p>
+  <p>For the pocket booklet, print at actual size, double-sided, flipping on the long edge.
+    Cut across the middle, fold each strip in half, then nest the strips in page order.</p>
 </section>
-{{{sections}}}
+</template>
+
+<template id="local-guides">
+<nav class="local-guides" aria-label="Locally maintained guides">
+{{{links}}}
+</nav>
 </template>
 
 <template id="local-guide">
-<p><a href="{{url}}">{{name}}</a> — maintained by {{publisher}}.</p>
+<p><a href="{{url}}">{{name}}</a> <span class="guide-publisher">· {{publisher}}{{format}}</span></p>
 </template>
 
-<template id="category">
-<section id="{{id}}">
-  <h2>{{label}}</h2>
-  <p>Call to confirm eligibility, opening hours and where to go. No listing guarantees a bed.</p>
-{{{cards}}}
-  <p>If the first service is closed or cannot help, try another option above or <a href="tel:211">call 211</a> for local referrals.</p>
+<template id="coordinators">
+<section class="coordinators" aria-labelledby="coordinators-title">
+  <h2 id="coordinators-title" tabindex="-1">Local intake contacts</h2>
+  <p>These services have specific areas of help. Ask what they can arrange; ongoing support is not guaranteed.</p>
+{{{contacts}}}
 </section>
 </template>
 
+<template id="coordinator-link">
+<p><a href="#coordinators-title">Local intake contacts and what they help with</a></p>
+</template>
+
+<template id="need-group">
+<nav class="need-group" aria-labelledby="needs-{{id}}">
+  <h3 id="needs-{{id}}">{{title}}</h3>
+  <ul class="need-links">
+{{{links}}}
+  </ul>
+</nav>
+</template>
+
 <template id="category-link">
-<a href="#{{id}}">{{label}}</a>
+<li><a href="#{{id}}">{{label}} <span aria-hidden="true">→</span></a></li>
+</template>
+
+<template id="category">
+<section class="need-section" aria-labelledby="{{id}}">
+  <h2 id="{{id}}" tabindex="-1">{{label}}</h2>
+{{{guidance}}}
+{{{cards}}}
+  <p class="fallback">{{fallback}} <a href="tel:211">Ask 211 about {{label}}</a>.</p>
+  <p class="return-link"><a href="#needs-title">Choose another need</a></p>
+</section>
+</template>
+
+<template id="guidance">
+<p class="need-guidance">{{text}}</p>
+</template>
+
+<template id="fallback-with-listings">
+If these services cannot help,
+</template>
+
+<template id="fallback-without-listings">
+We haven’t listed a direct local service for this need yet. A referral service may help you find one.
 </template>

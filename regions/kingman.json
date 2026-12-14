@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter intake, meals and showers"
     },
     {
       "name": "211 Arizona — Kingman Referrals",
@@ -25,7 +26,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter, food and weather-relief referrals"
     },
     {
       "name": "Kingman Area Food Bank",
@@ -94,5 +96,8 @@
       "publisher": "Mohave County Community Services",
       "url": "https://www.mohave.gov/departments/community-services/documents/kingman-resource-list/"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

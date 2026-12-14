@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter assessment and referrals"
     },
     {
       "name": "Home Again LA / BTAC",
@@ -37,7 +38,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter assessment and referrals"
     },
     {
       "name": "Friends In Deed — Women's Room",
@@ -123,5 +125,8 @@
       "publisher": "Pasadena Partnership",
       "url": "https://pasadenapartnership.org/wp-content/uploads/2026/01/HSNG_Homeless_Resources_2026-Final.pdf"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

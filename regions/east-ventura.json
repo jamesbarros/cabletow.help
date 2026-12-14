@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter and basic-needs referrals"
     },
     {
       "name": "Samaritan Center — Simi Valley",
@@ -106,5 +107,8 @@
       "publisher": "Ventura County Human Services Agency",
       "url": "https://www.oxnardcollege.edu/sites/oxnardcollege/files/media/pdf_document/2026/VCHSA-HomelessResourcesEastCounty-56-15-069_01-2026-EN-WEB.pdf"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

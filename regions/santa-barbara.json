@@ -25,7 +25,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Housing assessment and referrals"
     },
     {
       "name": "Casa Cacique — Referral-Based Shelter",
@@ -142,5 +143,8 @@
       "publisher": "Santa Barbara County",
       "url": "https://www.countyofsb.org/cd-housing-community-development-steps-to-getting-help"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

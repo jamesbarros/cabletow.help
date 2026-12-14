@@ -15,7 +15,8 @@
     "intakeInstructions": "Ask for local services, eligibility, and a confirmed intake destination.",
     "sourceUrl": "",
     "lastHumanReviewDate": "",
-    "reviewedBy": ""
+    "reviewedBy": "",
+    "generalReferral": true
   },
   {
     "name": "Suicide & Crisis Lifeline",

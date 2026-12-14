@@ -8,12 +8,19 @@
       "categories": ["Shelter", "Housing", "Families", "Outreach"],
       "phone": "661-942-2758",
       "publicAddress": "1669 W Avenue J, Suite 202, Lancaster, CA 93534",
-      "intakeInstructions": "Call for coordinated entry and housing referrals. Published office hours: weekdays 8 am–5 pm. Not a guaranteed bed.",
+      "intakeInstructions": "Call for coordinated entry and housing referrals. Not a guaranteed bed.",
       "sourceUrl": "https://www.valleyoasis.org/contact/",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "hours": "Weekdays, 8 am–5 pm",
+      "instructionsByNeed": {
+        "Shelter": "Ask about shelter intake and housing referrals. Confirm where to go before arranging travel. No bed is guaranteed.",
+        "Housing": "Call for coordinated entry and housing referrals.",
+        "Families": "Ask which shelter and housing referrals are available for your family."
+      },
+      "scope": "Housing assessments and referrals"
     },
     {
       "name": "Lancaster Community Shelter",
@@ -68,12 +75,18 @@
       "categories": ["Food", "Housing", "Families"],
       "phone": "661-267-5191",
       "publicAddress": "1002 E Avenue Q-12, Palmdale, CA 93550",
-      "intakeInstructions": "Food and basic needs for eligible South AV residents. Published service hours Mon–Thu 10 am–3 pm. Motel vouchers require referral and funding.",
+      "intakeInstructions": "Call about food and basic needs. Motel vouchers require referral and funding.",
       "sourceUrl": "https://www.cityofpalmdaleca.gov/338/SAVES",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": false,
-      "pocket": true
+      "pocket": true,
+      "hours": "Monday–Thursday, 10 am–3 pm",
+      "eligibility": "Eligible South Antelope Valley residents; ask about requirements.",
+      "instructionsByNeed": {
+        "Food": "Ask about food and basic needs. Confirm distribution times before traveling.",
+        "Housing": "Motel vouchers require referral and funding. Ask about eligibility and current availability."
+      }
     },
     {
       "name": "Antelope Valley food pantry directory",
@@ -106,5 +119,8 @@
       "publisher": "LA County Department of Mental Health",
       "url": "https://dmh.lacounty.gov/about/service-areas/service-area-1/"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

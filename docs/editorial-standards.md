@@ -40,6 +40,31 @@ checks the evidence and wording before merging. Check addresses and intake
 instructions especially carefully because printed guides can remain in circulation
 after a listing changes.
 
+## Starting points and intake contacts
+
+A region's optional `startingPoints` object explicitly selects a service for a
+particular need. Use a service with a clear, relevant public intake route and a
+scope suitable for the section. A specialized shelter is not automatically the
+best first contact for food, and specialized crisis support is not automatically
+the starting point for every emotional crisis. Explain the source and reasoning
+in the PR. If a suitable starting point has not been established, omit the entry;
+the website will show the resources without a recommendation badge.
+
+The “Start here” label is an editorial navigation choice. It does not mean a
+human has called the service, that intake is open, or that assistance is available.
+Keep human-review fields separate and unchanged unless a person reviews the entry.
+
+Use `coordinator: true` for public intake or referral contacts and describe their
+specific remit. State important restrictions before someone calls or travels.
+An assessment, waitlist, referral, ongoing casework and confirmed placement are
+different outcomes. Do not imply a provider takes responsibility for someone's
+care unless the published service supports that claim.
+
+`hours` and `eligibility` are optional published facts, not live status. When
+moving these details out of `intakeInstructions`, retain them in the structured
+fields so both printed formats continue to include them. Need-specific website
+instructions must not contradict the general description used in print.
+
 ## Privacy
 
 Discuss public service information only in the dataset, issues, and pull requests.

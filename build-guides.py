@@ -175,6 +175,8 @@ def referral_card(templates, item, fallback_url, styles, pocket):
         # On pocket panels, use the space for the phone number when one is available.
         "show_source": not pocket or not item["phone"],
         "human_review": bool(item.get("lastHumanReviewDate") and item.get("reviewedBy")),
+        "hours": item.get("hours", ""),
+        "eligibility": item.get("eligibility", ""),
     }
     return KeepTogether(list(render_block(templates, "referral", values, styles)))
 

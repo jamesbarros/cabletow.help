@@ -13,31 +13,37 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Housing intake and immediate-shelter referrals"
     },
     {
       "name": "Eureka Rescue Mission — Men's Shelter",
       "categories": ["Shelter", "Food"],
       "phone": "707-443-4551",
       "publicAddress": "110 2nd Street, Eureka, CA 95501",
-      "intakeInstructions": "Overnight shelter for men 18 and older. Photo ID and sobriety are required. Call to confirm check-in and availability.",
+      "intakeInstructions": "Call to confirm overnight shelter check-in and availability.",
       "sourceUrl": "https://eurekarescuemission.org/mens-shelter/",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": false,
-      "pocket": true
+      "pocket": true,
+      "eligibility": "Men 18 and older. Photo ID and sobriety are required.",
+      "instructionsByNeed": {
+        "Food": "This listing is for a men’s overnight shelter. Ask whether meals are available separately and who can receive them."
+      }
     },
     {
       "name": "Eureka Rescue Mission — Women & Children",
       "categories": ["Shelter", "Women", "Families"],
       "phone": "707-443-5016",
       "publicAddress": "",
-      "intakeInstructions": "Shelter for women with or without children age 12 and under. Photo ID and sobriety are required. Call for an intake interview before traveling.",
+      "intakeInstructions": "Call for a shelter intake interview before traveling.",
       "sourceUrl": "https://eurekarescuemission.org/womens-shelter/",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": false,
-      "pocket": true
+      "pocket": true,
+      "eligibility": "Women with or without children age 12 and under. Photo ID and sobriety are required."
     },
     {
       "name": "Arcata House Partnership — The Annex",
@@ -49,31 +55,40 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "instructionsByNeed": {
+        "Hygiene": "Press 1 for Client Services and ask about hygiene supplies. Confirm whether showers are available.",
+        "Housing": "Press 1 for Client Services and ask for help applying for housing.",
+        "Shelter": "Press 1 for Client Services and ask about shelter referrals."
+      },
+      "scope": "Shelter referrals, housing applications and hygiene supplies"
     },
     {
       "name": "Humboldt Domestic Violence Services",
       "categories": ["Abuse", "Shelter"],
       "phone": "707-443-6042",
       "publicAddress": "",
-      "intakeInstructions": "Call the 24-hour support line to talk to an advocate or ask about safe shelter. Use a safe phone if possible.",
+      "intakeInstructions": "Call to talk to an advocate or ask about safe shelter. Use a safe phone if possible.",
       "sourceUrl": "https://www.hdvs.org/contact/",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": false,
-      "pocket": true
+      "pocket": true,
+      "hours": "24-hour support line"
     },
     {
       "name": "Youth Services Bureau — Emergency Shelter",
       "categories": ["Youth", "Shelter"],
       "phone": "707-444-2273",
       "publicAddress": "",
-      "intakeInstructions": "Call the 24-hour line and press 0 for short-term shelter and referrals for youth ages 12–17.",
+      "intakeInstructions": "Call and press 0 for short-term shelter and referrals.",
       "sourceUrl": "https://www.rcaa.org/youth-services-bureau",
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": false,
-      "pocket": true
+      "pocket": true,
+      "hours": "24-hour phone line",
+      "eligibility": "Youth ages 12–17"
     },
     {
       "name": "Food for People — Countywide Pantry Network",
@@ -142,5 +157,9 @@
       "publisher": "Humboldt County DHHS",
       "url": "https://humboldtgov.org/DocumentCenter/View/54880/Humboldt-Community-Resource-List-PDF"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline",
+    "Food": "Food for People — Countywide Pantry Network"
+  }
 }

@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Housing assessment and referrals"
     },
     {
       "name": "River of Life Men's Shelter",
@@ -130,5 +131,8 @@
       "publisher": "Boise/Ada County Homeless Coalition",
       "url": "https://www.homelesscoalitionboise.com/homeless-resource-guide-and-meals-calendar/"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }

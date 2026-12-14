@@ -13,7 +13,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Shelter, food and transportation referrals"
     },
     {
       "name": "Stagger Straight Community Emergency Shelter",
@@ -49,7 +50,8 @@
       "lastHumanReviewDate": "",
       "reviewedBy": "",
       "coordinator": true,
-      "pocket": true
+      "pocket": true,
+      "scope": "Day services, housing assessment and shelter intake"
     },
     {
       "name": "Stepping Stones — West Yavapai",
@@ -130,5 +132,8 @@
       "publisher": "Yavapai Cares",
       "url": "https://yavapaicares.org/"
     }
-  ]
+  ],
+  "startingPoints": {
+    "Crisis": "Suicide & Crisis Lifeline"
+  }
 }
