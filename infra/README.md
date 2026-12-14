@@ -6,6 +6,93 @@ Terraform defines a private S3 origin, a CloudFront distribution, an ACM certifi
 access to that distribution. CloudFront redirects HTTP to HTTPS and serves `/` as
 `index.html`. Regional pages use paths such as `/antelope-valley/index.html`.
 
+## Regional subdomains
+
+The configuration adds HTTPS city shortcuts using one wildcard certificate, a
+wildcard CloudFront alias, wildcard IPv4/IPv6 DNS records, and a small CloudFront
+Function. These are infrastructure changes: merging the PR or publishing the
+site does **not** activate them. Apply Terraform separately as described below.
+
+After activation, append `.cabletow.help` to any name in this table. Each region's
+existing slug is also an alias, including hyphenated names such as `santa-fe`.
+
+| Region | Shortcuts | Canonical page |
+| --- | --- | --- |
+| Glendale, Burbank and Pasadena | `glendale`, `burbank`, `pasadena` | `/glendale/index.html` |
+| Antelope Valley | `av`, `antelopevalley`, `lancaster`, `palmdale` | `/antelope-valley/index.html` |
+| Phoenix | `phoenix` | `/phoenix/index.html` |
+| Boise | `boise` | `/boise/index.html` |
+| Humboldt County | `humboldt` | `/humboldt/index.html` |
+| Folsom | `folsom` | `/folsom/index.html` |
+| San Francisco | `sf`, `sanfrancisco` | `/san-francisco/index.html` |
+| Sacramento | `sac`, `sacramento` | `/sacramento/index.html` |
+| Simi Valley, Moorpark and Thousand Oaks | `simivalley`, `moorpark`, `thousandoaks`, `eastventura` | `/east-ventura/index.html` |
+| Kingman | `kingman` | `/kingman/index.html` |
+| Yavapai County | `yavapai` | `/yavapai/index.html` |
+| Santa Barbara | `santabarbara` | `/santa-barbara/index.html` |
+| Santa Fe | `santafe` | `/santa-fe/index.html` |
+| Nashville | `nashville` | `/nashville/index.html` |
+
+Requests for `/` or `/index.html` on a known subdomain receive a permanent HTTPS
+redirect to the region's existing page. Other paths stay the same on the main
+domain, so `/about.html`, `/style.css`, `/east-ventura/guide.pdf`, and
+`/east-ventura/pocket-guide.pdf` still work. Query parameters, including repeated
+values, are preserved. Unknown subdomains redirect to the main region chooser.
+The apex site and CloudFront's own hostname pass through unchanged.
+
+The redirects run at CloudFront; visitors need no browser JavaScript. Regional
+content and guides continue to use the same existing files and canonical URLs.
+
+### Activate the shortcuts on the existing stack
+
+After merging and pulling `main`, use the existing AWS profile and state bucket:
+
+```sh
+export AWS_PROFILE=cabletow
+aws sso login --profile cabletow
+aws sts get-caller-identity
+terraform -chdir=infra init \
+  -backend-config='bucket=terraform-726930564522-us-east-1-an' \
+  -backend-config='region=us-east-1'
+terraform -chdir=infra fmt -check
+terraform -chdir=infra validate
+node --test infra/regional-redirect.test.mjs
+terraform -chdir=infra plan -out=regional-subdomains.tfplan
+```
+
+Confirm the account is `726930564522` and review the saved plan. Expect a
+replacement ACM certificate and certificate validation, an update to the existing
+CloudFront distribution, a CloudFront Function, and two wildcard DNS records.
+The apex and wildcard certificate names share ACM's existing DNS validation
+record. The site bucket and deployment role should remain unchanged. Investigate
+unexpected replacements or deletions before applying.
+
+```sh
+terraform -chdir=infra apply regional-subdomains.tfplan
+curl -I https://simivalley.cabletow.help/
+curl -I https://moorpark.cabletow.help/
+curl -I https://thousandoaks.cabletow.help/
+curl -I https://cabletow.help/east-ventura/index.html
+```
+
+The first three requests should return `301` with
+`Location: https://cabletow.help/east-ventura/index.html`; the existing regional
+page should return `200`. Allow time for certificate validation, CloudFront
+deployment and DNS propagation. Keep the saved plan local; do not commit it.
+
+### Maintain the alias list
+
+Edit [`region-subdomains.json`](region-subdomains.json): each key is a published
+region slug, and its value lists additional lowercase DNS labels. An empty list
+still enables the region slug as a hostname. Keep one entry for every region in
+`regions/index.json`; aliases must be unique across regions.
+
+Run `node --test infra/regional-redirect.test.mjs` from the repository root.
+The same check runs on pull requests and checks the mapping, redirects, and
+CloudFront's function size limit. Alias changes require a Terraform plan and apply
+to publish the updated function, but no separate certificate or DNS record per
+city. The site's deployment role has no infrastructure permissions.
+
 ## Plan the infrastructure
 
 Use Terraform 1.10 or later and authenticate to the AWS account that owns the publicly

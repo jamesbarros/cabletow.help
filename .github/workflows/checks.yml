@@ -26,6 +26,9 @@ jobs:
       - name: Validate referral data
         run: node validate-resources.mjs
 
+      - name: Check regional subdomains and redirects
+        run: node --test infra/regional-redirect.test.mjs
+
       - name: Set up Python for printable guides
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
